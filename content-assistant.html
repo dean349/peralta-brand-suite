@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Content Creation Assistant — Peralta Car Sale Brand Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0D0D0D;--charcoal:#1A1A1A;--dark2:#242424;--dark3:#2E2E2E;--silver:#C8C8C8;--silver2:#9A9A9A;--gold:#C8A951;--gold2:#E8C96A;--white:#FFFFFF;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--silver);min-height:100vh;}
+h1,h2,h3{font-family:'Montserrat',sans-serif;color:var(--white);}
+a{color:var(--gold);text-decoration:none;}
+/* TOP BAR */
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid rgba(200,169,81,.15);background:rgba(13,13,13,.98);position:sticky;top:0;z-index:200;backdrop-filter:blur(12px);}
+.top-bar-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.top-bar-logo img{width:44px;height:44px;border-radius:8px;object-fit:contain;border:1px solid rgba(200,169,81,.2);background:var(--charcoal);}
+.top-bar-logo-text{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:900;color:var(--white);line-height:1.1;}
+.top-bar-logo-text span{display:block;font-size:9px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-top:1px;}
+.page-id{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);opacity:.8;}
+.top-links{display:flex;gap:4px;}
+.top-links a{padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;color:var(--silver2);font-family:'Montserrat',sans-serif;transition:all .25s;}
+.top-links a:hover,.top-links a.active{color:var(--gold);background:rgba(200,169,81,.08);}
+/* MAIN LAYOUT */
+.ca-wrap{display:grid;grid-template-columns:400px 1fr;min-height:calc(100vh - 73px);}
+/* FORM PANEL */
+.ca-form{background:var(--charcoal);border-right:1px solid rgba(255,255,255,.06);padding:28px 24px;overflow-y:auto;}
+.ca-form-title{font-family:'Montserrat',sans-serif;font-size:20px;font-weight:900;color:var(--white);margin-bottom:4px;}
+.ca-form-sub{font-size:13px;color:var(--silver2);line-height:1.6;margin-bottom:22px;}
+/* FIELD GROUPS */
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.fg label span{color:var(--silver2);font-weight:400;text-transform:none;letter-spacing:0;font-family:'Inter',sans-serif;font-size:10px;margin-left:4px;}
+textarea.fi,select.fi,input.fi{width:100%;background:var(--dark2);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:11px 13px;font-family:'Inter',sans-serif;font-size:13px;color:var(--white);outline:none;transition:all .25s;line-height:1.6;}
+textarea.fi{resize:vertical;min-height:72px;}
+select.fi option{background:var(--dark2);}
+textarea.fi:focus,select.fi:focus,input.fi:focus{border-color:rgba(200,169,81,.5);background:rgba(200,169,81,.03);}
+/* LENGTH PILLS */
+.len-row{display:flex;gap:8px;}
+.len-btn{flex:1;padding:8px 4px;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:var(--dark2);color:var(--silver2);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;text-align:center;}
+.len-btn.active{background:var(--gold);color:#000;border-color:var(--gold);}
+/* LANG TOGGLE */
+.lang-row{display:flex;gap:8px;}
+.lang-btn{flex:1;padding:8px;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:var(--dark2);color:var(--silver2);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;}
+.lang-btn.active{background:var(--gold);color:#000;border-color:var(--gold);}
+/* DIVIDER */
+.ca-divider{height:1px;background:rgba(255,255,255,.06);margin:18px 0;}
+/* GENERATE BTN */
+.btn-generate{width:100%;padding:14px;background:var(--gold);color:#000;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:900;border:none;border-radius:9px;cursor:pointer;transition:all .25s;letter-spacing:.5px;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;}
+.btn-generate:hover{background:var(--gold2);transform:translateY(-1px);}
+.btn-generate.loading{opacity:.7;cursor:wait;}
+/* OUTPUT PANEL */
+.ca-output{background:var(--dark2);padding:32px;display:flex;flex-direction:column;gap:0;}
+.out-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;gap:12px;color:var(--silver2);}
+.out-empty .icon{font-size:52px;opacity:.3;}
+.out-empty p{font-size:14px;max-width:340px;line-height:1.7;}
+.out-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+.out-title{font-family:'Montserrat',sans-serif;font-size:16px;font-weight:900;color:var(--white);}
+.out-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.out-badge{background:rgba(200,169,81,.12);border:1px solid rgba(200,169,81,.25);color:var(--gold);font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:4px;}
+.out-stats{font-size:11px;color:var(--silver2);}
+.out-textarea{flex:1;width:100%;background:var(--charcoal);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:20px;font-family:'Inter',sans-serif;font-size:14px;color:var(--silver);line-height:1.9;outline:none;resize:none;min-height:420px;transition:border-color .2s;}
+.out-textarea:focus{border-color:rgba(200,169,81,.3);}
+.out-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;}
+.btn-act{padding:10px 18px;border-radius:8px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;cursor:pointer;border:none;transition:all .25s;display:flex;align-items:center;gap:6px;}
+.btn-copy{background:var(--gold);color:#000;}
+.btn-copy:hover{background:var(--gold2);}
+.btn-regen{background:var(--dark3);color:var(--silver);border:1px solid rgba(255,255,255,.1);}
+.btn-regen:hover{background:rgba(255,255,255,.06);}
+.btn-dl{background:rgba(200,169,81,.1);color:var(--gold);border:1px solid rgba(200,169,81,.25);}
+.btn-dl:hover{background:rgba(200,169,81,.18);}
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#000;padding:10px 20px;border-radius:8px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;opacity:0;transition:all .3s;z-index:9999;pointer-events:none;box-shadow:0 4px 20px rgba(200,169,81,.4);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+/* TOOL SWITCHER */
+.tool-switch{display:flex;gap:8px;margin-bottom:22px;background:var(--dark2);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:4px;}
+.ts-btn{flex:1;padding:8px 10px;border-radius:7px;border:none;background:transparent;color:var(--silver2);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;text-align:center;}
+.ts-btn.active{background:var(--gold);color:#000;}
+/* VERSION NAV */
+.version-nav{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;}
+.btn-nav{background:var(--dark3);color:var(--silver);border:1px solid rgba(255,255,255,.12);padding:8px 14px;font-size:12px;}
+.btn-nav:hover:not(:disabled){background:rgba(255,255,255,.08);}
+.btn-nav:disabled{opacity:.3;cursor:not-allowed;}
+.ver-counter{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);background:rgba(200,169,81,.1);border:1px solid rgba(200,169,81,.2);padding:6px 12px;border-radius:7px;white-space:nowrap;}
+@media(max-width:900px){.ca-wrap{grid-template-columns:1fr;}.ca-output{min-height:400px;}.top-links{display:none;}}
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<div class="top-bar">
+  <a href="index.html" class="top-bar-logo">
+    <img src="../images/logo.webp" alt="Peralta Car Sale">
+    <div class="top-bar-logo-text">PERALTA CAR SALE <span>Brand Suite</span></div>
+  </a>
+  <span class="page-id">06 — Content Creation Assistant</span>
+  <nav class="top-links">
+    <a href="brand-guidelines.html">Guidelines</a>
+    <a href="style-guide.html">Style Guide</a>
+    <a href="social-guide.html">Social Guide</a>
+    <a href="post-builder.html">⚡ Post Builder</a>
+    <a href="content-assistant.html" class="active">🧠 Content Assistant</a>
+  </nav>
+</div>
+
+<div class="ca-wrap">
+
+  <!-- LEFT: FORM -->
+  <div class="ca-form">
+
+    <div class="tool-switch">
+      <button class="ts-btn" onclick="window.location='post-builder.html'">⚡ Post Builder<br><span style="font-size:9px;font-weight:400;">Visual mockup + caption</span></button>
+      <button class="ts-btn active">🧠 Content Assistant<br><span style="font-size:9px;font-weight:400;">Scripts · Articles · Emails</span></button>
+    </div>
+
+    <div class="ca-form-title" data-i18n="ca.title">Content Creation Assistant</div>
+    <div class="ca-form-sub" data-i18n="ca.sub">Describe what you need — get a full draft in seconds, in brand voice, ready to publish.</div>
+
+    <!-- Content Topic -->
+    <div class="fg">
+      <label><span data-i18n="ca.topic">Content Topic</span> <span data-i18n="ca.topic.sub">— What is this content about?</span></label>
+      <textarea class="fi" id="f-topic" data-i18n-ph="ca.topic.ph" placeholder="e.g. Promote our 2021 GMC Yukon SLT — low miles, no-interest financing, bilingual team in Lake Worth FL"></textarea>
+    </div>
+
+    <!-- Content Purpose -->
+    <div class="fg">
+      <label><span data-i18n="ca.purpose">Content Purpose</span> <span data-i18n="ca.purpose.sub">— What do you want this to achieve?</span></label>
+      <textarea class="fi" id="f-purpose" data-i18n-ph="ca.purpose.ph" placeholder="e.g. Drive test drive bookings and phone calls from bilingual families in Palm Beach County"></textarea>
+    </div>
+
+    <!-- Target Audience -->
+    <div class="fg">
+      <label><span data-i18n="ca.audience">Target Audience</span> <span data-i18n="ca.audience.sub">— Who will read or watch this?</span></label>
+      <textarea class="fi" id="f-audience" data-i18n-ph="ca.audience.ph" placeholder="e.g. Spanish-speaking families aged 25–45 in Lake Worth looking for affordable pre-owned SUVs with financing"></textarea>
+    </div>
+
+    <div    <!-- Content Type -->
+    <div class="fg">
+      <label data-i18n="ca.type">Content Type</label>
+      <select class="fi" id="f-type" onchange="onTypeChange()">
+        <option value="video-script" data-i18n="ca.type.video">📹 Video Script (TikTok / Reel / YouTube)</option>
+        <option value="short-video" data-i18n="ca.type.shortvid">⚡ Short-Form Video Script (15–30 sec)</option>
+        <option value="blog" data-i18n="ca.type.blog">📝 Blog Post</option>
+        <option value="article" data-i18n="ca.type.article">📰 Editorial Article</option>
+        <option value="email" data-i18n="ca.type.email">📧 Email Newsletter</option>
+        <option value="whatsapp" data-i18n="ca.type.whatsapp">💬 WhatsApp Broadcast</option>
+        <option value="sms" data-i18n="ca.type.sms">📱 SMS / Text Message</option>
+        <option value="tweet" data-i18n="ca.type.tweet">🐦 X / Twitter Post</option>
+        <option value="caption" data-i18n="ca.type.caption">📸 Social Media Caption (Image Only)</option>
+        <option value="qa" data-i18n="ca.type.qa">❓ Q&amp;A / FAQ Post</option>
+        <option value="podcast" data-i18n="ca.type.podcast">🎤️ Podcast Episode Outline</option>
+        <option value="ad-copy" data-i18n="ca.type.adcopy">💰 Ad Copy (Facebook / Google)</option>
+      </select>
+    </div>
+� Ad Copy (Facebook / Google)</option>
+      </select>
+    </div>
+
+    <!-- Content Style -->
+    <div class="fg">
+      <label data-i18n="ca.style">Content Style</label>
+      <select class="fi" id="f-style">
+        <option value="formal" data-i18n="ca.style.formal">💼 Formal and Professional</option>
+        <option value="humorous" data-i18n="ca.style.humor">😄 Light and Humorous</option>
+        <option value="inspiring" data-i18n="ca.style.inspire">✨ Inspiring</option>
+        <option value="info-dense" data-i18n="ca.style.info">📊 Information Dense</option>
+        <option value="storytelling" data-i18n="ca.style.story">📖 Storytelling</option>
+        <option value="controversial" data-i18n="ca.style.bold">🔥 Controversial / Bold</option>
+        <option value="educational" data-i18n="ca.style.edu">🎓 Educational / How-To</option>
+        <option value="motivational" data-i18n="ca.style.motiv">💪 Motivational / Empowering</option>
+        <option value="conversational" data-i18n="ca.style.convo">🌿 Conversational / Natural</option>
+      </select>
+    </div>
+
+    <!-- Two col: Need Images + Platform -->
+    <div class="two-col">
+      <div class="fg">
+        <label data-i18n="ca.images">Need Images?</label>
+        <select class="fi" id="f-images">
+          <option value="yes" data-i18n="ca.img.yes">✅ Yes</option>
+          <option value="no" data-i18n="ca.img.no">✍️ No — text only</option>
+          <option value="maybe" data-i18n="ca.img.maybe">🤔 Maybe</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label data-i18n="ca.platform">Platform</label>
+        <select class="fi" id="f-platform">
+          <option value="" data-i18n="ca.plat.general">General</option>
+          <option value="tiktok" data-i18n="ca.plat.tiktok">TikTok</option>
+          <option value="instagram" data-i18n="ca.plat.ig">Instagram</option>
+          <option value="facebook" data-i18n="ca.plat.fb">Facebook</option>
+          <option value="twitter" data-i18n="ca.plat.twitter">X / Twitter</option>
+          <option value="youtube" data-i18n="ca.plat.yt">YouTube</option>
+          <option value="email" data-i18n="ca.plat.email">Email</option>
+          <option value="website" data-i18n="ca.plat.web">Website / Blog</option>
+          <option value="whatsapp" data-i18n="ca.plat.wa">WhatsApp</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Output Length -->
+    <div class="fg">
+      <label data-i18n="ca.length">Output Length</label>
+      <div class="len-row">
+        <button class="len-btn" onclick="setLen('short',this)"><span data-i18n="ca.len.short">⚡ Short</span><br><span style="font-size:9px;font-weight:400;" data-i18n="ca.len.short.sub">~100–200 words</span></button>
+        <button class="len-btn active" onclick="setLen('medium',this)"><span data-i18n="ca.len.medium">📄 Medium</span><br><span style="font-size:9px;font-weight:400;" data-i18n="ca.len.medium.sub">~300–500 words</span></button>
+        <button class="len-btn" onclick="setLen('long',this)"><span data-i18n="ca.len.long">📚 Long</span><br><span style="font-size:9px;font-weight:400;" data-i18n="ca.len.long.sub">~600–900 words</span></button>
+      </div>
+    </div>
+
+    <!-- Language -->
+    <div class="fg">
+      <label data-i18n="ca.language">Language</label>
+      <div class="lang-row">
+        <button class="lang-btn active" onclick="setLang('en',this)" data-i18n="lang.en">🇺🇸 English</button>
+        <button class="lang-btn" onclick="setLang('es',this)" data-i18n="lang.es">🇲🇽 Español</button>
+        <button class="lang-btn" onclick="setLang('bi',this)" data-i18n="lang.bi">🌎 Bilingual</button>
+      </div>
+    </div>
+
+    <div class="ca-divider"></div>
+
+    <button class="btn-generate" onclick="generate()" id="gen-btn">
+      <span>🧠</span> <span data-i18n="btn.generate">Generate Content</span>
+    </button>
+
+  </div>
+
+  <!-- RIGHT: OUTPUT -->
+  <div class="ca-output" id="output-panel">
+    <div class="out-empty" id="out-empty">
+      <div class="icon">🧠</div>
+      <h3 style="font-size:18px;margin-bottom:6px;">Your content will appear here</h3>
+      <p>Fill in the form on the left and click <strong style="color:var(--gold);">Generate Content</strong> to get a full draft in brand voice — ready to edit and publish.</p>
+      <div style="margin-top:20px;display:flex;flex-direction:column;gap:8px;text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:16px 18px;width:100%;max-width:380px;">
+        <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">What this tool generates</div>
+        <div style="font-size:12px;color:var(--silver2);line-height:1.7;">📹 TikTok &amp; Reel video scripts with hook + script + CTA<br>📝 Blog posts with headings, intro &amp; conclusion<br>📧 Full emails with subject line + body + signature<br>💬 WhatsApp broadcasts (short, punchy, effective)<br>❓ Q&amp;A posts for community engagement<br>🎙️ Podcast outlines with talking points<br>💰 Ad copy for Facebook &amp; Google<br>🐦 Tweet threads &amp; X posts</div>
+      </div>
+    </div>
+    <div id="out-result" style="display:none;flex-direction:column;height:100%;">
+      <div class="out-header">
+        <div class="out-title" id="out-title">Generated Content</div>
+        <div class="out-meta">
+          <span class="out-badge" id="out-type-badge">Video Script</span>
+          <span class="out-badge" id="out-style-badge">Formal</span>
+          <span class="out-badge" id="out-lang-badge">English</span>
+          <span class="out-stats" id="out-stats">0 words</span>
+        </div>
+      </div>
+      <textarea class="out-textarea" id="out-text" oninput="updateWordCount()"></textarea>
+      <div class="out-actions">
+        <button class="btn-act btn-copy" onclick="copyOutput()" data-i18n="btn.copy">📋 Copy All</button>
+        <button class="btn-act btn-regen" onclick="newVersion()" data-i18n="btn.newversion">🔄 New Version</button>
+        <button class="btn-act btn-dl" onclick="downloadTxt()" data-i18n="btn.download">⬇️ Download .txt</button>
+        <button class="btn-act btn-regen" onclick="openPostBuilder()" style="margin-left:auto;" data-i18n="btn.turnpost">⚡ Turn into Post →</button>
+      </div>
+      <div class="version-nav">
+        <button id="btn-prev" class="btn-act btn-nav" onclick="prevVersion()" disabled data-i18n="btn.prev">← Prev</button>
+        <span id="ver-counter" class="ver-counter">Version 1 of 1</span>
+        <button id="btn-next" class="btn-act btn-nav" onclick="nextVersion()" disabled data-i18n="btn.nextnav">Next →</button>
+        <span id="ver-diff" style="font-size:11px;color:var(--silver2);margin-left:4px;"></span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const state = { len: 'medium', lang: 'en' };
+let hasGenerated = false;
+const g = id => (document.getElementById(id)||{}).value || '';
+
+// Debounce helper
+function debounce(fn, ms) {
+  let timer;
+  return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), ms); };
+}
+const autoRegen = debounce(() => { if (hasGenerated) generate(true); }, 900);
+
+function setLen(l, el) {
+  state.len = l;
+  document.querySelectorAll('.len-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  if (hasGenerated) generate(true);
+}
+function setLang(l, el) {
+  state.lang = l;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  if (hasGenerated) generate(true);
+}
+function onTypeChange() { autoRegen(); }
+
+// -- VERSION HISTORY --
+const vHistory = [];
+let vIndex = -1;
+
+function addToHistory(content) {
+  // Truncate forward history if user navigated back then regenerated
+  if (vIndex < vHistory.length - 1) vHistory.splice(vIndex + 1);
+  vHistory.push(content);
+  vIndex = vHistory.length - 1;
+  updateVersionNav();
+}
+
+function prevVersion() {
+  if (vIndex > 0) {
+    vIndex--;
+    document.getElementById('out-text').value = vHistory[vIndex];
+    updateWordCount();
+    updateVersionNav();
+    showToast('← Showing version ' + (vIndex + 1));
+  }
+}
+
+function nextVersion() {
+  if (vIndex < vHistory.length - 1) {
+    vIndex++;
+    document.getElementById('out-text').value = vHistory[vIndex];
+    updateWordCount();
+    updateVersionNav();
+    showToast('→ Showing version ' + (vIndex + 1));
+  }
+}
+
+function updateVersionNav() {
+  const total = vHistory.length;
+  const cur = vIndex + 1;
+  const el = document.getElementById('ver-counter');
+  const prev = document.getElementById('btn-prev');
+  const next = document.getElementById('btn-next');
+  const diff = document.getElementById('ver-diff');
+  if (el) el.textContent = `Version ${cur} of ${total}`;
+  if (prev) prev.disabled = vIndex <= 0;
+  if (next) next.disabled = vIndex >= total - 1;
+  if (diff && total > 1) diff.textContent = total > 1 ? `${total - 1} variation${total > 2 ? 's' : ''} generated` : '';
+}
+
+function newVersion() {
+  generate(true); // generate a variation and add to history
+}
+
+// Wire all text inputs and selects to auto-regenerate
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('textarea.fi, select.fi').forEach(el => {
+    el.addEventListener('input', autoRegen);
+    el.addEventListener('change', autoRegen);
+  });
+});
+
+// ---- CONTENT GENERATORS ----
+// pick() randomly selects from an array — core of variation system
+function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+function getStyleGuide(style) {
+  const guides = {
+    formal: {
+      openers: [
+        'At Peralta Car Sale, we are committed to delivering excellence.',
+        'Quality, integrity, and transparency — that is the Peralta Car Sale promise.',
+        'We believe every customer deserves a professional, pressure-free experience.',
+        'Peralta Car Sale has been serving Palm Beach County families with honesty and care.'
+      ],
+      adj: ['reliable','trusted','professional','comprehensive'], energy: 'measured'
+    },
+    humorous: {
+      openers: [
+        'Okay, we might be slightly obsessed with great deals. 😄',
+        'Warning: viewing this vehicle may cause immediate car fever. 😅',
+        'We\'re not saying it\'s the best car on the lot... okay, we are. 😂',
+        'Plot twist: finding a great car doesn\'t have to be painful. 🎉'
+      ],
+      adj: ['fun','crazy-good','unbeatable','wild'], energy: 'playful'
+    },
+    inspiring: {
+      openers: [
+        'Every great journey starts with the right vehicle.',
+        'The road ahead is full of possibilities — let us help you get there.',
+        'Your next chapter begins with a single decision.',
+        'Life moves fast. Make sure you\'re in the right seat.'
+      ],
+      adj: ['empowering','life-changing','remarkable','transformative'], energy: 'uplifting'
+    },
+    'info-dense': {
+      openers: [
+        'Here are the facts you need to make a smart buying decision:',
+        'Before you buy a pre-owned vehicle, here\'s what the data shows:',
+        'Key statistics every buyer in Palm Beach County should know:',
+        'Let\'s cut through the noise and look at the numbers:'
+      ],
+      adj: ['proven','data-backed','tested','verified'], energy: 'factual'
+    },
+    storytelling: {
+      openers: [
+        'Let us tell you about a family that came to us not knowing what to expect...',
+        'Maria drove 45 minutes to see us. She left the same day — with keys in hand.',
+        'Carlos had been turned down by three dealers. Then he found Peralta Car Sale.',
+        'Sometimes the best car stories start with the simplest phone call.'
+      ],
+      adj: ['real','personal','genuine','human'], energy: 'narrative'
+    },
+    controversial: {
+      openers: [
+        'Most car dealers are hiding something. We\'re not.',
+        'The car industry doesn\'t want you to read this.',
+        'We said it before and we\'ll say it again: most dealerships are overcharging you.',
+        'Unpopular opinion: you don\'t need a perfect credit score to get a great car deal.'
+      ],
+      adj: ['bold','unfiltered','honest','direct'], energy: 'provocative'
+    },
+    educational: {
+      openers: [
+        'Here\'s what most people don\'t know about buying a pre-owned vehicle:',
+        '5 things your dealer should tell you — but usually doesn\'t:',
+        'Before you sign anything, read this.',
+        'Buying a used car in Florida? Here\'s what the experts say.'
+      ],
+      adj: ['informative','insightful','helpful','clear'], energy: 'teaching'
+    },
+    motivational: {
+      openers: [
+        'You deserve a vehicle that works as hard as you do.',
+        'Stop settling. Your dream car is closer than you think.',
+        'Every family deserves reliable transportation — no exceptions.',
+        'You worked hard for this. Let us help you get the vehicle you deserve.'
+      ],
+      adj: ['powerful','motivating','achievable','possible'], energy: 'energetic'
+    },
+    conversational: {
+      openers: [
+        'Real talk — if you\'re looking for a pre-owned vehicle in Lake Worth, read this.',
+        'Honestly? Finding a good used car shouldn\'t be this stressful.',
+        'Hey, let\'s be real with each other for a second.',
+        'I\'m just going to say what everyone\'s thinking about car shopping.'
+      ],
+      adj: ['casual','honest','friendly','real'], energy: 'natural'
+    }
+  };
+  const guide = guides[style] || guides['conversational'];
+  return { ...guide, opener: pick(guide.openers) };
+}
+
+function getBrandBlock(lang, cta) {
+  const ctaMap = {
+    'video-script': {en:'Call us at (561) 685-6184 or DM us — we respond fast!', es:'Llámanos al (561) 685-6184 o escríbenos. ¡Respondemos rápido!'},
+    'email': {en:'Visit us at 421 S H St, Lake Worth FL · Mon–Sat 10am–6pm · (561) 685-6184', es:'Visítanos en 421 S H St, Lake Worth FL · Lun–Sáb 10am–6pm · (561) 685-6184'},
+    default: {en:'📍 421 S H St, Lake Worth, FL · ☎️ (561) 685-6184 · Mon–Sat 10am–6pm', es:'📍 421 S H St, Lake Worth, FL · ☎️ (561) 685-6184 · Lun–Sáb 10am–6pm'}
+  };
+  const key = ctaMap[cta] ? cta : 'default';
+  return lang === 'es' ? (ctaMap[key].es || ctaMap['default'].es) : (ctaMap[key].en || ctaMap['default'].en);
+}
+
+function generate(silent) {
+  const topic    = g('f-topic') || 'Peralta Car Sale — pre-owned vehicles in Lake Worth, FL';
+  const purpose  = g('f-purpose') || 'Drive awareness and customer conversions';
+  const audience = g('f-audience') || 'Families in Palm Beach County looking for affordable pre-owned vehicles';
+  const type     = g('f-type');
+  const style    = g('f-style');
+  const lang     = state.lang;
+  const len      = state.len;
+  const sg       = getStyleGuide(style); // picks a random opener each call
+  const brand    = getBrandBlock(lang, type);
+  const isES     = lang === 'es';
+  const isBi     = lang === 'bi';
+  const vari     = Math.floor(Math.random() * 4); // 0-3 structural variation
+
+  const btn = document.getElementById('gen-btn');
+  if (!silent) {
+    btn.classList.add('loading');
+    btn.innerHTML = '⏳ Generating...';
+  } else {
+    const out = document.getElementById('out-text');
+    if (out) { out.style.opacity = '0.4'; }
+  }
+
+  const delay = silent ? 350 : 600;
+  setTimeout(() => {
+    const content = buildContent(type, topic, purpose, audience, sg, lang, len, brand, isES, isBi, vari);
+    showOutput(content, type, style, lang);
+    addToHistory(content); // add every generation to version history
+    hasGenerated = true;
+    btn.classList.remove('loading');
+    btn.innerHTML = '<span>🧠</span> Generate Content';
+    const out = document.getElementById('out-text');
+    if (out) { out.style.opacity = '1'; out.style.transition = 'opacity .35s'; }
+  }, delay);
+}
+
+function buildContent(type, topic, purpose, audience, sg, lang, len, brand, isES, isBi, vari) {
+  const short = len === 'short';
+  const long  = len === 'long';
+
+  const bilingual = (enText, esText) => isBi ? `${enText}\n\n---\n\n🇲🇽 ESPAÑOL:\n\n${esText}` : (isES ? esText : enText);
+
+  // Variation helpers — pick different phrases each generation
+  const hooks_en = [
+    `If you're in Palm Beach County and need a ${pick(['dependable','reliable','solid','quality'])} pre-owned vehicle — this is your moment.`,
+    `Here's something most people in Lake Worth don't know about buying a car:`,
+    `${topic} — and here's why this is bigger than you think.`,
+    `We're going to be straight with you. ${topic}`
+  ];
+  const hooks_es = [
+    `Si estás en Palm Beach County y necesitas un vehículo pre-owned de calidad — este es tu momento.`,
+    `Esto es lo que la mayoría de la gente en Lake Worth no sabe sobre comprar un auto:`,
+    `${topic} — y aquí está por qué esto es más importante de lo que crees.`,
+    `Vamos a ser directos contigo. ${topic}`
+  ];
+  const proofPoints_en = [
+    `We've helped over 500+ families in Palm Beach County drive home the same day — with zero pressure and zero hidden fees.`,
+    `Our customers come back because we treat them like family. Not just once — every single time.`,
+    `From first-time buyers to customers rebuilding credit, we've seen it all and we find solutions — not excuses.`,
+    `We don't just sell cars. We build relationships with the community we grew up in.`
+  ];
+  const proofPoints_es = [
+    `Hemos ayudado a más de 500 familias en Palm Beach County a irse manejando el mismo día — sin presión y sin cargos ocultos.`,
+    `Nuestros clientes regresan porque los tratamos como familia. No solo una vez — siempre.`,
+    `Desde compradores por primera vez hasta clientes reconstruyendo crédito, encontramos soluciones.`,
+    `No solo vendemos autos. Construimos relaciones con la comunidad en la que crecimos.`
+  ];
+  const closes_en = [
+    `Don't wait — the right vehicle at the right price doesn't stay available forever.`,
+    `Your next move starts here. Come see us.`,
+    `We're ready when you are. Same-day service available.`,
+    `Stop scrolling. Start driving. Come visit us today.`
+  ];
+  const closes_es = [
+    `No esperes — el vehículo correcto al precio correcto no dura para siempre.`,
+    `Tu próximo paso empieza aquí. Ven a vernos.`,
+    `Estamos listos cuando tú lo estés. Servicio el mismo día disponible.`,
+    `Deja de buscar. Empieza a manejar. Visítanos hoy.`
+  ];
+  const hook   = isES ? hooks_es[vari] : hooks_en[vari];
+  const proof  = isES ? proofPoints_es[vari] : proofPoints_en[vari];
+  const close  = isES ? closes_es[vari] : closes_en[vari];
+
+
+  switch(type) {
+
+    case 'video-script': return bilingual(
+`🎬 VIDEO SCRIPT — ${topic.split('.')[0].toUpperCase()}
+${'='.repeat(50)}
+
+📌 HOOK (first 3 seconds — must grab attention)
+"${sg.opener}"
+
+🎥 INTRO (0–5 sec)
+${hook}
+
+📋 MAIN CONTENT (5–${long?'90':'45'} sec)
+${topic}
+
+Here's what makes Peralta Car Sale different:
+→ No-interest financing — ALL credit types welcome
+→ Fully bilingual team — English AND Spanish
+→ No hidden fees, no pressure, no games
+→ WhatsApp walkthrough available — see the car before you visit
+
+${!short ? `🗣️ PROOF POINT (build trust)
+${proof}
+
+` : ''}📢 CALL TO ACTION (final ${short?'5':'10'} sec)
+${close}
+Call or DM us right now. The link is in our bio.
+
+${brand}
+
+🏷️ HASHTAGS
+#PeraltaCarSale #LakeWorthFL #UsedCars #CarDealer #WestPalmBeach #PalmBeachCounty #CarFinancing #AllCreditWelcome`,
+
+`🎬 GUIÓN DE VIDEO — ${topic.split('.')[0].toUpperCase()}
+${'='.repeat(50)}
+
+📌 GANCHO (primeros 3 segundos)
+"${sg.opener}"
+
+🎥 INTRO (0–5 seg)
+${hooks_es[vari]}
+
+📋 CONTENIDO PRINCIPAL (5–${long?'90':'45'} seg)
+${topic}
+
+Lo que nos hace diferentes en Peralta Car Sale:
+→ Financiamiento sin interés — TODOS los créditos bienvenidos
+→ Equipo completamente bilingüe
+→ Sin cargos ocultos, sin presión
+→ Recorrido por WhatsApp — ve el auto antes de visitarnos
+
+${!short ? `🗣️ PUNTO DE PRUEBA
+${proofPoints_es[vari]}
+
+` : ''}📢 LLAMADA A LA ACCIÓN
+${closes_es[vari]}
+Llámanos o escríbenos ahora.
+
+${brand}
+
+🏷️ HASHTAGS
+#PeraltaCarSale #AutosUsados #DealerBilingue #LakeWorthFL #FinanciamientoAutos`);
+
+    case 'short-video': return bilingual(
+`⚡ SHORT-FORM VIDEO SCRIPT (15–30 sec)
+${'='.repeat(50)}
+
+🪝 HOOK (0–3 sec) — SAY THIS ON CAMERA:
+"${sg.opener}"
+
+📸 VISUAL: [Show vehicle / lot / team]
+
+🗣️ BODY (3–20 sec):
+${hook}
+✅ No-interest financing
+✅ All credit welcome
+✅ Bilingual team ready for you
+
+🎯 CTA (final 5 sec):
+"${close}"
+
+📌 Contact: ${brand}
+
+📝 CAPTION TO POST:
+${sg.opener} ${topic} 🔥
+
+${pick(['Act fast — deals like this go quick!', 'Come see us before it\'s gone.', 'Your dream car is waiting. Just saying. 👀', 'No pressure. Just great deals.'])}
+
+#PeraltaCarSale #LakeWorthFL #UsedCars`,
+
+`⚡ GUIÓN VIDEO CORTO (15–30 seg)
+${'='.repeat(50)}
+
+🪝 GANCHO (0–3 seg):
+"${sg.opener}"
+
+🗣️ CUERPO (3–20 seg):
+${hooks_es[vari]}
+✅ Financiamiento sin interés
+✅ Todos los créditos
+✅ Equipo bilingüe
+
+🎯 CTA:
+"${closes_es[vari]}"
+
+📌 Contacto: ${brand}
+
+📝 PIE DE FOTO:
+${sg.opener} ${topic} 🔥
+
+${pick(['¡No esperes — las ofertas así se van rápido!', 'Ven a vernos antes de que se vaya.', 'Tu auto ideal te está esperando. 👀', 'Sin presión. Solo grandes tratos.'])}
+
+#PeraltaCarSale #AutosUsados`);
+
+    case 'blog': return bilingual(
+`📝 BLOG POST
+${'='.repeat(50)}
+
+TITLE: ${topic} — What You Need to Know Before You Buy
+
+SUBTITLE: ${purpose} | Serving Palm Beach County & Lake Worth, FL
+
+---
+
+INTRODUCTION
+
+${sg.opener}
+
+Whether you're a first-time buyer or upgrading your current vehicle, ${topic}. At Peralta Car Sale, we believe every family deserves a reliable vehicle at a fair price — with no pressure and no hidden fees.
+
+This article is written for: ${audience}.
+
+---
+
+${!short ? `SECTION 1: WHY THIS MATTERS
+
+Finding the right pre-owned vehicle can feel overwhelming. Prices are high, dealers are pushy, and financing terms are confusing. We get it — and that's exactly why we do things differently at Peralta Car Sale.
+
+Here's our promise to you:
+• Transparent pricing — what you see is what you pay
+• No-interest financing options available
+• All credit types welcome — no judgment
+• Full bilingual service (English & Spanish)
+• WhatsApp walkthroughs available before you visit
+
+SECTION 2: ${topic.toUpperCase()}
+
+${purpose}
+
+Our customers in Lake Worth, West Palm Beach, and Palm Beach County trust us because we treat every buyer like family. Whether you have excellent credit, challenged credit, or no credit history — we find solutions.
+
+${long ? `SECTION 3: WHO WE SERVE
+
+We specialize in serving: ${audience}.
+
+Our bilingual team is here to guide you through every step of the process — from browsing inventory to signing papers. We speak your language, literally and figuratively.
+
+SECTION 4: HOW IT WORKS
+
+1. Browse inventory online or visit the lot at 421 S H St, Lake Worth
+2. Pick your vehicle — we'll do a WhatsApp walkthrough if you can't visit
+3. Meet with our bilingual financing team — no-pressure, no judgment
+4. Drive home the same day
+
+` : ''}` : ''}CONCLUSION
+
+${sg.energy === 'uplifting' ? 'Your next chapter starts here.' : sg.energy === 'provocative' ? 'Stop settling for dealers who don\'t value your business.' : 'Come see us — we\'d love to help you find the perfect vehicle.'}
+
+${purpose}. ${brand}
+
+---
+
+TAGS: pre-owned cars Lake Worth FL, car dealer Palm Beach County, bilingual car dealership, no credit car loans Florida, used cars West Palm Beach`,
+
+`📝 ARTÍCULO DE BLOG
+${'='.repeat(50)}
+
+TÍTULO: ${topic} — Lo Que Debes Saber Antes de Comprar
+
+SUBTÍTULO: ${purpose} | Sirviendo Palm Beach County y Lake Worth, FL
+
+---
+
+INTRODUCCIÓN
+
+${sg.opener}
+
+Ya seas comprador por primera vez o estés buscando actualizar tu vehículo, ${topic}. En Peralta Car Sale creemos que cada familia merece un vehículo confiable a un precio justo — sin presiones y sin cargos ocultos.
+
+---
+
+SECCIÓN PRINCIPAL: ${topic.toUpperCase()}
+
+${purpose}
+
+Nuestros clientes en Lake Worth, West Palm Beach y Palm Beach County confían en nosotros porque los tratamos como familia.
+
+• Precios transparentes
+• Financiamiento sin interés disponible
+• Todos los créditos bienvenidos
+• Servicio completamente bilingüe
+• Recorridos por WhatsApp disponibles
+
+CONCLUSIÓN
+
+${brand}
+
+---
+
+ETIQUETAS: autos usados Lake Worth FL, dealer bilingüe, financiamiento sin interés Florida`);
+
+    case 'email': return bilingual(
+`📧 EMAIL NEWSLETTER
+${'='.repeat(50)}
+
+SUBJECT LINE: ${topic} — Don't Miss This 🔥
+PREHEADER: ${purpose} · All credit welcome · Bilingual team
+
+---
+
+Hi [First Name],
+
+${sg.opener}
+
+${topic}
+
+${purpose}. And we want to make it as easy as possible for you and your family.
+
+Here's what's waiting for you at Peralta Car Sale:
+
+✅ No-interest financing available
+✅ All credit types welcome — no judgment
+✅ Bilingual English / Spanish service
+✅ WhatsApp vehicle walkthroughs
+✅ No hidden fees. Ever.
+
+${!short ? `We're talking the real deal here. Our team — born and raised in this community — genuinely cares about getting you into the right vehicle at the right price.
+
+${long ? `Here's what some of our customers say:
+⭐⭐⭐⭐⭐ "The whole process was smooth and they made me feel like family." — Maria R., Lake Worth
+⭐⭐⭐⭐⭐ "My credit wasn't perfect but they worked with me and I drove off the same day." — Carlos M., Boynton Beach
+
+` : ''}` : ''}Ready to take the next step?
+
+👉 Call us: (561) 685-6184
+👉 WhatsApp: Message us any time
+👉 Visit: 421 S H St, Lake Worth, FL (Mon–Sat 10am–6pm)
+
+We'd love to see you,
+
+The Peralta Car Sale Team
+${brand}
+
+---
+P.S. ${sg.energy === 'playful' ? 'Life\'s too short for a bad car deal. 😄' : 'All credit welcome. No pressure. Just honest deals.'}`,
+
+`📧 CORREO ELECTRÓNICO
+${'='.repeat(50)}
+
+ASUNTO: ${topic} — No Te Lo Pierdas 🔥
+PREENCABEZADO: ${purpose} · Todos los créditos · Equipo bilingüe
+
+---
+
+Hola [Nombre],
+
+${sg.opener}
+
+${topic}
+
+${purpose}. Y queremos que sea lo más fácil posible para ti y tu familia.
+
+Esto es lo que te espera en Peralta Car Sale:
+
+✅ Financiamiento sin interés disponible
+✅ Todos los créditos bienvenidos — sin juicios
+✅ Servicio bilingüe Inglés / Español
+✅ Recorridos del vehículo por WhatsApp
+✅ Sin cargos ocultos. Nunca.
+
+¿Listo para dar el siguiente paso?
+
+👉 Llámanos: (561) 685-6184
+👉 WhatsApp: Escríbenos en cualquier momento
+👉 Visítanos: 421 S H St, Lake Worth, FL (Lun–Sáb 10am–6pm)
+
+Con cariño,
+
+El Equipo de Peralta Car Sale
+${brand}`);
+
+    case 'whatsapp': return bilingual(
+`💬 WHATSAPP BROADCAST MESSAGE
+${'='.repeat(50)}
+
+${sg.opener} 🚗
+
+${topic}
+
+✅ No-interest financing
+✅ All credit welcome  
+✅ Bilingual team ready!
+
+📞 Call or reply to this message
+📍 421 S H St, Lake Worth FL
+⏰ Mon–Sat 10am–6pm
+
+#PeraltaCarSale`,
+
+`💬 MENSAJE DE DIFUSIÓN WHATSAPP
+${'='.repeat(50)}
+
+${sg.opener} 🚗
+
+${topic}
+
+✅ Financiamiento sin interés
+✅ Todos los créditos
+✅ Equipo bilingüe listo!
+
+📞 Llama o responde este mensaje
+📍 421 S H St, Lake Worth FL
+⏰ Lun–Sáb 10am–6pm
+
+#PeraltaCarSale`);
+
+    case 'tweet': return bilingual(
+`🐦 X / TWITTER POST(S)
+${'='.repeat(50)}
+
+SINGLE TWEET (≤280 chars):
+${sg.opener} ${topic.substring(0,80)}. All credit welcome. No pressure. 📍 Lake Worth FL ☎️ (561) 685-6184 #PeraltaCarSale #UsedCars #LakeWorthFL
+
+---
+${!short ? `THREAD (if you want more reach):
+
+1/ ${sg.opener}
+
+2/ ${topic} — here's why that matters for buyers in Palm Beach County:
+
+3/ At Peralta Car Sale:
+✅ No-interest financing
+✅ All credit types
+✅ Bilingual team (EN/ES)
+✅ WhatsApp walkthroughs
+
+4/ ${purpose}. 📍 421 S H St, Lake Worth FL ☎️ (561) 685-6184
+
+#PeraltaCarSale #WestPalmBeach #CarDealing #UsedCars` : ''}`,
+
+`🐦 X / TWITTER
+${'='.repeat(50)}
+
+TWEET ÚNICO:
+${sg.opener} ${topic.substring(0,80)}. Todos los créditos. Sin presión. 📍 Lake Worth FL ☎️ (561) 685-6184 #PeraltaCarSale #AutosUsados`);
+
+    case 'caption': return bilingual(
+`📸 SOCIAL MEDIA CAPTION (IMAGE POST)
+${'='.repeat(50)}
+
+CAPTION:
+${sg.opener}
+
+${topic}
+
+✅ No-interest financing available
+✅ All credit welcome
+✅ Bilingual team — English & Spanish  
+✅ WhatsApp walkthroughs available
+
+${purpose}
+
+${brand}
+
+HASHTAGS:
+#PeraltaCarSale #LakeWorthFL #WestPalmBeach #PalmBeachCounty #UsedCars #CarDealer #PreOwnedVehicles #CarFinancing #AllCreditWelcome #BilingualDealer #SouthFlorida`,
+
+`📸 PIE DE FOTO PARA REDES SOCIALES
+${'='.repeat(50)}
+
+PIE DE FOTO:
+${sg.opener}
+
+${topic}
+
+✅ Financiamiento sin interés
+✅ Todos los créditos bienvenidos
+✅ Equipo bilingüe
+✅ Video del auto por WhatsApp
+
+${brand}
+
+HASHTAGS:
+#PeraltaCarSale #AutosUsados #DealerBilingue #LakeWorthFL #FinanciamientoAutos #TodosLosCreditosBienvenidos`);
+
+    case 'qa': return bilingual(
+`❓ Q&A / FAQ POST
+${'='.repeat(50)}
+
+TOPIC: ${topic}
+
+---
+
+Q: ${purpose.endsWith('?') ? purpose : purpose + '?'}
+A: ${sg.opener} At Peralta Car Sale, we make it simple: ${topic}. Our bilingual team walks you through every step with zero pressure.
+
+Q: Do I need good credit to get approved?
+A: Not at all. We work with ALL credit types — first-time buyers, challenged credit, no credit history. We find solutions, not reasons to say no.
+
+Q: Do you offer financing?
+A: Yes! We offer no-interest financing options that can save you thousands. Our financing team is bilingual and will explain everything clearly.
+
+Q: Can I see the vehicle before I visit?
+A: Absolutely — we offer WhatsApp video walkthroughs. Text or call us at (561) 685-6184 and we'll show you the car in real time.
+
+${!short ? `Q: Where are you located and what are your hours?
+A: We're at 421 S H St, Lake Worth, FL. Open Monday–Saturday, 10am–6pm. Walk-ins welcome!
+
+Q: Who is this for?
+A: ${audience}. We proudly serve Lake Worth, West Palm Beach, Boynton Beach, and all of Palm Beach County.
+
+${long ? `Q: What makes Peralta Car Sale different from other dealers?
+A: We're a family-owned dealership rooted in the Lake Worth community. We speak your language (literally — our team is bilingual), we treat you like family, and we never hide fees or pressure you into a purchase. Our goal is your satisfaction, not just a sale.` : ''}` : ''}
+
+${brand}`,
+
+`❓ PREGUNTAS Y RESPUESTAS
+${'='.repeat(50)}
+
+TEMA: ${topic}
+
+---
+
+P: ¿Necesito buen crédito para que me aprueben?
+R: Para nada. En Peralta Car Sale trabajamos con TODOS los tipos de crédito — compradores por primera vez, crédito dañado, sin historial. Encontramos soluciones.
+
+P: ¿Ofrecen financiamiento?
+R: ¡Sí! Ofrecemos opciones de financiamiento sin interés. Nuestro equipo bilingüe te explicará todo claramente y sin presión.
+
+P: ¿Puedo ver el vehículo antes de ir?
+R: Por supuesto — ofrecemos recorridos en video por WhatsApp. Escríbenos o llama al (561) 685-6184.
+
+${brand}`);
+
+    case 'podcast': return bilingual(
+`🎙️ PODCAST EPISODE OUTLINE
+${'='.repeat(50)}
+
+EPISODE TITLE: ${topic}
+TARGET AUDIENCE: ${audience}
+EPISODE GOAL: ${purpose}
+
+ESTIMATED LENGTH: ${short ? '10–15 min' : long ? '35–45 min' : '20–25 min'}
+
+---
+
+🎬 INTRO (2 min)
+• Welcome listeners and introduce today's topic
+• Hook: "${sg.opener}"
+• Why this episode matters: ${purpose}
+
+📋 SEGMENT 1 — SETTING THE SCENE (${short?'3':'5'} min)
+• The car buying landscape in South Florida
+• What families in Palm Beach County face when shopping for a pre-owned vehicle
+• The challenge of financing with imperfect credit
+• Key talking point: ${topic}
+
+📋 SEGMENT 2 — THE PERALTA DIFFERENCE (${short?'3':'7'} min)
+• No-interest financing — how it works and who qualifies
+• Bilingual service — why this matters for the community
+• Transparent pricing — no hidden fees promise
+• WhatsApp walkthroughs — meeting buyers where they are
+
+${!short ? `📋 SEGMENT 3 — PRACTICAL TIPS (${long?'10':'5'} min)
+• 5 questions to ask any car dealer before you buy
+• How to understand financing terms (explained simply)
+• What to bring when visiting a dealership
+• Red flags to watch out for
+
+${long ? `📋 SEGMENT 4 — COMMUNITY SPOTLIGHT (7 min)
+• Feature a customer story (bilingual family found their SUV)
+• How the dealership gives back to the Lake Worth community
+• The bilingual team — their backgrounds and why they care
+
+` : ''}` : ''}🎯 OUTRO & CTA (2 min)
+• Summary of key takeaways
+• Call to action: ${brand}
+• Thank listeners + tease next episode
+
+---
+
+SHOW NOTES:
+📍 Peralta Car Sale — 421 S H St, Lake Worth, FL
+☎️ (561) 685-6184
+Mon–Sat 10am–6pm
+
+SUGGESTED TAGS: #PeraltaCarSale #CarBuying #LakeWorthFL #BilingualDealer #UsedCars`,
+
+`🎙️ ESQUEMA DE EPISODIO DE PODCAST
+${'='.repeat(50)}
+
+TÍTULO DEL EPISODIO: ${topic}
+AUDIENCIA: ${audience}
+OBJETIVO: ${purpose}
+
+---
+
+🎬 INTRO (2 min)
+• Bienvenida a los oyentes
+• Gancho: "${sg.opener}"
+
+📋 SEGMENTO 1 — EL CONTEXTO (5 min)
+• La realidad de comprar un auto en el sur de Florida
+• Los desafíos del financiamiento con crédito imperfecto
+• Tema principal: ${topic}
+
+📋 SEGMENTO 2 — LA DIFERENCIA PERALTA (7 min)
+• Financiamiento sin interés — cómo funciona
+• Servicio bilingüe — por qué importa
+• Precios transparentes — sin cargos ocultos
+
+🎯 CIERRE Y CTA (2 min)
+• ${brand}`);
+
+    case 'ad-copy': return bilingual(
+`💰 AD COPY — ${topic.split('.')[0].toUpperCase()}
+${'='.repeat(50)}
+
+--- FACEBOOK / INSTAGRAM AD ---
+
+HEADLINE 1: ${sg.opener}
+HEADLINE 2: All Credit Welcome — No-Interest Financing Available
+HEADLINE 3: Bilingual Team · Lake Worth, FL
+
+PRIMARY TEXT:
+${topic}
+
+${purpose}.
+
+✅ No-interest financing
+✅ All credit types approved
+✅ Bilingual English/Spanish service
+✅ No hidden fees — ever
+
+${brand}
+
+CTA BUTTON: Learn More / Call Now / Get Quote
+
+---
+${!short ? `GOOGLE AD:
+
+HEADLINE 1 (30 chars): ${topic.substring(0,28)}
+HEADLINE 2 (30 chars): All Credit Welcome FL
+HEADLINE 3 (30 chars): Bilingual Car Dealer
+
+DESCRIPTION 1 (90 chars): Pre-owned vehicles in Lake Worth. No-interest financing. All credit welcome.
+DESCRIPTION 2 (90 chars): Bilingual English/Spanish team. No hidden fees. Call (561) 685-6184 today!
+
+FINAL URL: [Your website URL]
+` : ''}`,
+
+`💰 COPIA PUBLICITARIA
+${'='.repeat(50)}
+
+--- ANUNCIO FACEBOOK / INSTAGRAM ---
+
+TÍTULO 1: ${sg.opener}
+TÍTULO 2: Todos los Créditos — Financiamiento Sin Interés
+TÍTULO 3: Equipo Bilingüe · Lake Worth, FL
+
+TEXTO PRINCIPAL:
+${topic}
+
+${purpose}.
+
+✅ Financiamiento sin interés
+✅ Todos los créditos aprobados
+✅ Servicio bilingüe
+✅ Sin cargos ocultos
+
+${brand}`);
+
+    default: return `${sg.opener}\n\n${topic}\n\nPurpose: ${purpose}\nAudience: ${audience}\n\n${brand}`;
+  }
+}
+
+function showOutput(content, type, style, lang) {
+  const typeLabels = {'video-script':'Video Script','short-video':'Short Video','blog':'Blog Post','article':'Article','email':'Email','whatsapp':'WhatsApp','sms':'SMS','tweet':'X / Tweet','caption':'Social Caption','qa':'Q&A','podcast':'Podcast Outline','ad-copy':'Ad Copy'};
+  const styleLables = {'formal':'Formal','humorous':'Humorous','inspiring':'Inspiring','info-dense':'Info Dense','storytelling':'Storytelling','controversial':'Controversial','educational':'Educational','motivational':'Motivational','conversational':'Conversational'};
+  const langLabels = {'en':'English','es':'Español','bi':'Bilingual'};
+
+  document.getElementById('out-empty').style.display = 'none';
+  const res = document.getElementById('out-result');
+  res.style.display = 'flex';
+  document.getElementById('out-title').textContent = `Generated: ${typeLabels[type] || type}`;
+  document.getElementById('out-type-badge').textContent = typeLabels[type] || type;
+  document.getElementById('out-style-badge').textContent = styleLables[style] || style;
+  document.getElementById('out-lang-badge').textContent = langLabels[lang] || lang;
+  document.getElementById('out-text').value = content;
+  updateWordCount();
+}
+
+function updateWordCount() {
+  const words = (document.getElementById('out-text').value.match(/\b\w+\b/g) || []).length;
+  document.getElementById('out-stats').textContent = `${words} words`;
+}
+
+function copyOutput() {
+  navigator.clipboard.writeText(document.getElementById('out-text').value)
+    .then(() => showToast('✓ Copied to clipboard!'));
+}
+
+function downloadTxt() {
+  const content = document.getElementById('out-text').value;
+  if (!content.trim()) { showToast('⚠️ Generate content first!'); return; }
+  const type = g('f-type');
+  const blob = new Blob([content], {type: 'text/plain;charset=utf-8'});
+  const url  = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `peralta-${type || 'content'}-${Date.now()}.txt`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+  showToast('✓ Downloaded as .txt!');
+}
+
+function openPostBuilder() {
+  window.open('post-builder.html', '_blank');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+</script>
+<script src="lang.js"></script>
+</body>
+
+</html>

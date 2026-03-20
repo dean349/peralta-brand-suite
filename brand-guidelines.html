@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Guidelines — Peralta Car Sale Brand Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:    #0D0D0D;
+  --charcoal: #1A1A1A;
+  --dark2:    #242424;
+  --dark3:    #2E2E2E;
+  --silver:   #C8C8C8;
+  --silver2:  #9A9A9A;
+  --gold:     #C8A951;
+  --gold2:    #E8C96A;
+  --white:    #FFFFFF;
+  --green:    #25D366;
+  --radius:   10px;
+  --trans:    all .25s ease;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--silver); min-height: 100vh; overflow-x: hidden; }
+h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; color: var(--white); line-height: 1.2; }
+a { color: var(--gold); text-decoration: none; transition: var(--trans); }
+a:hover { color: var(--gold2); }
+
+/* ─── TOP BAR ─── */
+.top-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 32px; border-bottom: 1px solid rgba(200,169,81,.15);
+  background: rgba(13,13,13,.98); position: sticky; top: 0; z-index: 200;
+  backdrop-filter: blur(12px);
+}
+.top-bar-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.top-bar-logo img { width: 44px; height: 44px; border-radius: 8px; object-fit: contain; border: 1px solid rgba(200,169,81,.2); background: var(--charcoal); }
+.top-bar-logo-text { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 900; color: var(--white); letter-spacing: .3px; line-height: 1.1; }
+.top-bar-logo-text span { display: block; font-size: 9px; font-weight: 600; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-top: 1px; }
+.back-link { display: flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--silver2); transition: var(--trans); }
+.back-link:hover { color: var(--gold); }
+.page-id { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); opacity: .8; }
+.top-links { display: flex; gap: 4px; }
+.top-links a { padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--silver2); font-family: 'Montserrat', sans-serif; transition: var(--trans); }
+.top-links a:hover { color: var(--gold); background: rgba(200,169,81,.08); }
+
+/* ─── LAYOUT ─── */
+.layout { display: flex; min-height: calc(100vh - 57px); }
+.sidebar {
+  width: 260px; flex-shrink: 0; border-right: 1px solid rgba(255,255,255,.06);
+  padding: 32px 0; position: sticky; top: 57px; height: calc(100vh - 57px);
+  overflow-y: auto; background: rgba(13,13,13,.6);
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(200,169,81,.3); border-radius: 4px; }
+.sb-section-label {
+  font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--silver2);
+  padding: 20px 24px 8px; opacity: .6;
+}
+.sb-link {
+  display: block; padding: 9px 24px; font-size: 13px; font-weight: 500;
+  color: var(--silver2); transition: var(--trans); border-left: 2px solid transparent;
+}
+.sb-link:hover { color: var(--gold); background: rgba(200,169,81,.04); border-left-color: rgba(200,169,81,.4); }
+.sb-link.active { color: var(--gold); border-left-color: var(--gold); background: rgba(200,169,81,.06); font-weight: 600; }
+.sb-divider { height: 1px; background: rgba(255,255,255,.05); margin: 16px 24px; }
+.main { flex: 1; padding: 56px 64px; max-width: 920px; }
+
+/* ─── SECTION HEADER ─── */
+.section-tag {
+  font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700;
+  letter-spacing: 4px; text-transform: uppercase; color: var(--gold);
+  opacity: .8; margin-bottom: 12px; display: block;
+}
+.section-title { font-size: clamp(28px,4vw,40px); font-weight: 900; margin-bottom: 8px; }
+.section-desc { color: var(--silver2); font-size: 15px; line-height: 1.7; max-width: 600px; margin-bottom: 48px; }
+.divider { height: 1px; background: rgba(255,255,255,.06); margin: 60px 0; }
+
+/* ─── CARDS ─── */
+.card { background: var(--charcoal); border: 1px solid rgba(255,255,255,.07); border-radius: var(--radius); padding: 28px 32px; }
+.card + .card { margin-top: 16px; }
+
+/* ─── MISSION / VISION ─── */
+.mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.mv-card {
+  background: var(--charcoal); border: 1px solid rgba(255,255,255,.07); border-radius: var(--radius); padding: 32px;
+  position: relative; overflow: hidden;
+}
+.mv-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+}
+.mv-label { font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); opacity: .7; margin-bottom: 14px; display: block; }
+.mv-card h3 { font-size: 18px; font-weight: 900; margin-bottom: 12px; }
+.mv-card p { font-size: 14px; line-height: 1.8; color: var(--silver2); }
+
+/* ─── VALUES ─── */
+.values-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.value-card {
+  background: var(--charcoal); border: 1px solid rgba(255,255,255,.07); border-radius: var(--radius);
+  padding: 24px; transition: var(--trans); display: flex; gap: 16px; align-items: flex-start;
+}
+.value-card:hover { border-color: rgba(200,169,81,.3); }
+.v-num {
+  width: 32px; height: 32px; border-radius: 8px; background: rgba(200,169,81,.12);
+  border: 1px solid rgba(200,169,81,.2); display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 900; color: var(--gold); flex-shrink: 0;
+}
+.v-content h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--white); }
+.v-content p { font-size: 13px; color: var(--silver2); line-height: 1.7; }
+
+/* ─── COMPETITIVE TABLE ─── */
+.comp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.comp-table th {
+  font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; color: var(--silver2);
+  padding: 12px 16px; text-align: left; background: var(--dark2);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.comp-table th.highlight { color: var(--gold); }
+.comp-table td { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.04); vertical-align: middle; }
+.comp-table tr:last-child td { border-bottom: none; }
+.comp-table tr:hover td { background: rgba(255,255,255,.015); }
+.feat-name { color: var(--silver); font-weight: 500; }
+.check { color: #4ade80; font-weight: 700; font-size: 16px; }
+.cross { color: #ef4444; font-weight: 700; font-size: 16px; }
+.partial { color: #f8a732; font-weight: 700; font-size: 14px; }
+.pcs-col { background: rgba(200,169,81,.04); }
+
+/* ─── BRAND PERSONA ─── */
+.persona-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.persona-tag {
+  background: var(--charcoal); border: 1px solid rgba(255,255,255,.07); border-radius: 8px;
+  padding: 18px 16px; text-align: center; transition: var(--trans);
+}
+.persona-tag:hover { border-color: rgba(200,169,81,.3); transform: translateY(-2px); }
+.persona-emoji { font-size: 28px; margin-bottom: 10px; display: block; }
+.persona-tag h4 { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.persona-tag p { font-size: 12px; color: var(--silver2); line-height: 1.6; }
+
+/* ─── THE ENEMY ─── */
+.enemy-list { display: flex; flex-direction: column; gap: 0; }
+.enemy-item { display: flex; gap: 20px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+.enemy-item:last-child { border-bottom: none; }
+.enemy-num { width: 28px; height: 28px; border-radius: 50%; background: rgba(200,169,81,.1); border: 1px solid rgba(200,169,81,.25); display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+.enemy-text strong { display: block; color: var(--white); font-size: 15px; margin-bottom: 4px; }
+.enemy-text p { font-size: 13px; color: var(--silver2); line-height: 1.6; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) { .sidebar { display: none; } .main { padding: 40px 28px; } }
+@media (max-width: 600px) { .mv-grid, .values-grid, .persona-grid { grid-template-columns: 1fr; } .top-links { display: none; } }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <a href="index.html" class="top-bar-logo">
+    <img src="../images/logo.webp" alt="Peralta Car Sale">
+    <div class="top-bar-logo-text">PERALTA CAR SALE <span>Brand Suite</span></div>
+  </a>
+  <span class="page-id">01 — Brand Guidelines</span>
+  <nav class="top-links">
+    <a href="brand-kit.html">Brand Kit</a>
+    <a href="style-guide.html">Style Guide</a>
+    <a href="social-guide.html">Social Guide</a>
+  </nav>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sb-section-label">Foundation</div>
+    <a href="#mission" class="sb-link active">Mission & Vision</a>
+    <a href="#values" class="sb-link">Core Values</a>
+    <a href="#persona" class="sb-link">Brand Persona</a>
+
+    <div class="sb-divider"></div>
+    <div class="sb-section-label">Identity</div>
+    <a href="#positioning" class="sb-link">Brand Positioning</a>
+    <a href="#competitive" class="sb-link">Competitive Matrix</a>
+    <a href="#enemy" class="sb-link">The Problem We Solve</a>
+
+    <div class="sb-divider"></div>
+    <div class="sb-section-label">Other Docs</div>
+    <a href="brand-kit.html" class="sb-link">→ Brand Kit</a>
+    <a href="style-guide.html" class="sb-link">→ Style Guide</a>
+    <a href="social-guide.html" class="sb-link">→ Social Guide</a>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- PAGE INTRO -->
+    <span class="section-tag">Brand Guidelines</span>
+    <h1 class="section-title">Who We Are &amp; What We Stand For</h1>
+    <p class="section-desc">Peralta Car Sale's foundational brand principles — our mission, values, positioning, and the community we serve.</p>
+
+    <!-- MISSION & VISION -->
+    <section id="mission">
+      <h2 style="font-size:22px; margin-bottom:20px;">Mission &amp; Vision</h2>
+      <div class="mv-grid">
+        <div class="mv-card">
+          <span class="mv-label">Mission · What We Do Now</span>
+          <h3>Treat Every Customer Like Family</h3>
+          <p>To provide quality pre-owned vehicles and complete automotive services to the Lake Worth community — with honesty, transparent pricing, bilingual support, and zero pressure. We make car ownership accessible to everyone regardless of credit history.</p>
+        </div>
+        <div class="mv-card">
+          <span class="mv-label">Vision · What We're Building Toward</span>
+          <h3>Palm Beach County's Most Trusted Independent Dealer</h3>
+          <p>To become the go-to bilingual automotive resource for all of South Florida — where every customer, regardless of language or credit background, feels welcomed, respected, and drives away confident in their purchase.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CORE VALUES -->
+    <section id="values">
+      <h2 style="font-size:22px; margin-bottom:20px;">Core Values</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="v-num">01</div>
+          <div class="v-content">
+            <h4>🤝 Honesty First</h4>
+            <p>Transparent pricing, clear contracts, no hidden fees — ever. We explain every line of your deal. No bait-and-switch, no pressure tactics.</p>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="v-num">02</div>
+          <div class="v-content">
+            <h4>💬 Bilingual &amp; Welcoming</h4>
+            <p>We serve our entire community in English &amp; Spanish. Every customer is welcomed at PCS — no language barrier, no second-class service.</p>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="v-num">03</div>
+          <div class="v-content">
+            <h4>🔧 Full-Service Commitment</h4>
+            <p>Sales, financing, mechanical repair, and body &amp; paint — one trusted location for all your automotive needs. We don't just sell; we keep you moving.</p>
+          </div>
+        </div>
+        <div class="value-card">
+          <div class="v-num">04</div>
+          <div class="v-content">
+            <h4>💙 Community Proud</h4>
+            <p>We are neighbors in Lake Worth, proudly serving Palm Beach County. We reinvest in the community that trusts us — your success is our success.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BRAND PERSONA -->
+    <section id="persona">
+      <h2 style="font-size:22px; margin-bottom:8px;">Brand Persona</h2>
+      <p style="color:var(--silver2);font-size:14px;margin-bottom:24px;">If Peralta Car Sale were a person, they would be described as:</p>
+      <div class="persona-grid">
+        <div class="persona-tag">
+          <span class="persona-emoji">🤝</span>
+          <h4>Trustworthy</h4>
+          <p>Keeps every promise. No surprises after you sign.</p>
+        </div>
+        <div class="persona-tag">
+          <span class="persona-emoji">🌍</span>
+          <h4>Bilingual</h4>
+          <p>Comfortable in two languages, two cultures. Truly inclusive.</p>
+        </div>
+        <div class="persona-tag">
+          <span class="persona-emoji">🏘️</span>
+          <h4>Community-Rooted</h4>
+          <p>A real neighbor — not a chain store. Personal and accountable.</p>
+        </div>
+        <div class="persona-tag">
+          <span class="persona-emoji">💪</span>
+          <h4>Empowering</h4>
+          <p>Makes the car-buying process easy and confident, even for bad credit.</p>
+        </div>
+        <div class="persona-tag">
+          <span class="persona-emoji">🛠️</span>
+          <h4>Expert</h4>
+          <p>Knowledgeable in sales, mechanics, and body work. One-stop expertise.</p>
+        </div>
+        <div class="persona-tag">
+          <span class="persona-emoji">🎯</span>
+          <h4>Direct</h4>
+          <p>Straightforward pricing. Says what it means, means what it says.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BRAND POSITIONING -->
+    <section id="positioning">
+      <h2 style="font-size:22px; margin-bottom:20px;">Brand Positioning</h2>
+      <div class="card">
+        <h3 style="font-size:16px;color:var(--gold);margin-bottom:12px;">Positioning Statement</h3>
+        <p style="font-size:16px;line-height:1.8;font-style:italic;color:var(--silver);border-left:3px solid var(--gold);padding-left:20px;">"For bilingual South Florida families who need a reliable vehicle and honest automotive service, Peralta Car Sale is the independent dealer that delivers fair pricing, full service under one roof, and a genuine community connection — in both English and Spanish."</p>
+      </div>
+      <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:28px;margin-bottom:8px;">🎯</div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Target Market</div>
+          <p style="font-size:13px;color:var(--silver2);">Bilingual EN/ES families in Lake Worth &amp; Palm Beach County with budgets of $12K–$45K</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:28px;margin-bottom:8px;">⚡</div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Key Differentiator</div>
+          <p style="font-size:13px;color:var(--silver2);">True bilingual service + full repair &amp; paint shop + no-interest financing under one roof</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:28px;margin-bottom:8px;">🏆</div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Brand Promise</div>
+          <p style="font-size:13px;color:var(--silver2);">"Treated like family" — honest, respectful, and personalized from first call to final signature</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- COMPETITIVE MATRIX -->
+    <section id="competitive">
+      <h2 style="font-size:22px; margin-bottom:20px;">Competitive Matrix</h2>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Feature / Capability</th>
+              <th class="highlight pcs-col">Peralta Car Sale ⭐</th>
+              <th>Large Franchised Dealer</th>
+              <th>Generic Buy Here Pay Here</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="feat-name">True Bilingual Service (EN/ES)</td>
+              <td class="pcs-col"><span class="check">✓ Full</span></td>
+              <td><span class="partial">◐ Limited</span></td>
+              <td><span class="partial">◐ Varies</span></td>
+            </tr>
+            <tr>
+              <td class="feat-name">No-Interest Financing</td>
+              <td class="pcs-col"><span class="check">✓ Yes</span></td>
+              <td><span class="cross">✗ No</span></td>
+              <td><span class="cross">✗ High APR</span></td>
+            </tr>
+            <tr>
+              <td class="feat-name">On-Site Auto Repair Shop</td>
+              <td class="pcs-col"><span class="check">✓ Full Service</span></td>
+              <td><span class="check">✓ Yes</span></td>
+              <td><span class="cross">✗ No</span></td>
+            </tr>
+            <tr>
+              <td class="feat-name">Paint &amp; Body Shop On-Site</td>
+              <td class="pcs-col"><span class="check">✓ Yes</span></td>
+              <td><span class="partial">◐ Some</span></td>
+              <td><span class="cross">✗ No</span></td>
+            </tr>
+            <tr>
+              <td class="feat-name">Independent / No-Pressure Sales</td>
+              <td class="pcs-col"><span class="check">✓ Always</span></td>
+              <td><span class="cross">✗ High Pressure</span></td>
+              <td><span class="partial">◐ Varies</span></td>
+            </tr>
+            <tr>
+              <td class="feat-name">Transparent / Honest Pricing</td>
+              <td class="pcs-col"><span class="check">✓ Yes</span></td>
+              <td><span class="cross">✗ Hidden Fees</span></td>
+              <td><span class="cross">✗ Opaque</span></td>
+            </tr>
+            <tr>
+              <td class="feat-name">Bad Credit Welcome</td>
+              <td class="pcs-col"><span class="check">✓ All Credit</span></td>
+              <td><span class="partial">◐ Limited</span></td>
+              <td><span class="check">✓ Yes</span></td>
+            </tr>
+            <tr>
+              <td class="feat-name">WhatsApp / Virtual Walkthroughs</td>
+              <td class="pcs-col"><span class="check">✓ Yes</span></td>
+              <td><span class="cross">✗ No</span></td>
+              <td><span class="cross">✗ No</span></td>
+            </tr>
+            <tr>
+              <td class="feat-name">5-Star Google Rating</td>
+              <td class="pcs-col"><span class="check">✓ ⭐⭐⭐⭐⭐</span></td>
+              <td><span class="partial">◐ 3–4 Stars</span></td>
+              <td><span class="partial">◐ Mixed</span></td>
+            </tr>
+            <tr>
+              <td class="feat-name">Community / Neighborhood Feel</td>
+              <td class="pcs-col"><span class="check">✓ Deeply Rooted</span></td>
+              <td><span class="cross">✗ Corporate</span></td>
+              <td><span class="partial">◐ Varies</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- THE PROBLEM WE SOLVE -->
+    <section id="enemy">
+      <h2 style="font-size:22px; margin-bottom:8px;">The Problem We Solve</h2>
+      <p style="color:var(--silver2);font-size:14px;margin-bottom:24px;">What PCS exists to fight against in the automotive industry:</p>
+      <div class="card">
+        <div class="enemy-list">
+          <div class="enemy-item">
+            <div class="enemy-num">1</div>
+            <div class="enemy-text">
+              <strong>Hidden Fees &amp; Surprise Charges</strong>
+              <p>Customers arrive for an advertised price and leave paying thousands more. At PCS, the price you see is the price you pay — explained line by line.</p>
+            </div>
+          </div>
+          <div class="enemy-item">
+            <div class="enemy-num">2</div>
+            <div class="enemy-text">
+              <strong>Language Barriers at Dealerships</strong>
+              <p>Spanish-speaking families are often underserved or rushed through processes they don't fully understand. PCS offers complete, natural bilingual service — not just a translated brochure.</p>
+            </div>
+          </div>
+          <div class="enemy-item">
+            <div class="enemy-num">3</div>
+            <div class="enemy-text">
+              <strong>Credit Discrimination</strong>
+              <p>People with bad credit or no credit history are turned away or charged predatory interest rates. PCS offers zero-interest financing options and accepts all credit types.</p>
+            </div>
+          </div>
+          <div class="enemy-item">
+            <div class="enemy-num">4</div>
+            <div class="enemy-text">
+              <strong>High-Pressure Sales Tactics</strong>
+              <p>Aggressive, manipulative salespeople who prioritize commission over customer wellbeing. PCS is zero-pressure — you drive away when you're ready, not when we need our numbers.</p>
+            </div>
+          </div>
+          <div class="enemy-item">
+            <div class="enemy-num">5</div>
+            <div class="enemy-text">
+              <strong>Fragmented Automotive Services</strong>
+              <p>Buying a car at one place, getting repairs somewhere else, and body work at a third location creates hassle and inconsistent trust. PCS is one address for everything.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div style="height:60px;"></div>
+  </main>
+</div>
+
+<script>
+// Active sidebar link on scroll
+const sections = document.querySelectorAll('section[id]');
+const sbLinks   = document.querySelectorAll('.sb-link[href^="#"]');
+const observer  = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      sbLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.sb-link[href="#${e.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+<script src="lang.js"></script>
+</body>
+
+</html>

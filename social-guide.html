@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media Guide — Peralta Car Sale Brand Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0D0D0D;--charcoal:#1A1A1A;--dark2:#242424;--dark3:#2E2E2E;--silver:#C8C8C8;--silver2:#9A9A9A;--gold:#C8A951;--gold2:#E8C96A;--white:#FFFFFF;--green:#25D366;--radius:10px;--trans:all .25s ease;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--silver);min-height:100vh;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;color:var(--white);line-height:1.2;}
+a{color:var(--gold);text-decoration:none;transition:var(--trans);}
+a:hover{color:var(--gold2);}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid rgba(200,169,81,.15);background:rgba(13,13,13,.98);position:sticky;top:0;z-index:200;backdrop-filter:blur(12px);}
+.top-bar-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.top-bar-logo img{width:44px;height:44px;border-radius:8px;object-fit:contain;border:1px solid rgba(200,169,81,.2);background:var(--charcoal);}
+.top-bar-logo-text{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:900;color:var(--white);letter-spacing:.3px;line-height:1.1;}
+.top-bar-logo-text span{display:block;font-size:9px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-top:1px;}
+.back-link{display:flex;align-items:center;gap:8px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--silver2);transition:var(--trans);}
+.back-link:hover{color:var(--gold);}
+.page-id{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);opacity:.8;}
+.top-links{display:flex;gap:4px;}
+.top-links a{padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;color:var(--silver2);font-family:'Montserrat',sans-serif;transition:var(--trans);}
+.top-links a:hover{color:var(--gold);background:rgba(200,169,81,.08);}
+.layout{display:flex;min-height:calc(100vh - 57px);}
+.sidebar{width:260px;flex-shrink:0;border-right:1px solid rgba(255,255,255,.06);padding:32px 0;position:sticky;top:57px;height:calc(100vh - 57px);overflow-y:auto;background:rgba(13,13,13,.6);}
+.sidebar::-webkit-scrollbar{width:4px;}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(200,169,81,.3);border-radius:4px;}
+.sb-section-label{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver2);padding:20px 24px 8px;opacity:.6;}
+.sb-link{display:block;padding:9px 24px;font-size:13px;font-weight:500;color:var(--silver2);transition:var(--trans);border-left:2px solid transparent;}
+.sb-link:hover{color:var(--gold);background:rgba(200,169,81,.04);border-left-color:rgba(200,169,81,.4);}
+.sb-link.active{color:var(--gold);border-left-color:var(--gold);background:rgba(200,169,81,.06);font-weight:600;}
+.sb-divider{height:1px;background:rgba(255,255,255,.05);margin:16px 24px;}
+.main{flex:1;padding:56px 64px;max-width:960px;}
+.section-tag{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);opacity:.8;margin-bottom:12px;display:block;}
+.section-title{font-size:clamp(28px,4vw,40px);font-weight:900;margin-bottom:8px;}
+.section-desc{color:var(--silver2);font-size:15px;line-height:1.7;max-width:600px;margin-bottom:48px;}
+.divider{height:1px;background:rgba(255,255,255,.06);margin:60px 0;}
+.card{background:var(--charcoal);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:28px 32px;}
+
+/* PLATFORM CARDS */
+.platform-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.platform-card{background:var(--charcoal);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:24px;transition:var(--trans);}
+.platform-card:hover{border-color:rgba(200,169,81,.3);transform:translateY(-3px);}
+.platform-icon{font-size:32px;margin-bottom:14px;display:block;}
+.platform-name{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:900;color:var(--white);margin-bottom:4px;}
+.platform-priority{display:inline-block;padding:3px 10px;border-radius:20px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;}
+.priority-1{background:rgba(200,169,81,.15);border:1px solid rgba(200,169,81,.3);color:var(--gold);}
+.priority-2{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:var(--silver);}
+.platform-goal{font-size:13px;color:var(--silver2);line-height:1.7;margin-bottom:12px;}
+.platform-freq{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:6px;}
+
+/* CONTENT PILLARS */
+.pillar-list{display:flex;flex-direction:column;gap:12px;}
+.pillar-item{display:flex;align-items:center;gap:16px;}
+.pillar-bar-wrap{flex:1;background:rgba(255,255,255,.04);border-radius:4px;height:28px;overflow:hidden;position:relative;}
+.pillar-bar{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:12px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:rgba(13,13,13,.9);}
+.pillar-label{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--silver);min-width:160px;}
+.pillar-pct{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--gold);min-width:40px;text-align:right;}
+
+/* HASHTAG */
+.hashtag-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.hashtag{padding:5px 14px;border-radius:20px;font-size:13px;font-weight:600;font-family:'Montserrat',sans-serif;background:rgba(200,169,81,.08);border:1px solid rgba(200,169,81,.2);color:var(--gold);cursor:pointer;transition:var(--trans);}
+.hashtag:hover{background:rgba(200,169,81,.18);border-color:var(--gold);}
+.hashtag.secondary{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);color:var(--silver2);}
+.hashtag.secondary:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:var(--silver);}
+
+/* HOOK CARDS */
+.hook-card{background:var(--charcoal);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:20px 24px;position:relative;margin-bottom:10px;transition:var(--trans);}
+.hook-card:hover{border-color:rgba(200,169,81,.25);}
+.hook-label{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:10px;}
+.hook-text{font-size:14px;color:var(--silver);line-height:1.8;}
+.copy-btn{position:absolute;top:14px;right:14px;padding:5px 12px;border-radius:6px;border:1px solid rgba(200,169,81,.3);background:rgba(200,169,81,.08);color:var(--gold);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:var(--trans);letter-spacing:.5px;}
+.copy-btn:hover{background:rgba(200,169,81,.2);border-color:var(--gold);}
+.copy-btn.copied{color:#4ade80;border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.08);}
+
+/* MOCK POST */
+.mock-post{background:var(--charcoal);border:1px solid rgba(255,255,255,.08);border-radius:12px;overflow:hidden;margin-bottom:16px;}
+.mock-post-header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.05);}
+.mock-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-weight:900;font-size:13px;color:var(--black);flex-shrink:0;}
+.mock-handle{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--white);}
+.mock-platform{font-size:11px;color:var(--silver2);}
+.mock-img{height:200px;background:linear-gradient(135deg,#1a1a1a 0%,#2a2a2a 100%);display:flex;align-items:center;justify-content:center;font-size:48px;color:rgba(200,169,81,.3);}
+.mock-caption{padding:14px 16px;font-size:13px;line-height:1.8;color:var(--silver);}
+.mock-caption .caption-handle{color:var(--gold);font-weight:700;}
+
+/* KPI TABLE */
+.kpi-table{width:100%;border-collapse:collapse;font-size:13px;}
+.kpi-table th{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--silver2);padding:10px 14px;background:var(--dark2);border-bottom:1px solid rgba(255,255,255,.06);text-align:left;}
+.kpi-table td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.04);}
+.kpi-table tr:last-child td{border-bottom:none;}
+.kpi-table tr:hover td{background:rgba(255,255,255,.015);}
+
+.copy-toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gold);color:var(--black);padding:10px 20px;border-radius:8px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;opacity:0;transition:all .3s ease;z-index:9999;pointer-events:none;box-shadow:0 4px 20px rgba(200,169,81,.4);}
+.copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* LAYOUT HELPERS */
+.plat-hdr{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;}
+.plat-badge{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.plat-badge.ig{background:linear-gradient(135deg,#405DE6,#833AB4,#C13584,#FD1D1D,#FCAF45);}
+.plat-badge.fb{background:#1877F2;}.plat-badge.tt{background:#000;border:1px solid #333;}
+.sg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px;}
+.sg-card{background:var(--dark2);border:1px solid rgba(255,255,255,.05);border-radius:8px;padding:12px;}
+.sg-lbl{font-family:'Montserrat',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:block;}
+.sg-card p{font-size:11.5px;color:var(--silver2);line-height:1.6;margin:0;}
+.mrow{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-bottom:22px;}
+.mitem{display:flex;flex-direction:column;gap:7px;}
+.mtag{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--silver2);}
+/* PHONE FRAME */
+.phone{width:155px;background:#000;border-radius:24px;border:2px solid #2a2a2a;overflow:hidden;flex-shrink:0;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.5);}
+.ph-notch{height:16px;background:#000;display:flex;align-items:center;justify-content:center;}
+.ph-notch::after{content:'';width:40px;height:5px;background:#111;border-radius:5px;}
+.ph-home{height:18px;background:#000;display:flex;align-items:center;justify-content:center;}
+.ph-home::after{content:'';width:36px;height:3px;background:#222;border-radius:3px;}
+/* STORIES */
+.story-body{position:relative;}
+.story-body img{width:100%;height:230px;object-fit:cover;display:block;}
+.s-bars{position:absolute;top:0;left:0;right:0;display:flex;gap:2px;padding:4px 5px;}
+.s-bar{flex:1;height:1.5px;background:rgba(255,255,255,.3);border-radius:1px;}
+.s-bar.on{background:#fff;}
+.s-info{position:absolute;top:10px;left:5px;display:flex;align-items:center;gap:5px;}
+.s-av{width:20px;height:20px;border-radius:50%;border:1.5px solid #fff;overflow:hidden;}
+.s-av img{width:100%;height:100%;object-fit:cover;}
+.s-name{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;color:#fff;}
+.s-ov{position:absolute;bottom:0;left:0;right:0;padding:8px 7px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));}
+.s-ov p{font-size:9px;color:#fff;line-height:1.4;}
+.s-cta{display:inline-block;background:var(--gold);color:#000;font-family:'Montserrat',sans-serif;font-size:8px;font-weight:700;padding:2px 7px;border-radius:3px;margin-top:4px;}
+/* REELS */
+.reel-side{position:absolute;right:4px;bottom:55px;display:flex;flex-direction:column;gap:10px;align-items:center;}
+.r-btn{display:flex;flex-direction:column;align-items:center;}
+.r-btn span:first-child{font-size:16px;}
+.r-btn span:last-child{font-size:7.5px;color:rgba(255,255,255,.8);font-family:'Montserrat',sans-serif;font-weight:700;}
+.reel-btm{position:absolute;bottom:22px;left:5px;right:28px;}
+.r-hd{font-family:'Montserrat',sans-serif;font-size:9.5px;font-weight:700;color:#fff;}
+.r-dc{font-size:8.5px;color:rgba(255,255,255,.8);line-height:1.4;margin-top:2px;}
+.r-prog{height:1.5px;background:rgba(255,255,255,.2);border-radius:1px;margin-top:5px;}
+.r-prog::before{content:'';display:block;width:30%;height:100%;background:#fff;border-radius:1px;}
+/* IG POST */
+.ig-post{background:var(--charcoal);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;width:222px;flex-shrink:0;}
+.ig-hdr{display:flex;align-items:center;gap:7px;padding:8px 10px;}
+.ig-av{width:26px;height:26px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.ig-av img{width:100%;height:100%;object-fit:cover;}
+.ig-nm{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:var(--white);}
+.ig-lc{font-size:9px;color:var(--silver2);}
+.ig-img{width:100%;height:188px;object-fit:cover;display:block;}
+.ig-acts{display:flex;gap:10px;padding:7px 10px 3px;font-size:15px;}
+.ig-sv{margin-left:auto;}
+.ig-lk{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:var(--white);padding:0 10px 3px;}
+.ig-cp{padding:0 10px 10px;font-size:10px;color:var(--silver);line-height:1.6;}
+.ig-cp strong{color:var(--white);}
+.ig-tg{color:var(--gold);font-size:9px;}
+/* CAROUSEL */
+.car-wrap{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1);width:255px;flex-shrink:0;}
+.car-hdr{display:flex;align-items:center;gap:7px;padding:8px 10px;background:var(--charcoal);}
+.car-img{position:relative;}
+.car-img img{width:100%;height:182px;object-fit:cover;display:block;}
+.car-num{position:absolute;top:7px;right:9px;background:rgba(0,0,0,.65);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;font-family:'Montserrat',sans-serif;}
+.car-txt{position:absolute;bottom:0;left:0;right:0;padding:10px;background:linear-gradient(transparent,rgba(0,0,0,.8));}
+.car-txt h4{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:900;color:#fff;text-transform:uppercase;}
+.car-txt p{font-size:9px;color:rgba(255,255,255,.8);margin-top:2px;}
+.car-dots{display:flex;gap:3px;justify-content:center;padding:7px;background:var(--charcoal);}
+.car-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.2);}
+.car-dot.on{background:var(--gold);width:14px;border-radius:3px;}
+.car-cap{padding:7px 10px;background:var(--charcoal);font-size:10px;color:var(--silver);}
+/* FACEBOOK */
+.fb-post{background:#1C1E21;border-radius:10px;border:1px solid rgba(255,255,255,.06);overflow:hidden;width:290px;flex-shrink:0;}
+.fb-hdr{display:flex;align-items:center;gap:9px;padding:10px 12px;}
+.fb-av{width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;}
+.fb-av img{width:100%;height:100%;object-fit:cover;}
+.fb-nm{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:#e4e6eb;}
+.fb-mt{font-size:10px;color:#65676b;}
+.fb-bd{padding:0 12px 10px;font-size:12px;color:#e4e6eb;line-height:1.7;}
+.fb-im{width:100%;height:180px;object-fit:cover;display:block;}
+.fb-rx{display:flex;align-items:center;justify-content:space-between;padding:6px 12px;border-top:1px solid rgba(255,255,255,.05);}
+.fb-rx span{font-size:11px;color:#65676b;}
+.fb-ac{display:flex;}
+.fb-ac-b{flex:1;text-align:center;padding:6px;font-size:11px;color:#b0b3b8;font-weight:600;font-family:'Montserrat',sans-serif;}
+/* TIKTOK */
+.tt-fr{width:155px;background:#000;border-radius:24px;border:2px solid #111;overflow:hidden;flex-shrink:0;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.5);}
+.tt-vid{position:relative;}
+.tt-vid img{width:100%;height:248px;object-fit:cover;display:block;}
+.tt-top{position:absolute;top:12px;left:0;right:0;text-align:center;}
+.tt-top span{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:rgba(255,255,255,.9);}
+.tt-rt{position:absolute;right:4px;bottom:64px;display:flex;flex-direction:column;gap:12px;align-items:center;}
+.tt-act{display:flex;flex-direction:column;align-items:center;}
+.tt-act span:first-child{font-size:17px;}
+.tt-act span:last-child{font-size:7px;color:rgba(255,255,255,.8);font-family:'Montserrat',sans-serif;font-weight:700;}
+.tt-av-r{width:22px;height:22px;border-radius:50%;border:2px solid #fff;overflow:hidden;margin-bottom:3px;}
+.tt-av-r img{width:100%;height:100%;object-fit:cover;}
+.tt-btm{position:absolute;bottom:30px;left:7px;right:32px;}
+.tt-hd{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;color:#fff;}
+.tt-dc{font-size:8.5px;color:rgba(255,255,255,.85);line-height:1.4;margin-top:2px;}
+.tt-aud{font-size:7.5px;color:rgba(255,255,255,.55);margin-top:3px;}
+.tt-prg{height:1.5px;background:rgba(255,255,255,.15);margin-top:5px;}
+.tt-prg::before{content:'';display:block;width:25%;height:100%;background:#fe2c55;border-radius:1px;}
+.tt-nav{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.92);display:flex;justify-content:space-around;padding:4px 0 7px;}
+.tt-ni{display:flex;flex-direction:column;align-items:center;}
+.tt-ni span:first-child{font-size:12px;}
+.tt-ni span:last-child{font-size:6.5px;color:rgba(255,255,255,.6);font-family:'Montserrat',sans-serif;font-weight:700;}
+.tt-ni.ac span{color:#fff;}
+/* SCRIPT BOX */
+.scr-box{background:var(--dark2);border:1px solid rgba(200,169,81,.12);border-radius:7px;padding:10px 12px;margin-top:6px;}
+.scr-lbl{font-family:'Montserrat',sans-serif;font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;display:block;}
+.scr-box p{font-size:11px;color:var(--silver);line-height:1.7;}
+/* CALENDAR */
+.cal-t{width:100%;border-collapse:collapse;font-size:12px;}
+.cal-t th{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--silver2);padding:9px 12px;background:var(--dark2);border-bottom:1px solid rgba(255,255,255,.06);text-align:left;}
+.cal-t td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top;line-height:1.6;}
+.cal-t tr:last-child td{border-bottom:none;}
+.cal-pl{display:inline-block;padding:2px 6px;border-radius:8px;font-family:'Montserrat',sans-serif;font-size:8px;font-weight:700;margin-right:3px;}
+.cal-pl.ig{background:rgba(193,53,132,.15);color:#E1306C;border:1px solid rgba(193,53,132,.25);}
+.cal-pl.fb{background:rgba(24,119,242,.12);color:#4899f7;border:1px solid rgba(24,119,242,.2);}
+.cal-pl.tt{background:rgba(254,44,85,.1);color:#fe2c55;border:1px solid rgba(254,44,85,.2);}
+.cal-pl.wa{background:rgba(37,211,102,.1);color:#25d366;border:1px solid rgba(37,211,102,.2);}
+@media(max-width:1024px){.sidebar{display:none;}.main{padding:40px 28px;}}
+@media(max-width:700px){.platform-grid,.sg-grid{grid-template-columns:1fr;}.top-links{display:none;}.mrow{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html" class="top-bar-logo">
+    <img src="../images/logo.webp" alt="Peralta Car Sale">
+    <div class="top-bar-logo-text">PERALTA CAR SALE <span>Brand Suite</span></div>
+  </a>
+  <span class="page-id">04 — Social Media Guide</span>
+  <nav class="top-links">
+    <a href="brand-guidelines.html">Guidelines</a>
+    <a href="brand-kit.html">Brand Kit</a>
+    <a href="style-guide.html">Style Guide</a>
+    <a href="post-builder.html" style="color:var(--gold);">⚡ Post Builder</a>
+    <a href="content-assistant.html">🧠 Content Assistant</a>
+  </nav>
+</div>
+
+<div id="copyToast" class="copy-toast">✓ Copied!</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-section-label">Strategy</div>
+    <a href="#platforms" class="sb-link active">Platform Overview</a>
+    <a href="#pillars" class="sb-link">Content Pillars</a>
+    <a href="#calendar" class="sb-link">Weekly Calendar</a>
+    <a href="#hashtags" class="sb-link">Hashtag System</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section-label">Instagram</div>
+    <a href="#ig-posts" class="sb-link">Feed Posts</a>
+    <a href="#ig-stories" class="sb-link">Stories</a>
+    <a href="#ig-reels" class="sb-link">Reels</a>
+    <a href="#ig-carousel" class="sb-link">Carousels</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section-label">Other Platforms</div>
+    <a href="#facebook-posts" class="sb-link">Facebook Posts</a>
+    <a href="#tiktok-posts" class="sb-link">TikTok Videos</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section-label">Execution</div>
+    <a href="#hooks" class="sb-link">Hook Formulas</a>
+    <a href="#templates" class="sb-link">Post Templates</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section-label">Measurement</div>
+    <a href="#kpis" class="sb-link">KPI Tracking</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section-label">Other Docs</div>
+    <a href="brand-guidelines.html" class="sb-link">→ Guidelines</a>
+    <a href="brand-kit.html" class="sb-link">→ Brand Kit</a>
+    <a href="style-guide.html" class="sb-link">→ Style Guide</a>
+  </aside>
+
+  <main class="main">
+    <span class="section-tag">Social Media Guide</span>
+    <h1 class="section-title">Platform Strategy &amp; Content System</h1>
+    <p class="section-desc">How Peralta Car Sale dominates every platform — with live mockups using real vehicle photos for every format: IG Posts, Stories, Reels, Carousels, Facebook, and TikTok.</p>
+
+    <!-- POST BUILDER CTA -->
+    <a href="post-builder.html" style="display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,rgba(200,169,81,.12),rgba(200,169,81,.04));border:1px solid rgba(200,169,81,.35);border-radius:12px;padding:20px 24px;margin-bottom:32px;text-decoration:none;transition:all .3s;" onmouseover="this.style.borderColor='var(--gold)';this.style.background='linear-gradient(135deg,rgba(200,169,81,.18),rgba(200,169,81,.06))'" onmouseout="this.style.borderColor='rgba(200,169,81,.35)';this.style.background='linear-gradient(135deg,rgba(200,169,81,.12),rgba(200,169,81,.04))'">
+      <div style="font-size:42px;flex-shrink:0;">⚡</div>
+      <div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:16px;font-weight:900;color:var(--white);margin-bottom:4px;">Interactive Post Builder — Try It Now</div>
+        <div style="font-size:13px;color:var(--silver2);line-height:1.5;">Choose your platform, fill in vehicle details, upload a photo → instantly generates a live mockup + brand-voice caption in English or Spanish. Download as PNG or share directly to Facebook &amp; TikTok.</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);margin-top:8px;letter-spacing:1px;">OPEN POST BUILDER →</div>
+      </div>
+    </a>
+
+    <!-- PLATFORMS -->
+    <section id="platforms">
+      <h2 style="font-size:22px;margin-bottom:20px;">Platform Strategy</h2>
+      <div class="platform-grid">
+        <div class="platform-card">
+          <span class="platform-icon">📸</span>
+          <div class="platform-name">Instagram</div>
+          <span class="platform-priority priority-1">Priority 1</span>
+          <p class="platform-goal">Primary visual channel. Show off vehicles, post videos, build brand aesthetic, and drive DMs for inquiries. Our handle: @peraltacarsales</p>
+          <div class="platform-freq">📅 4–6 posts/week</div>
+          <div style="margin-top:10px;font-family:'Montserrat',sans-serif;font-size:11px;color:var(--silver2);">Best times: Tue–Fri 6–8pm · Sat 10am–12pm</div>
+        </div>
+        <div class="platform-card">
+          <span class="platform-icon">📘</span>
+          <div class="platform-name">Facebook</div>
+          <span class="platform-priority priority-1">Priority 1</span>
+          <p class="platform-goal">Community engagement, marketplace listings, and reaching bilingual families 30–55. Key for reviews, local reach, and Spanish-language community.</p>
+          <div class="platform-freq">📅 3–5 posts/week</div>
+          <div style="margin-top:10px;font-family:'Montserrat',sans-serif;font-size:11px;color:var(--silver2);">Best times: Wed–Sat · 12pm–3pm</div>
+        </div>
+        <div class="platform-card">
+          <span class="platform-icon">💬</span>
+          <div class="platform-name">WhatsApp</div>
+          <span class="platform-priority priority-1">Priority 1</span>
+          <p class="platform-goal">Highest-converting channel. One-on-one customer conversations, vehicle walkthroughs, appointment confirmations, and after-sale follow-up.</p>
+          <div class="platform-freq">📅 Respond within 2hrs</div>
+          <div style="margin-top:10px;font-family:'Montserrat',sans-serif;font-size:11px;color:var(--silver2);">Keep WhatsApp Business profile complete with hours</div>
+        </div>
+      </div>
+        <div style="margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="platform-card">
+          <span class="platform-icon">🎥</span>
+          <div class="platform-name">Instagram Reels / TikTok</div>
+          <span class="platform-priority priority-2">Priority 2</span>
+          <p class="platform-goal">Short-form video for vehicle walkthroughs, before/after body shop reveals, financing explainers, and bilingual educational content. High organic reach potential.</p>
+          <div class="platform-freq">📅 1–2 Reels/week</div>
+        </div>
+        <div class="platform-card">
+          <span class="platform-icon">🗺️</span>
+          <div class="platform-name">Google Business Profile</div>
+          <span class="platform-priority priority-2">Priority 2</span>
+          <p class="platform-goal">Update photos weekly, respond to every review within 24 hours, post vehicle highlights as Google Posts to maintain SEO ranking for "used cars Lake Worth FL".</p>
+          <div class="platform-freq">📅 2–3 updates/week</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CONTENT PILLARS -->
+    <section id="pillars">
+      <h2 style="font-size:22px;margin-bottom:20px;">Content Pillars</h2>
+      <p style="color:var(--silver2);font-size:14px;margin-bottom:24px;">All social content falls into one of these five categories. Maintain the percentage mix to keep the feed balanced.</p>
+      <div class="card">
+        <div class="pillar-list">
+          <div class="pillar-item">
+            <span class="pillar-label">🚗 Inventory Showcase</span>
+            <div class="pillar-bar-wrap">
+              <div class="pillar-bar" style="width:40%;background:linear-gradient(90deg,#C8A951,#E8C96A);">40%</div>
+            </div>
+            <span class="pillar-pct">40%</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-label">💡 Educational Content</span>
+            <div class="pillar-bar-wrap">
+              <div class="pillar-bar" style="width:20%;background:linear-gradient(90deg,#C8A951,#E8C96A);">20%</div>
+            </div>
+            <span class="pillar-pct">20%</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-label">⭐ Social Proof</span>
+            <div class="pillar-bar-wrap">
+              <div class="pillar-bar" style="width:20%;background:linear-gradient(90deg,#C8A951,#E8C96A);">20%</div>
+            </div>
+            <span class="pillar-pct">20%</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-label">🏘️ Community</span>
+            <div class="pillar-bar-wrap">
+              <div class="pillar-bar" style="width:12%;background:linear-gradient(90deg,#C8A951,#E8C96A);">12%</div>
+            </div>
+            <span class="pillar-pct">12%</span>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-label">🔧 Behind the Scenes</span>
+            <div class="pillar-bar-wrap">
+              <div class="pillar-bar" style="width:8%;background:linear-gradient(90deg,#C8A951,#E8C96A);">8%</div>
+            </div>
+            <span class="pillar-pct">8%</span>
+          </div>
+        </div>
+        <div style="margin-top:20px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;">
+          <div style="text-align:center;padding:12px 8px;background:var(--dark2);border-radius:8px;">
+            <div style="font-size:20px;margin-bottom:6px;">🚗</div>
+            <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:var(--silver2);">Vehicle photos, walkthroughs, spec posts</div>
+          </div>
+          <div style="text-align:center;padding:12px 8px;background:var(--dark2);border-radius:8px;">
+            <div style="font-size:20px;margin-bottom:6px;">💡</div>
+            <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:var(--silver2);">Tips on financing, buying, credit repair</div>
+          </div>
+          <div style="text-align:center;padding:12px 8px;background:var(--dark2);border-radius:8px;">
+            <div style="font-size:20px;margin-bottom:6px;">⭐</div>
+            <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:var(--silver2);">Customer reviews, delivery moments</div>
+          </div>
+          <div style="text-align:center;padding:12px 8px;background:var(--dark2);border-radius:8px;">
+            <div style="font-size:20px;margin-bottom:6px;">🏘️</div>
+            <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:var(--silver2);">Lake Worth news, local love</div>
+          </div>
+          <div style="text-align:center;padding:12px 8px;background:var(--dark2);border-radius:8px;">
+            <div style="font-size:20px;margin-bottom:6px;">🔧</div>
+            <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:var(--silver2);">Body shop before/after, shop life</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- HASHTAGS -->
+    <section id="hashtags">
+      <h2 style="font-size:22px;margin-bottom:8px;">Hashtag System</h2>
+      <p style="color:var(--silver2);font-size:14px;margin-bottom:20px;">Click any hashtag to copy it. Use 8–15 per post — mix branded, local, and niche.</p>
+
+      <h4 style="font-size:13px;color:var(--gold);font-family:'Montserrat',sans-serif;margin-bottom:10px;letter-spacing:1px;text-transform:uppercase;">🥇 Branded (Always Use)</h4>
+      <div class="hashtag-grid" style="margin-bottom:20px;">
+        <span class="hashtag" onclick="copyHashtag(this)">#PeraltaCarSale</span>
+        <span class="hashtag" onclick="copyHashtag(this)">#PCSLakeWorth</span>
+        <span class="hashtag" onclick="copyHashtag(this)">#PeraltaCarsales</span>
+      </div>
+
+      <h4 style="font-size:13px;color:var(--gold);font-family:'Montserrat',sans-serif;margin-bottom:10px;letter-spacing:1px;text-transform:uppercase;">📍 Local (High Priority)</h4>
+      <div class="hashtag-grid" style="margin-bottom:20px;">
+        <span class="hashtag" onclick="copyHashtag(this)">#LakeWorthFL</span>
+        <span class="hashtag" onclick="copyHashtag(this)">#WestPalmBeach</span>
+        <span class="hashtag" onclick="copyHashtag(this)">#PalmBeachCounty</span>
+        <span class="hashtag" onclick="copyHashtag(this)">#BoyntonBeach</span>
+        <span class="hashtag" onclick="copyHashtag(this)">#SouthFlorida</span>
+        <span class="hashtag" onclick="copyHashtag(this)">#LakeWorthBeach</span>
+        <span class="hashtag" onclick="copyHashtag(this)">#Greenacres</span>
+      </div>
+
+      <h4 style="font-size:13px;color:var(--silver);font-family:'Montserrat',sans-serif;margin-bottom:10px;letter-spacing:1px;text-transform:uppercase;">🚗 Automotive</h4>
+      <div class="hashtag-grid" style="margin-bottom:20px;">
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#UsedCars</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#CarDealer</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#PreOwnedVehicles</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#CarShopping</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#SUVLife</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#CarLoans</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#AutoDealer</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#CarFinancing</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#BadCreditCars</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#BodyShop</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#AutoRepair</span>
+      </div>
+
+      <h4 style="font-size:13px;color:var(--silver);font-family:'Montserrat',sans-serif;margin-bottom:10px;letter-spacing:1px;text-transform:uppercase;">🌍 Bilingual / Spanish</h4>
+      <div class="hashtag-grid">
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#AutosUsados</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#ConcesionarioLatino</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#AutosEnFlorida</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#FinanciamientoAutos</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#DealerBilingue</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#CarrosDeLujo</span>
+        <span class="hashtag secondary" onclick="copyHashtag(this)">#ComunidadLatina</span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- HOOK FORMULAS -->
+    <section id="hooks">
+      <h2 style="font-size:22px;margin-bottom:20px;">Caption Hook Formulas</h2>
+      <p style="color:var(--silver2);font-size:14px;margin-bottom:20px;">The first line of every caption must hook — stop the scroll. Use these proven openers.</p>
+
+      <div class="hook-card">
+        <div class="hook-label">Hook 01 — The Reveal</div>
+        <button class="copy-btn" onclick="copyText(this,'🚨 Just arrived at the lot — and it won\'t last long.')">Copy</button>
+        <p class="hook-text">🚨 Just arrived at the lot — and it won't last long.</p>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-label">Hook 02 — The Question</div>
+        <button class="copy-btn" onclick="copyText(this,'Looking for a reliable SUV in Lake Worth? We have exactly what you need. 👇')">Copy</button>
+        <p class="hook-text">Looking for a reliable SUV in Lake Worth? We have exactly what you need. 👇</p>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-label">Hook 03 — The Myth Bust</div>
+        <button class="copy-btn" onclick="copyText(this,'Bad credit doesn\'t mean no car. Here\'s how we help 👇')">Copy</button>
+        <p class="hook-text">Bad credit doesn't mean no car. Here's how we help 👇</p>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-label">Hook 04 — The Before/After</div>
+        <button class="copy-btn" onclick="copyText(this,'Before and after our body shop 🎨 Swipe to see the transformation ➡️')">Copy</button>
+        <p class="hook-text">Before and after our body shop 🎨 Swipe to see the transformation ➡️</p>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-label">Hook 05 — The Bilingual Opener (Spanish)</div>
+        <button class="copy-btn" onclick="copyText(this,'¿Buscando un auto confiable en Lake Worth? 🚗 Tenemos exactamente lo que necesitas — y te atendemos en español.')">Copy</button>
+        <p class="hook-text">¿Buscando un auto confiable en Lake Worth? 🚗 Tenemos exactamente lo que necesitas — y te atendemos en español.</p>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-label">Hook 06 — The Social Proof</div>
+        <button class="copy-btn" onclick="copyText(this,'Another happy family drove home from Peralta Car Sale today 🙌 DM us your dream car.')">Copy</button>
+        <p class="hook-text">Another happy family drove home from Peralta Car Sale today 🙌 DM us your dream car.</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TEMPLATES -->
+    <section id="templates">
+      <h2 style="font-size:22px;margin-bottom:20px;">Full Caption Templates</h2>
+
+      <div class="hook-card" style="margin-bottom:14px;">
+        <div class="hook-label">Template 01 — Vehicle Feature Post (EN)</div>
+        <button class="copy-btn" onclick="copyText(this,'🔥 [YEAR] [MAKE] [MODEL] — Now Available!\n\n[MILEAGE] miles · [ENGINE] · $[PRICE]\n\n✅ No-interest financing available\n✅ All credit welcome\n✅ WhatsApp walkthrough available\n\nThis one won\'t sit long. DM us or call (561) 685-6184 today.\n\n📍 421 S H St, Lake Worth, FL\n🕐 Mon–Sat 10am–6pm\n\n#PeraltaCarSale #LakeWorthFL #WestPalmBeach #UsedCars #CarDealer #PalmBeachCounty #CarFinancing')">Copy</button>
+        <p class="hook-text" style="font-family:monospace;font-size:13px;white-space:pre-line;color:var(--silver2);">🔥 [YEAR] [MAKE] [MODEL] — Now Available!
+
+[MILEAGE] miles · [ENGINE] · $[PRICE]
+
+✅ No-interest financing available
+✅ All credit welcome
+✅ WhatsApp walkthrough available
+
+This one won't sit long. DM us or call (561) 685-6184 today.
+
+📍 421 S H St, Lake Worth, FL
+🕐 Mon–Sat 10am–6pm
+
+#PeraltaCarSale #LakeWorthFL #WestPalmBeach #UsedCars #CarDealer</p>
+      </div>
+
+      <div class="hook-card" style="margin-bottom:14px;">
+        <div class="hook-label">Template 02 — Vehicle Feature Post (ES)</div>
+        <button class="copy-btn" onclick="copyText(this,'🔥 [AÑO] [MARCA] [MODELO] — ¡Ya disponible!\n\n[MILLAS] millas · [MOTOR] · $[PRECIO]\n\n✅ Financiamiento sin interés disponible\n✅ Todos los créditos bienvenidos\n✅ Video del auto por WhatsApp\n\n¡Este auto no se quedará mucho tiempo! Escríbenos o llama al (561) 685-6184.\n\n📍 421 S H St, Lake Worth, FL\n🕐 Lun–Sáb 10am–6pm\n\n#PeraltaCarSale #LakeWorthFL #AutosUsados #DealerBilingue #FinanciamientoAutos')">Copy</button>
+        <p class="hook-text" style="font-family:monospace;font-size:13px;white-space:pre-line;color:var(--silver2);">🔥 [AÑO] [MARCA] [MODELO] — ¡Ya disponible!
+
+[MILLAS] millas · [MOTOR] · $[PRECIO]
+
+✅ Financiamiento sin interés disponible
+✅ Todos los créditos bienvenidos
+✅ Video del auto por WhatsApp
+
+¡Este auto no se quedará mucho tiempo! Escríbenos o llama al (561) 685-6184.
+
+📍 421 S H St, Lake Worth, FL
+🕐 Lun–Sáb 10am–6pm</p>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-label">Template 03 — Customer Delivery / 5-Star Post</div>
+        <button class="copy-btn" onclick="copyText(this,'🙌 Another family driving home happy!\n\n[Customer first name] came to us looking for a reliable [vehicle type] and left with the perfect [make/model]. Financing was easy, no pressure, and the whole process took [timeframe].\n\n⭐⭐⭐⭐⭐ "Thank you Peralta Car Sale!"\n\nWe love what we do. Come visit us — we\'re right here in Lake Worth.\n\n📍 421 S H St, Lake Worth, FL · (561) 685-6184\n\n#PeraltaCarSale #HappyCustomer #LakeWorthFL #PalmBeachCounty #CarDealerFL')">Copy</button>
+        <p class="hook-text" style="font-family:monospace;font-size:13px;white-space:pre-line;color:var(--silver2);">🙌 Another family driving home happy!
+
+[Customer first name] came to us looking for a reliable [vehicle type] and left with the perfect [make/model]. Financing was easy, no pressure, and the whole process took [timeframe].
+
+⭐⭐⭐⭐⭐ "Thank you Peralta Car Sale!"
+
+We love what we do. Come visit us — we're right here in Lake Worth.
+
+📍 421 S H St, Lake Worth, FL · (561) 685-6184</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- IG FEED POSTS -->
+    <section id="ig-posts">
+      <div class="plat-hdr">
+        <div class="plat-badge ig">📸</div>
+        <div><h2 style="font-size:22px;margin-bottom:4px;">Instagram Feed Posts</h2><p style="color:var(--silver2);font-size:13px;margin:0;">Square or portrait format. 4–6x/week. Best times: Tue–Fri 6–8pm · Sat 10am–noon.</p></div>
+      </div>
+      <div class="sg-grid">
+        <div class="sg-card"><span class="sg-lbl">Format Rules</span><p>Square (1:1) or portrait (4:5). Always real vehicle photos. Price overlays only for promotions or price drops.</p></div>
+        <div class="sg-card"><span class="sg-lbl">Caption Structure</span><p>Hook line → specs → 3 bullet benefits → CTA → hashtags at bottom. Keep under 150 words.</p></div>
+        <div class="sg-card"><span class="sg-lbl">Engagement Trigger</span><p>End every caption with a question or "DM us" — comments boost algorithm reach dramatically.</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mitem">
+          <span class="mtag">Post 01 — New Arrival</span>
+          <div class="ig-post">
+            <div class="ig-hdr"><div class="ig-av"><img src="../images/logo.webp" alt="PCS"></div><div><div class="ig-nm">peraltacarsales</div><div class="ig-lc">Lake Worth, Florida</div></div></div>
+            <img src="../images/yukon.webp" alt="2021 GMC Yukon SLT" class="ig-img">
+            <div class="ig-acts"><span>❤️</span><span>💬</span><span>↗️</span><span class="ig-sv">🔖</span></div>
+            <div class="ig-lk">347 likes</div>
+            <div class="ig-cp"><strong>peraltacarsales</strong> 🔥 Just landed — 2021 GMC Yukon SLT! 55K mi · $38,900<br>✅ No-interest financing · ✅ All credit welcome · ✅ WhatsApp walkthrough<br>DM us or ☎️ (561) 685-6184 today.<br><span class="ig-tg">#PeraltaCarSale #LakeWorthFL #GMCYukon #PalmBeachCounty</span></div>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">Post 02 — Budget Pick</span>
+          <div class="ig-post">
+            <div class="ig-hdr"><div class="ig-av"><img src="../images/logo.webp" alt="PCS"></div><div><div class="ig-nm">peraltacarsales</div><div class="ig-lc">Lake Worth, Florida</div></div></div>
+            <img src="../images/civic.webp" alt="2020 Honda Civic Sport" class="ig-img">
+            <div class="ig-acts"><span>❤️</span><span>💬</span><span>↗️</span><span class="ig-sv">🔖</span></div>
+            <div class="ig-lk">218 likes</div>
+            <div class="ig-cp"><strong>peraltacarsales</strong> ✨ Like new — 2020 Honda Civic Sport · Only $16,495!<br>Perfect for first-time buyers &amp; daily commuters.<br>All credit welcome 💳 · WhatsApp walkthrough available<br><span class="ig-tg">#PeraltaCarSale #HondaCivic #CarFinancing #WestPalmBeach</span></div>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">Post 03 — En Español</span>
+          <div class="ig-post">
+            <div class="ig-hdr"><div class="ig-av"><img src="../images/logo.webp" alt="PCS"></div><div><div class="ig-nm">peraltacarsales</div><div class="ig-lc">Lake Worth, Florida</div></div></div>
+            <img src="../images/malibu.webp" alt="2020 Chevrolet Malibu LT" class="ig-img">
+            <div class="ig-acts"><span>❤️</span><span>💬</span><span>↗️</span><span class="ig-sv">🔖</span></div>
+            <div class="ig-lk">189 likes</div>
+            <div class="ig-cp"><strong>peraltacarsales</strong> 🚗 2020 Chevrolet Malibu LT — ¡solo $16,500!<br>✅ Financiamiento sin interés · ✅ Todos los créditos · ✅ Atención en español 🇲🇽<br>Escríbenos por WhatsApp o llama al (561) 685-6184<br><span class="ig-tg">#PeraltaCarSale #AutosUsados #DealerBilingue #LakeWorthFL</span></div>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">Post 04 — SUV Lifestyle</span>
+          <div class="ig-post">
+            <div class="ig-hdr"><div class="ig-av"><img src="../images/logo.webp" alt="PCS"></div><div><div class="ig-nm">peraltacarsales</div><div class="ig-lc">Lake Worth, Florida</div></div></div>
+            <img src="../images/explorer.webp" alt="Ford Explorer" class="ig-img">
+            <div class="ig-acts"><span>❤️</span><span>💬</span><span>↗️</span><span class="ig-sv">🔖</span></div>
+            <div class="ig-lk">274 likes</div>
+            <div class="ig-cp"><strong>peraltacarsales</strong> 🏆 Ready for your next adventure? Ford Explorer — spacious, powerful, priced right.<br>No-interest financing available · All credit welcome · Free highway test drive<br>Which SUV would you choose? 👇<br><span class="ig-tg">#PeraltaCarSale #FordExplorer #SUVLife #SouthFlorida</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- IG STORIES -->
+    <section id="ig-stories">
+      <div class="plat-hdr">
+        <div class="plat-badge ig">⬛</div>
+        <div><h2 style="font-size:22px;margin-bottom:4px;">Instagram Stories</h2><p style="color:var(--silver2);font-size:13px;margin:0;">9:16 vertical format. Post 2–4 Stories/day. Disappears in 24hrs — use for daily inventory, polls, and behind-the-scenes.</p></div>
+      </div>
+      <div class="sg-grid">
+        <div class="sg-card"><span class="sg-lbl">Best Story Types</span><p>New arrival alert · Price drop · Poll ("Would you drive this?") · Customer delivery · Body shop reveal · Q&amp;A sticker</p></div>
+        <div class="sg-card"><span class="sg-lbl">Algorithm Trick</span><p>Poll sticker responses move you to the top of followers' feeds. Always add a poll to inventory stories — free reach multiplier.</p></div>
+        <div class="sg-card"><span class="sg-lbl">Story Highlights</span><p>Save into permanent Highlights: 🚗 Inventory · 💳 Financing · ⭐ Reviews · 🔧 Body Shop · 📸 Behind the Scenes</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mitem">
+          <span class="mtag">Story 01 — New Arrival</span>
+          <div class="phone">
+            <div class="ph-notch"></div>
+            <div class="story-body">
+              <img src="../images/yukon.webp" alt="Yukon">
+              <div class="s-bars"><div class="s-bar on"></div><div class="s-bar"></div><div class="s-bar"></div><div class="s-bar"></div></div>
+              <div class="s-info"><div class="s-av"><img src="../images/logo.webp" alt="PCS"></div><span class="s-name">peraltacarsales</span></div>
+              <div class="s-ov"><p>🚨 JUST ARRIVED<br><strong style="font-family:'Montserrat',sans-serif;font-size:11px;">2021 GMC Yukon SLT</strong><br>$38,900 · All credit OK</p><span class="s-cta">📲 DM for Info</span></div>
+            </div>
+            <div class="ph-home"></div>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">Story 02 — Poll</span>
+          <div class="phone">
+            <div class="ph-notch"></div>
+            <div class="story-body">
+              <img src="../images/explorer.webp" alt="Explorer" style="filter:brightness(.65)">
+              <div class="s-bars"><div class="s-bar on"></div><div class="s-bar"></div><div class="s-bar"></div><div class="s-bar"></div></div>
+              <div class="s-info"><div class="s-av"><img src="../images/logo.webp" alt="PCS"></div><span class="s-name">peraltacarsales</span></div>
+              <div style="position:absolute;top:55px;left:5px;right:5px;text-align:center;">
+                <div style="font-family:'Montserrat',sans-serif;font-size:11px;color:#fff;font-weight:900;margin-bottom:5px;">Would you drive this?</div>
+                <div style="font-size:8px;color:rgba(255,255,255,.8);">Ford Explorer · $24,900</div>
+                <div style="display:flex;gap:5px;margin-top:10px;justify-content:center;">
+                  <div style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:4px 10px;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;color:#fff;">🔥 YES!</div>
+                  <div style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:14px;padding:4px 10px;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;color:#fff;">😬 Nah</div>
+                </div>
+              </div>
+              <div class="s-ov"><p style="font-size:8px;">📍 Peralta Car Sale · Lake Worth, FL · (561) 685-6184</p></div>
+            </div>
+            <div class="ph-home"></div>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">Story 03 — Price Drop</span>
+          <div class="phone">
+            <div class="ph-notch"></div>
+            <div class="story-body">
+              <img src="../images/terrain.webp" alt="Terrain" style="filter:brightness(.6)">
+              <div class="s-bars"><div class="s-bar on"></div><div class="s-bar on"></div><div class="s-bar"></div><div class="s-bar"></div></div>
+              <div class="s-info"><div class="s-av"><img src="../images/logo.webp" alt="PCS"></div><span class="s-name">peraltacarsales</span></div>
+              <div style="position:absolute;top:52px;left:5px;right:5px;text-align:center;">
+                <div style="background:var(--gold);color:#000;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;padding:2px 9px;border-radius:4px;display:inline-block;margin-bottom:6px;">⬇️ PRICE DROP</div>
+                <div style="font-family:'Montserrat',sans-serif;font-size:13px;color:#fff;font-weight:900;">GMC Terrain</div>
+                <div style="font-size:9px;color:rgba(255,255,255,.5);text-decoration:line-through;">Was $22,500</div>
+                <div style="font-family:'Montserrat',sans-serif;font-size:15px;color:var(--gold);font-weight:900;">NOW $19,900</div>
+              </div>
+              <div class="s-ov"><p>Limited time! 📲 DM or ☎️ (561) 685-6184</p></div>
+            </div>
+            <div class="ph-home"></div>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">Story 04 — En Español</span>
+          <div class="phone">
+            <div class="ph-notch"></div>
+            <div class="story-body">
+              <img src="../images/rav4.webp" alt="RAV4">
+              <div class="s-bars"><div class="s-bar on"></div><div class="s-bar on"></div><div class="s-bar on"></div><div class="s-bar"></div></div>
+              <div class="s-info"><div class="s-av"><img src="../images/logo.webp" alt="PCS"></div><span class="s-name">peraltacarsales</span></div>
+              <div class="s-ov"><p>🚗 <strong style="font-family:'Montserrat',sans-serif;font-size:10px;">Toyota RAV4</strong><br>¡Financiamiento sin interés! Todos los créditos bienvenidos 🇲🇽</p><span class="s-cta">💬 Escríbenos Hoy</span></div>
+            </div>
+            <div class="ph-home"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- IG REELS -->
+    <section id="ig-reels">
+      <div class="plat-hdr">
+        <div class="plat-badge ig">🎬</div>
+        <div><h2 style="font-size:22px;margin-bottom:4px;">Instagram Reels</h2><p style="color:var(--silver2);font-size:13px;margin:0;">9:16 short-form video. Highest organic reach of any IG format. 1–3 Reels/week. Hook in first 2 seconds or viewers skip.</p></div>
+      </div>
+      <div class="sg-grid">
+        <div class="sg-card"><span class="sg-lbl">Top Reel Formats</span><p>Vehicle walk-around · Body shop before/after · Customer handover · "How financing works" · Interior tour · Day at the lot</p></div>
+        <div class="sg-card"><span class="sg-lbl">Video Formula</span><p>Hook (0–2s) → Show (2–10s) → Benefit (10–15s) → CTA (last 3s). Add text captions — 85% watch without sound.</p></div>
+        <div class="sg-card"><span class="sg-lbl">Audio Strategy</span><p>Use trending audio from IG library. Upbeat for new arrivals · Smooth for luxury SUVs · Motivational for financing wins.</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mitem">
+          <span class="mtag">Reel 01 — Walk-Around</span>
+          <div class="phone">
+            <div class="ph-notch"></div>
+            <div class="story-body">
+              <img src="../images/yukon.webp" alt="Yukon Reel" style="height:230px;object-fit:cover;">
+              <div class="reel-side">
+                <div class="r-btn"><span>❤️</span><span>2.4K</span></div>
+                <div class="r-btn"><span>💬</span><span>87</span></div>
+                <div class="r-btn"><span>↗️</span><span>193</span></div>
+                <div class="r-btn"><span>⋯</span><span>&nbsp;</span></div>
+              </div>
+              <div class="reel-btm">
+                <div class="r-hd">@peraltacarsales</div>
+                <div class="r-dc">🔥 2021 GMC Yukon SLT just hit the lot. $38,900 · all credit welcome. DM for details 🔑</div>
+                <div class="r-prog"></div>
+              </div>
+            </div>
+            <div class="ph-home"></div>
+          </div>
+          <div class="scr-box" style="width:155px;">
+            <span class="scr-lbl">Hook Script</span>
+            <p>"If you've been looking for a Yukon — stop scrolling. This one just arrived and it won't last."</p>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">Reel 02 — Body Shop Reveal</span>
+          <div class="phone">
+            <div class="ph-notch"></div>
+            <div class="story-body">
+              <img src="../images/body_shop.webp" alt="Body Shop" style="height:230px;object-fit:cover;">
+              <div class="reel-side">
+                <div class="r-btn"><span>❤️</span><span>3.1K</span></div>
+                <div class="r-btn"><span>💬</span><span>142</span></div>
+                <div class="r-btn"><span>↗️</span><span>264</span></div>
+                <div class="r-btn"><span>⋯</span><span>&nbsp;</span></div>
+              </div>
+              <div class="reel-btm">
+                <div class="r-hd">@peraltacarsales</div>
+                <div class="r-dc">🎨 Before &amp; after our paint &amp; body shop 😱 Get your free estimate → link in bio!</div>
+                <div class="r-prog"></div>
+              </div>
+            </div>
+            <div class="ph-home"></div>
+          </div>
+          <div class="scr-box" style="width:155px;">
+            <span class="scr-lbl">Hook Script</span>
+            <p>"Wait for it… this is what our body shop did in one day. Free estimates at Peralta Car Sale."</p>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">Reel 03 — Financing Explained</span>
+          <div class="phone">
+            <div class="ph-notch"></div>
+            <div class="story-body">
+              <img src="../images/civic.webp" alt="Civic" style="height:230px;object-fit:cover;filter:brightness(.7)">
+              <div style="position:absolute;top:30px;left:0;right:0;text-align:center;padding:0 8px;">
+                <div style="background:rgba(200,169,81,.9);color:#000;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:900;padding:3px 10px;border-radius:6px;display:inline-block;">💳 BAD CREDIT? WE CAN HELP</div>
+                <div style="font-family:'Montserrat',sans-serif;font-size:11px;color:#fff;font-weight:900;margin-top:5px;">No-Interest Financing</div>
+              </div>
+              <div class="reel-side">
+                <div class="r-btn"><span>❤️</span><span>1.8K</span></div>
+                <div class="r-btn"><span>💬</span><span>95</span></div>
+                <div class="r-btn"><span>↗️</span><span>301</span></div>
+                <div class="r-btn"><span>⋯</span><span>&nbsp;</span></div>
+              </div>
+              <div class="reel-btm">
+                <div class="r-hd">@peraltacarsales</div>
+                <div class="r-dc">Bad credit ≠ no car. Here's how our 0% financing works 👇 All credit welcome at PCS!</div>
+                <div class="r-prog"></div>
+              </div>
+            </div>
+            <div class="ph-home"></div>
+          </div>
+          <div class="scr-box" style="width:155px;">
+            <span class="scr-lbl">Hook Script</span>
+            <p>"Were you told no because of your credit? Watch this — because we operate differently at Peralta."</p>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">Reel 04 — Interior Tour</span>
+          <div class="phone">
+            <div class="ph-notch"></div>
+            <div class="story-body">
+              <img src="../images/yukon_int.webp" alt="Yukon Interior" style="height:230px;object-fit:cover;">
+              <div class="reel-side">
+                <div class="r-btn"><span>❤️</span><span>1.2K</span></div>
+                <div class="r-btn"><span>💬</span><span>54</span></div>
+                <div class="r-btn"><span>↗️</span><span>88</span></div>
+                <div class="r-btn"><span>⋯</span><span>&nbsp;</span></div>
+              </div>
+              <div class="reel-btm">
+                <div class="r-hd">@peraltacarsales</div>
+                <div class="r-dc">Inside the 2021 Yukon SLT 👀 Heated &amp; cooled seats, sunroof, 8-inch display — $38,900.</div>
+                <div class="r-prog"></div>
+              </div>
+            </div>
+            <div class="ph-home"></div>
+          </div>
+          <div class="scr-box" style="width:155px;">
+            <span class="scr-lbl">Hook Script</span>
+            <p>"Let me show you what $38,900 looks like inside a 2021 Yukon SLT at Peralta Car Sale."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- IG CAROUSELS -->
+    <section id="ig-carousel">
+      <div class="plat-hdr">
+        <div class="plat-badge ig">📑</div>
+        <div><h2 style="font-size:22px;margin-bottom:4px;">Instagram Carousels</h2><p style="color:var(--silver2);font-size:13px;margin:0;">Multi-image swipe posts. Highest save rate of any IG format. Algorithm re-shows carousels — double the impressions.</p></div>
+      </div>
+      <div class="sg-grid">
+        <div class="sg-card"><span class="sg-lbl">Why Carousels Win</span><p>Instagram re-shows a carousel if a user didn't swipe it the first time — effectively doubling your reach for free.</p></div>
+        <div class="sg-card"><span class="sg-lbl">Slide Structure</span><p>Slide 1: Bold hook visual → Slides 2–7: Details or comparison → Final slide: CTA screen ("DM us today!")</p></div>
+        <div class="sg-card"><span class="sg-lbl">Best Carousel Ideas</span><p>"Inside the Yukon" 6-photo tour · "5 reasons to choose PCS" · "Before/after body shop" · "How our financing works"</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mitem">
+          <span class="mtag">Carousel 01 — Yukon Full Tour</span>
+          <div class="car-wrap">
+            <div class="car-hdr"><div class="ig-av"><img src="../images/logo.webp" alt="PCS"></div><div><div class="ig-nm">peraltacarsales</div><div class="ig-lc">Lake Worth, Florida</div></div></div>
+            <div class="car-img"><img src="../images/yukon.webp" alt="Yukon"><div class="car-num">1 / 6</div><div class="car-txt"><h4>2021 GMC Yukon SLT</h4><p>Swipe to explore every angle →</p></div></div>
+            <div class="car-dots"><div class="car-dot on"></div><div class="car-dot"></div><div class="car-dot"></div><div class="car-dot"></div><div class="car-dot"></div><div class="car-dot"></div></div>
+            <div class="car-cap">$38,900 · 55K mi · No-interest financing · All credit welcome<br><span class="ig-tg">#PeraltaCarSale #GMCYukon #LakeWorthFL</span></div>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">Carousel 02 — Civic Inside &amp; Out</span>
+          <div class="car-wrap">
+            <div class="car-hdr"><div class="ig-av"><img src="../images/logo.webp" alt="PCS"></div><div><div class="ig-nm">peraltacarsales</div><div class="ig-lc">Lake Worth, Florida</div></div></div>
+            <div class="car-img"><img src="../images/civic.webp" alt="Civic"><div class="car-num">1 / 4</div><div class="car-txt"><h4>2020 Honda Civic Sport</h4><p>Like new · Full photo tour →</p></div></div>
+            <div class="car-dots"><div class="car-dot on"></div><div class="car-dot"></div><div class="car-dot"></div><div class="car-dot"></div></div>
+            <div class="car-cap">$16,495 · 66K mi · WhatsApp walkthrough available<br><span class="ig-tg">#HondaCivic #PeraltaCarSale #PalmBeachCounty</span></div>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">Carousel 03 — "5 Reasons to Choose PCS"</span>
+          <div class="car-wrap">
+            <div class="car-hdr"><div class="ig-av"><img src="../images/logo.webp" alt="PCS"></div><div><div class="ig-nm">peraltacarsales</div><div class="ig-lc">Lake Worth, Florida</div></div></div>
+            <div class="car-img" style="background:linear-gradient(135deg,var(--charcoal),var(--dark2));min-height:182px;display:flex;align-items:center;justify-content:center;">
+              <div style="text-align:center;padding:16px;"><div style="font-size:26px;margin-bottom:6px;">🏆</div><div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:900;color:var(--white);">5 REASONS TO CHOOSE</div><div style="font-family:'Montserrat',sans-serif;font-size:10px;color:var(--gold);font-weight:700;letter-spacing:1px;">PERALTA CAR SALE</div><div style="font-size:8px;color:var(--silver2);margin-top:5px;">Swipe to find out →</div></div>
+              <div class="car-num">1 / 6</div>
+            </div>
+            <div class="car-dots"><div class="car-dot on"></div><div class="car-dot"></div><div class="car-dot"></div><div class="car-dot"></div><div class="car-dot"></div><div class="car-dot"></div></div>
+            <div class="car-cap">No-interest · Bilingual · All credit · Full service · 5 stars ⭐<br><span class="ig-tg">#PeraltaCarSale #LakeWorthFL #CarDealer #SouthFlorida</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- FACEBOOK POSTS -->
+    <section id="facebook-posts">
+      <div class="plat-hdr">
+        <div class="plat-badge fb">📘</div>
+        <div><h2 style="font-size:22px;margin-bottom:4px;">Facebook Posts</h2><p style="color:var(--silver2);font-size:13px;margin:0;">Community engagement + marketplace listings. 3–5x/week. Reaches bilingual families 30–55. Best: Wed–Sat 12pm–3pm.</p></div>
+      </div>
+      <div class="sg-grid">
+        <div class="sg-card"><span class="sg-lbl">What Works on FB</span><p>Longer community posts · Marketplace vehicle listings · Customer photo tags · Review shares · Spanish-language posts for community groups</p></div>
+        <div class="sg-card"><span class="sg-lbl">Facebook Marketplace</span><p>List every vehicle on Marketplace with 10+ photos, full specs, and your phone. This is a top lead source for independent dealers — do it for every car.</p></div>
+        <div class="sg-card"><span class="sg-lbl">Boosting Strategy</span><p>Boost inventory posts: Lake Worth + 25mi radius · Spanish speakers · Age 25–55 · "Auto loan" interest. Budget $5–$15/day per post.</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mitem">
+          <span class="mtag">FB Post 01 — Inventory</span>
+          <div class="fb-post">
+            <div class="fb-hdr"><div class="fb-av"><img src="../images/logo.webp" alt="PCS"></div><div><div class="fb-nm">Peralta Car Sale</div><div class="fb-mt">Lake Worth, FL · 2h · 🌐</div></div></div>
+            <div class="fb-bd">🚗 <strong>2021 GMC Yukon SLT — NOW AVAILABLE!</strong><br><br>55,000 miles · 5.3L V8 · $38,900<br><br>✅ No-interest financing · ✅ All credit welcome · ✅ Bilingual staff<br><br>📍 421 S H St, Lake Worth · ☎️ (561) 685-6184</div>
+            <img src="../images/yukon.webp" alt="Yukon" class="fb-im">
+            <div class="fb-rx"><span>👍 ❤️ 😮 · 47</span><span>12 comments · 8 shares</span></div>
+            <div class="fb-ac"><div class="fb-ac-b">👍 Like</div><div class="fb-ac-b">💬 Comment</div><div class="fb-ac-b">↗ Share</div></div>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">FB Post 02 — En Español</span>
+          <div class="fb-post">
+            <div class="fb-hdr"><div class="fb-av"><img src="../images/logo.webp" alt="PCS"></div><div><div class="fb-nm">Peralta Car Sale</div><div class="fb-mt">Lake Worth, FL · 5h · 🌐</div></div></div>
+            <div class="fb-bd">🚗 <strong>¿Buscas un auto confiable en Lake Worth?</strong><br><br>En Peralta Car Sale te atendemos en español. Todos los créditos bienvenidos — sin presiones, sin cargos ocultos.<br><br>✅ Financiamiento sin interés disponible<br>✅ Vehículos seminuevos de calidad<br><br>📍 421 S H St, Lake Worth · 💬 WhatsApp: (561) 685-6184</div>
+            <img src="../images/rav4.webp" alt="RAV4" class="fb-im">
+            <div class="fb-rx"><span>👍 ❤️ 🙌 · 63</span><span>24 comments · 19 shares</span></div>
+            <div class="fb-ac"><div class="fb-ac-b">👍 Me gusta</div><div class="fb-ac-b">💬 Comentar</div><div class="fb-ac-b">↗ Compartir</div></div>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">FB Post 03 — Review Share</span>
+          <div class="fb-post">
+            <div class="fb-hdr"><div class="fb-av"><img src="../images/logo.webp" alt="PCS"></div><div><div class="fb-nm">Peralta Car Sale</div><div class="fb-mt">Lake Worth, FL · 1d · 🌐</div></div></div>
+            <div class="fb-bd">⭐⭐⭐⭐⭐ <strong>Reviews like this remind us why we do this.</strong><br><br>"Drove 45 minutes to come here after reading reviews — totally worth it. They gave me a fair trade value and put me in a 2022 Explorer I love." — David S., WPB<br><br>Come see us in Lake Worth. We treat every customer like family. 🙏</div>
+            <img src="../images/team.webp" alt="Team" class="fb-im">
+            <div class="fb-rx"><span>👍 ❤️ 😍 · 91</span><span>33 comments · 27 shares</span></div>
+            <div class="fb-ac"><div class="fb-ac-b">👍 Like</div><div class="fb-ac-b">💬 Comment</div><div class="fb-ac-b">↗ Share</div></div>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">FB Post 04 — Body Shop</span>
+          <div class="fb-post">
+            <div class="fb-hdr"><div class="fb-av"><img src="../images/logo.webp" alt="PCS"></div><div><div class="fb-nm">Peralta Car Sale</div><div class="fb-mt">Lake Worth, FL · 3h · 🌐</div></div></div>
+            <div class="fb-bd">🎨 <strong>Before &amp; after at our paint &amp; body shop!</strong><br><br>From dents and scratches to showroom quality — our team does incredible work at honest prices.<br><br>Get your free estimate today!<br>📍 421 S H St, Lake Worth · ☎️ (561) 685-6184</div>
+            <img src="../images/body_shop.webp" alt="Body Shop" class="fb-im">
+            <div class="fb-rx"><span>👍 ❤️ 😮 · 78</span><span>21 comments · 15 shares</span></div>
+            <div class="fb-ac"><div class="fb-ac-b">👍 Like</div><div class="fb-ac-b">💬 Comment</div><div class="fb-ac-b">↗ Share</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TIKTOK -->
+    <section id="tiktok-posts">
+      <div class="plat-hdr">
+        <div class="plat-badge tt">🎵</div>
+        <div><h2 style="font-size:22px;margin-bottom:4px;">TikTok Videos</h2><p style="color:var(--silver2);font-size:13px;margin:0;">Massive organic reach. Target 18–35 bilingual buyers. 3–5 videos/week. First 1.5 seconds decides everything.</p></div>
+      </div>
+      <div class="sg-grid">
+        <div class="sg-card"><span class="sg-lbl">TikTok Content Types</span><p>Car reveal with trending audio · "POV: Test driving a Yukon" · "Things dealers won't tell you" · Body shop before/after · Day at the lot · Bilingual tips</p></div>
+        <div class="sg-card"><span class="sg-lbl">The Hook Rule</span><p>First 1.5 seconds is everything. Use text + spoken word. Top hooks: "Wait for it…", "POV:", "This [car] only costs $[X]", "What they don't want you to know"</p></div>
+        <div class="sg-card"><span class="sg-lbl">TikTok vs Reels</span><p>Same video posts on both. TikTok skews younger (18–30) and rewards frequency. Reels skews slightly older and drives DMs faster. Post both every time.</p></div>
+      </div>
+      <div class="mrow">
+        <div class="mitem">
+          <span class="mtag">TikTok 01 — Car Reveal</span>
+          <div class="tt-fr">
+            <div class="ph-notch"></div>
+            <div class="tt-vid">
+              <img src="../images/yukon.webp" alt="Yukon TikTok" style="width:100%;height:248px;object-fit:cover;display:block;">
+              <div class="tt-top"><span>For You</span></div>
+              <div class="tt-rt">
+                <div class="tt-av-r"><img src="../images/logo.webp" alt="PCS"></div>
+                <div class="tt-act"><span>❤️</span><span>8.4K</span></div>
+                <div class="tt-act"><span>💬</span><span>312</span></div>
+                <div class="tt-act"><span>↗️</span><span>501</span></div>
+                <div class="tt-act"><span>🎵</span><span>&nbsp;</span></div>
+              </div>
+              <div class="tt-btm">
+                <div class="tt-hd">@peraltacarsales</div>
+                <div class="tt-dc">Wait for it… 2021 GMC Yukon SLT just landed 🔥 $38,900 · all credit welcome · Lake Worth FL</div>
+                <div class="tt-aud">🎵 Trending Audio — On My Way</div>
+                <div class="tt-prg"></div>
+              </div>
+            </div>
+            <div class="tt-nav">
+              <div class="tt-ni"><span>🏠</span><span>Home</span></div>
+              <div class="tt-ni"><span>🔍</span><span>Find</span></div>
+              <div class="tt-ni ac"><span>➕</span><span>&nbsp;</span></div>
+              <div class="tt-ni"><span>💬</span><span>Inbox</span></div>
+              <div class="tt-ni"><span>👤</span><span>Me</span></div>
+            </div>
+          </div>
+          <div class="scr-box" style="width:155px;">
+            <span class="scr-lbl">Script</span>
+            <p>"Wait for it… [pan to Yukon] This Yukon SLT just hit our lot in Lake Worth. $38,900. All. Credit. Welcome."</p>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">TikTok 02 — POV Interior</span>
+          <div class="tt-fr">
+            <div class="ph-notch"></div>
+            <div class="tt-vid">
+              <img src="../images/yukon_int.webp" alt="Interior" style="width:100%;height:248px;object-fit:cover;display:block;filter:brightness(.85);">
+              <div class="tt-top"><span>For You</span></div>
+              <div style="position:absolute;top:28px;left:0;right:0;text-align:center;"><div style="background:rgba(0,0,0,.55);backdrop-filter:blur(4px);color:#fff;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;padding:2px 10px;border-radius:4px;display:inline-block;">POV: You just got approved 🎉</div></div>
+              <div class="tt-rt">
+                <div class="tt-av-r"><img src="../images/logo.webp" alt="PCS"></div>
+                <div class="tt-act"><span>❤️</span><span>5.2K</span></div>
+                <div class="tt-act"><span>💬</span><span>198</span></div>
+                <div class="tt-act"><span>↗️</span><span>344</span></div>
+                <div class="tt-act"><span>🎵</span><span>&nbsp;</span></div>
+              </div>
+              <div class="tt-btm">
+                <div class="tt-hd">@peraltacarsales</div>
+                <div class="tt-dc">POV: You walked in with bad credit and drove off in a Yukon SLT 🔑 This is what we do at Peralta</div>
+                <div class="tt-aud">🎵 Good Days — SZA</div>
+                <div class="tt-prg"></div>
+              </div>
+            </div>
+            <div class="tt-nav">
+              <div class="tt-ni"><span>🏠</span><span>Home</span></div>
+              <div class="tt-ni"><span>🔍</span><span>Find</span></div>
+              <div class="tt-ni ac"><span>➕</span><span>&nbsp;</span></div>
+              <div class="tt-ni"><span>💬</span><span>Inbox</span></div>
+              <div class="tt-ni"><span>👤</span><span>Me</span></div>
+            </div>
+          </div>
+          <div class="scr-box" style="width:155px;">
+            <span class="scr-lbl">Script</span>
+            <p>"POV: You applied with bad credit. [cut to keys in hand] We said yes. That's Peralta Car Sale."</p>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">TikTok 03 — Body Shop</span>
+          <div class="tt-fr">
+            <div class="ph-notch"></div>
+            <div class="tt-vid">
+              <img src="../images/body_shop.webp" alt="Body Shop" style="width:100%;height:248px;object-fit:cover;display:block;">
+              <div class="tt-top"><span>For You</span></div>
+              <div class="tt-rt">
+                <div class="tt-av-r"><img src="../images/logo.webp" alt="PCS"></div>
+                <div class="tt-act"><span>❤️</span><span>11K</span></div>
+                <div class="tt-act"><span>💬</span><span>423</span></div>
+                <div class="tt-act"><span>↗️</span><span>892</span></div>
+                <div class="tt-act"><span>🎵</span><span>&nbsp;</span></div>
+              </div>
+              <div class="tt-btm">
+                <div class="tt-hd">@peraltacarsales</div>
+                <div class="tt-dc">Wait for it 😱 Our paint &amp; body shop transformation at Peralta Car Sale, Lake Worth FL 🎨</div>
+                <div class="tt-aud">🎵 Trending Audio</div>
+                <div class="tt-prg"></div>
+              </div>
+            </div>
+            <div class="tt-nav">
+              <div class="tt-ni"><span>🏠</span><span>Home</span></div>
+              <div class="tt-ni"><span>🔍</span><span>Find</span></div>
+              <div class="tt-ni ac"><span>➕</span><span>&nbsp;</span></div>
+              <div class="tt-ni"><span>💬</span><span>Inbox</span></div>
+              <div class="tt-ni"><span>👤</span><span>Me</span></div>
+            </div>
+          </div>
+          <div class="scr-box" style="width:155px;">
+            <span class="scr-lbl">Script</span>
+            <p>"Before: scratches &amp; dents. After: showroom quality. All done at our body shop in Lake Worth."</p>
+          </div>
+        </div>
+        <div class="mitem">
+          <span class="mtag">TikTok 04 — Real Talk (Bilingual)</span>
+          <div class="tt-fr">
+            <div class="ph-notch"></div>
+            <div class="tt-vid">
+              <img src="../images/malibu.webp" alt="Malibu" style="width:100%;height:248px;object-fit:cover;display:block;filter:brightness(.75);">
+              <div class="tt-top"><span>For You</span></div>
+              <div style="position:absolute;top:28px;left:0;right:0;text-align:center;"><div style="background:rgba(200,169,81,.85);color:#000;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:900;padding:2px 10px;border-radius:4px;display:inline-block;">Cosas que dealers no te dicen 👀</div></div>
+              <div class="tt-rt">
+                <div class="tt-av-r"><img src="../images/logo.webp" alt="PCS"></div>
+                <div class="tt-act"><span>❤️</span><span>7.1K</span></div>
+                <div class="tt-act"><span>💬</span><span>287</span></div>
+                <div class="tt-act"><span>↗️</span><span>612</span></div>
+                <div class="tt-act"><span>🎵</span><span>&nbsp;</span></div>
+              </div>
+              <div class="tt-btm">
+                <div class="tt-hd">@peraltacarsales</div>
+                <div class="tt-dc">Cosas que dealers no te dicen 👀 Nosotros sí te las decimos — porque somos tu familia en Lake Worth 🇲🇽</div>
+                <div class="tt-aud">🎵 Trending Audio</div>
+                <div class="tt-prg"></div>
+              </div>
+            </div>
+            <div class="tt-nav">
+              <div class="tt-ni"><span>🏠</span><span>Home</span></div>
+              <div class="tt-ni"><span>🔍</span><span>Find</span></div>
+              <div class="tt-ni ac"><span>➕</span><span>&nbsp;</span></div>
+              <div class="tt-ni"><span>💬</span><span>Inbox</span></div>
+              <div class="tt-ni"><span>👤</span><span>Me</span></div>
+            </div>
+          </div>
+          <div class="scr-box" style="width:155px;">
+            <span class="scr-lbl">Script</span>
+            <p>"Cosas que tu dealer no te dice — pero en Peralta Car Sale sí. Hablamos tu idioma, sin trucos."</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- WEEKLY CONTENT CALENDAR -->
+    <section id="calendar">
+      <h2 style="font-size:22px;margin-bottom:8px;">Weekly Content Calendar</h2>
+      <p style="color:var(--silver2);font-size:14px;margin-bottom:20px;">A repeatable weekly posting cadence. Batch-create content on Monday mornings — schedule the week in 2 hours.</p>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <table class="cal-t">
+          <thead><tr><th>Day</th><th>Instagram</th><th>Facebook</th><th>TikTok</th><th>WhatsApp</th></tr></thead>
+          <tbody>
+            <tr><td style="color:var(--gold);font-weight:700;font-family:'Montserrat',sans-serif;">Monday</td><td><span class="cal-pl ig">IG</span>New arrival feed post</td><td><span class="cal-pl fb">FB</span>Marketplace listing</td><td><span class="cal-pl tt">TT</span>Car reveal video</td><td><span class="cal-pl wa">WA</span>Weekend follow-ups</td></tr>
+            <tr><td style="color:var(--gold);font-weight:700;font-family:'Montserrat',sans-serif;">Tuesday</td><td><span class="cal-pl ig">IG</span>2–3 Stories (polls)</td><td><span class="cal-pl fb">FB</span>Spanish community post</td><td>—</td><td>—</td></tr>
+            <tr><td style="color:var(--gold);font-weight:700;font-family:'Montserrat',sans-serif;">Wednesday</td><td><span class="cal-pl ig">IG</span>Carousel (vehicle tour)</td><td><span class="cal-pl fb">FB</span>5-star review share</td><td><span class="cal-pl tt">TT</span>POV or financing tip</td><td><span class="cal-pl wa">WA</span>Broadcast: featured vehicle</td></tr>
+            <tr><td style="color:var(--gold);font-weight:700;font-family:'Montserrat',sans-serif;">Thursday</td><td><span class="cal-pl ig">IG</span>Reel (walk-around)</td><td><span class="cal-pl fb">FB</span>Body shop before/after</td><td>—</td><td>—</td></tr>
+            <tr><td style="color:var(--gold);font-weight:700;font-family:'Montserrat',sans-serif;">Friday</td><td><span class="cal-pl ig">IG</span>Feed post + Stories</td><td><span class="cal-pl fb">FB</span>Weekend deal post</td><td><span class="cal-pl tt">TT</span>Bilingual real talk</td><td><span class="cal-pl wa">WA</span>Weekend availability msg</td></tr>
+            <tr><td style="color:var(--gold);font-weight:700;font-family:'Montserrat',sans-serif;">Saturday</td><td><span class="cal-pl ig">IG</span>BTS at the lot / Stories</td><td><span class="cal-pl fb">FB</span>Live inventory update</td><td><span class="cal-pl tt">TT</span>Day at the lot</td><td>—</td></tr>
+            <tr><td style="color:var(--gold);font-weight:700;font-family:'Montserrat',sans-serif;">Sunday</td><td><span class="cal-pl ig">IG</span>Quote or community story</td><td>—</td><td>—</td><td><span class="cal-pl wa">WA</span>Confirm Mon appointments</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
+    <!-- KPI TRACKING -->
+    <section id="kpis">
+      <h2 style="font-size:22px;margin-bottom:20px;">KPI Tracking &amp; Goals</h2>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <table class="kpi-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Metric</th>
+              <th>Current Goal</th>
+              <th>Review Frequency</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--silver);font-weight:600;">Instagram</td>
+              <td style="color:var(--silver2);">Follower growth rate</td>
+              <td style="color:var(--gold);">+5% per month</td>
+              <td style="color:var(--silver2);">Monthly</td>
+            </tr>
+            <tr>
+              <td style="color:var(--silver);font-weight:600;">Instagram</td>
+              <td style="color:var(--silver2);">Avg. post engagement rate</td>
+              <td style="color:var(--gold);">≥ 3.5%</td>
+              <td style="color:var(--silver2);">Weekly</td>
+            </tr>
+            <tr>
+              <td style="color:var(--silver);font-weight:600;">Instagram</td>
+              <td style="color:var(--silver2);">DMs / inquiries from posts</td>
+              <td style="color:var(--gold);">≥ 5/week</td>
+              <td style="color:var(--silver2);">Weekly</td>
+            </tr>
+            <tr>
+              <td style="color:var(--silver);font-weight:600;">Facebook</td>
+              <td style="color:var(--silver2);">Page reach (organic)</td>
+              <td style="color:var(--gold);">+10% MoM</td>
+              <td style="color:var(--silver2);">Monthly</td>
+            </tr>
+            <tr>
+              <td style="color:var(--silver);font-weight:600;">Facebook</td>
+              <td style="color:var(--silver2);">Marketplace leads</td>
+              <td style="color:var(--gold);">≥ 8/week</td>
+              <td style="color:var(--silver2);">Weekly</td>
+            </tr>
+            <tr>
+              <td style="color:var(--silver);font-weight:600;">WhatsApp</td>
+              <td style="color:var(--silver2);">Avg. response time</td>
+              <td style="color:var(--gold);">&lt; 2 hours</td>
+              <td style="color:var(--silver2);">Daily</td>
+            </tr>
+            <tr>
+              <td style="color:var(--silver);font-weight:600;">WhatsApp</td>
+              <td style="color:var(--silver2);">Conversations → test drives</td>
+              <td style="color:var(--gold);">≥ 20% conversion</td>
+              <td style="color:var(--silver2);">Monthly</td>
+            </tr>
+            <tr>
+              <td style="color:var(--silver);font-weight:600;">Google</td>
+              <td style="color:var(--silver2);">Monthly profile views</td>
+              <td style="color:var(--gold);">+15% MoM</td>
+              <td style="color:var(--silver2);">Monthly</td>
+            </tr>
+            <tr>
+              <td style="color:var(--silver);font-weight:600;">Google</td>
+              <td style="color:var(--silver2);">Star rating maintenance</td>
+              <td style="color:var(--gold);">Keep ≥ 4.8 ⭐</td>
+              <td style="color:var(--silver2);">Weekly</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div style="height:60px;"></div>
+  </main>
+</div>
+
+<script>
+function copyHashtag(el) {
+  navigator.clipboard.writeText(el.textContent).then(() => {
+    const toast = document.getElementById('copyToast');
+    toast.textContent = '✓ Copied ' + el.textContent;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  });
+}
+function copyText(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const toast = document.getElementById('copyToast');
+    toast.textContent = '✓ Copied to clipboard!';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+    btn.textContent='✓ Copied';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2000);
+  });
+}
+const sections = document.querySelectorAll('section[id]');
+const sbLinks = document.querySelectorAll('.sb-link[href^="#"]');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      sbLinks.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.sb-link[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px' });
+sections.forEach(s => obs.observe(s));
+</script>
+<script src="lang.js"></script>
+</body>
+
+</html>

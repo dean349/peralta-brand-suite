@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peralta Car Sale — Brand Suite</title>
+<meta name="description" content="Official brand suite for Peralta Car Sale — Lake Worth, FL. Brand guidelines, brand kit, and style guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ─── TOKENS ─── */
+:root {
+  --black:    #0D0D0D;
+  --charcoal: #1A1A1A;
+  --dark2:    #242424;
+  --dark3:    #2E2E2E;
+  --silver:   #C8C8C8;
+  --silver2:  #9A9A9A;
+  --gold:     #C8A951;
+  --gold2:    #E8C96A;
+  --white:    #FFFFFF;
+  --green:    #25D366;
+  --radius:   12px;
+  --shadow:   0 8px 32px rgba(0,0,0,.5);
+  --trans:    all .25s ease;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--black);
+  color: var(--silver);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+  border-bottom: 1px solid rgba(200,169,81,.15);
+  background: rgba(13,13,13,.98);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+}
+.logo-mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(200,169,81,.25);
+  background: var(--charcoal);
+}
+.logo-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.brand-name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--white);
+  letter-spacing: .5px;
+  line-height: 1.1;
+}
+.brand-name span {
+  display: block;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-top: 1px;
+}
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.top-nav a {
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--silver2);
+  font-family: 'Montserrat', sans-serif;
+  text-decoration: none;
+  transition: var(--trans);
+}
+.top-nav a:hover { color: var(--gold); background: rgba(200,169,81,.08); }
+.top-nav a.active { color: var(--gold); }
+.site-link {
+  padding: 8px 18px;
+  background: var(--gold);
+  color: var(--black) !important;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  text-decoration: none;
+  transition: var(--trans);
+  margin-left: 8px;
+}
+.site-link:hover { background: var(--gold2) !important; color: var(--black) !important; transform: translateY(-1px); }
+
+/* ─── HERO ─── */
+.hero {
+  padding: 100px 48px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200,169,81,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,169,81,.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.hero-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-60%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(200,169,81,.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+  opacity: .8;
+}
+.hero h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.hero h1 .accent { color: var(--gold); }
+.hero-sub {
+  font-size: 17px;
+  color: var(--silver2);
+  max-width: 520px;
+  margin: 18px auto 0;
+  line-height: 1.7;
+}
+.hero-version {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(200,169,81,.1);
+  border: 1px solid rgba(200,169,81,.25);
+  border-radius: 40px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: .5px;
+  margin-top: 32px;
+}
+
+/* ─── CARD GRID ─── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  max-width: 960px;
+  margin: 64px auto 0;
+  padding: 0 48px 80px;
+}
+
+.suite-card {
+  display: block;
+  text-decoration: none;
+  background: var(--charcoal);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 16px;
+  padding: 40px 36px;
+  transition: all .3s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.suite-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(200,169,81,.06) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.suite-card:hover {
+  border-color: rgba(200,169,81,.35);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(0,0,0,.6), 0 0 0 1px rgba(200,169,81,.1);
+}
+.suite-card:hover::before { opacity: 1; }
+
+.card-number {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--gold);
+  opacity: .7;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.card-icon {
+  font-size: 44px;
+  margin-bottom: 20px;
+  display: block;
+  filter: drop-shadow(0 4px 16px rgba(200,169,81,.3));
+}
+.card-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 10px;
+  line-height: 1.15;
+}
+.card-desc {
+  font-size: 14px;
+  color: var(--silver2);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.tag {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Montserrat', sans-serif;
+  background: rgba(200,169,81,.1);
+  border: 1px solid rgba(200,169,81,.2);
+  color: var(--gold);
+  letter-spacing: .3px;
+}
+.card-arrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  font-family: 'Montserrat', sans-serif;
+  transition: gap .25s ease;
+}
+.suite-card:hover .card-arrow { gap: 14px; }
+
+/* ─── FOOTER ─── */
+.brand-footer {
+  border-top: 1px solid rgba(255,255,255,.06);
+  padding: 32px 48px;
+  text-align: center;
+  color: var(--silver2);
+  font-size: 13px;
+}
+.brand-footer a { color: var(--gold); text-decoration: none; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .top-bar { padding: 16px 20px; }
+  .top-nav { display: none; }
+  .hero { padding: 64px 20px 48px; }
+  .card-grid { grid-template-columns: 1fr; padding: 0 20px 60px; margin-top: 40px; }
+  .brand-footer { padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="top-bar">
+  <div class="brand-logo">
+    <div class="logo-mark"><img src="../images/logo.webp" alt="Peralta Car Sale Logo"></div>
+    <div class="brand-name">PERALTA CAR SALE <span>Brand Suite</span></div>
+  </div>
+  <nav class="top-nav">
+    <a href="index.html" class="active">Home</a>
+    <a href="brand-guidelines.html">Guidelines</a>
+    <a href="brand-kit.html">Brand Kit</a>
+    <a href="style-guide.html">Style Guide</a>
+    <a href="../index.html" class="site-link">↗ Visit Site</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <p class="hero-eyebrow">Official Brand Documentation</p>
+  <h1>PERALTA CAR SALE<br><span class="accent">Brand Suite</span></h1>
+  <p class="hero-sub">The complete brand identity system for Peralta Car Sale — Lake Worth's trusted bilingual used car dealership.</p>
+  <div class="hero-version">📋 v1.0 · 2026 · Internal Use</div>
+</section>
+
+<!-- CARD GRID -->
+<div class="card-grid">
+
+  <a href="brand-guidelines.html" class="suite-card">
+    <div class="card-number">01</div>
+    <span class="card-icon">📖</span>
+    <div class="card-title">Brand Guidelines</div>
+    <p class="card-desc">Our story, mission, values, competitive positioning, and brand persona. The foundation of who we are and why we do it.</p>
+    <div class="card-tags">
+      <span class="tag">Mission</span>
+      <span class="tag">Values</span>
+      <span class="tag">Positioning</span>
+      <span class="tag">Voice</span>
+    </div>
+    <div class="card-arrow">Open Guidelines →</div>
+  </a>
+
+  <a href="brand-kit.html" class="suite-card">
+    <div class="card-number">02</div>
+    <span class="card-icon">🎨</span>
+    <div class="card-title">Brand Kit</div>
+    <p class="card-desc">Color palette, typography, logo usage rules, spacing, buttons, and UI components. Everything needed to build on-brand.</p>
+    <div class="card-tags">
+      <span class="tag">Colors</span>
+      <span class="tag">Typography</span>
+      <span class="tag">Logo Rules</span>
+      <span class="tag">Components</span>
+    </div>
+    <div class="card-arrow">Open Brand Kit →</div>
+  </a>
+
+  <a href="style-guide.html" class="suite-card">
+    <div class="card-number">03</div>
+    <span class="card-icon">✍️</span>
+    <div class="card-title">Style Guide</div>
+    <p class="card-desc">Brand voice, tone, bilingual messaging rules, approved terminology, and content templates for consistent communication.</p>
+    <div class="card-tags">
+      <span class="tag">Copy Voice</span>
+      <span class="tag">Bilingual</span>
+      <span class="tag">Tone Matrix</span>
+      <span class="tag">Lexicon</span>
+    </div>
+    <div class="card-arrow">Open Style Guide →</div>
+  </a>
+
+  <a href="social-guide.html" class="suite-card">
+    <div class="card-number">04</div>
+    <span class="card-icon">📱</span>
+    <div class="card-title">Social Media Guide</div>
+    <p class="card-desc">Platform strategy for Instagram, Facebook & WhatsApp. Content pillars, post templates, hashtag system, and caption formulas.</p>
+    <div class="card-tags">
+      <span class="tag">Instagram</span>
+      <span class="tag">Facebook</span>
+      <span class="tag">WhatsApp</span>
+      <span class="tag">Templates</span>
+    </div>
+    <div class="card-arrow">Open Social Guide →</div>
+  </a>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="brand-footer">
+  <p>© 2026 Peralta Car Sale · 421 S H St, Lake Worth, FL 33460 · <a href="tel:+15616856184">(561) 685-6184</a> · <a href="../index.html">peraltacarsale.com</a></p>
+</footer>
+
+<script src="lang.js"></script>
+</body>
+
+</html>

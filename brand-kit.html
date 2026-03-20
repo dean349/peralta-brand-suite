@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Kit — Peralta Car Sale Brand Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0D0D0D; --charcoal: #1A1A1A; --dark2: #242424; --dark3: #2E2E2E;
+  --silver: #C8C8C8; --silver2: #9A9A9A; --gold: #C8A951; --gold2: #E8C96A;
+  --white: #FFFFFF; --green: #25D366; --radius: 10px; --trans: all .25s ease;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--silver); min-height: 100vh; overflow-x: hidden; }
+h1,h2,h3,h4 { font-family: 'Montserrat', sans-serif; color: var(--white); line-height: 1.2; }
+a { color: var(--gold); text-decoration: none; transition: var(--trans); }
+a:hover { color: var(--gold2); }
+
+.top-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 32px; border-bottom: 1px solid rgba(200,169,81,.15);
+  background: rgba(13,13,13,.98); position: sticky; top: 0; z-index: 200;
+  backdrop-filter: blur(12px);
+}
+.top-bar-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.top-bar-logo img { width: 44px; height: 44px; border-radius: 8px; object-fit: contain; border: 1px solid rgba(200,169,81,.2); background: var(--charcoal); }
+.top-bar-logo-text { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 900; color: var(--white); letter-spacing: .3px; line-height: 1.1; }
+.top-bar-logo-text span { display: block; font-size: 9px; font-weight: 600; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; margin-top: 1px; }
+.back-link { display: flex; align-items: center; gap: 8px; font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--silver2); transition: var(--trans); }
+.back-link:hover { color: var(--gold); }
+.page-id { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); opacity: .8; }
+.top-links { display: flex; gap: 4px; }
+.top-links a { padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--silver2); font-family: 'Montserrat', sans-serif; transition: var(--trans); }
+.top-links a:hover { color: var(--gold); background: rgba(200,169,81,.08); }
+
+.layout { display: flex; min-height: calc(100vh - 57px); }
+.sidebar {
+  width: 260px; flex-shrink: 0; border-right: 1px solid rgba(255,255,255,.06);
+  padding: 32px 0; position: sticky; top: 57px; height: calc(100vh - 57px);
+  overflow-y: auto; background: rgba(13,13,13,.6);
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(200,169,81,.3); border-radius: 4px; }
+.sb-section-label { font-family: 'Montserrat', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--silver2); padding: 20px 24px 8px; opacity: .6; }
+.sb-link { display: block; padding: 9px 24px; font-size: 13px; font-weight: 500; color: var(--silver2); transition: var(--trans); border-left: 2px solid transparent; }
+.sb-link:hover { color: var(--gold); background: rgba(200,169,81,.04); border-left-color: rgba(200,169,81,.4); }
+.sb-link.active { color: var(--gold); border-left-color: var(--gold); background: rgba(200,169,81,.06); font-weight: 600; }
+.sb-divider { height: 1px; background: rgba(255,255,255,.05); margin: 16px 24px; }
+.main { flex: 1; padding: 56px 64px; max-width: 960px; }
+
+.section-tag { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); opacity: .8; margin-bottom: 12px; display: block; }
+.section-title { font-size: clamp(28px,4vw,40px); font-weight: 900; margin-bottom: 8px; }
+.section-desc { color: var(--silver2); font-size: 15px; line-height: 1.7; max-width: 600px; margin-bottom: 48px; }
+.divider { height: 1px; background: rgba(255,255,255,.06); margin: 60px 0; }
+.card { background: var(--charcoal); border: 1px solid rgba(255,255,255,.07); border-radius: var(--radius); padding: 28px 32px; }
+
+/* ─── COLOR SWATCHES ─── */
+.color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.color-swatch {
+  border-radius: 10px; overflow: hidden; background: var(--charcoal);
+  border: 1px solid rgba(255,255,255,.07); cursor: pointer; transition: var(--trans);
+}
+.color-swatch:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+.swatch-preview { height: 100px; position: relative; }
+.swatch-copy-hint { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,.6); color: #fff; font-size: 10px; padding: 3px 8px; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-weight: 600; opacity: 0; transition: var(--trans); border: 1px solid rgba(255,255,255,.2); }
+.color-swatch:hover .swatch-copy-hint { opacity: 1; }
+.swatch-info { padding: 14px; }
+.swatch-name { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: var(--white); margin-bottom: 3px; }
+.swatch-hex { font-size: 12px; color: var(--silver2); font-family: monospace; }
+.swatch-role { font-size: 11px; color: var(--silver2); margin-top: 4px; opacity: .7; }
+
+.copy-toast {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--gold); color: var(--black); padding: 10px 20px; border-radius: 8px;
+  font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+  opacity: 0; transition: all .3s ease; z-index: 9999; pointer-events: none;
+  box-shadow: 0 4px 20px rgba(200,169,81,.4);
+}
+.copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* secondary colors */
+.color-grid-sm { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 16px; }
+.swatch-sm { border-radius: 8px; overflow: hidden; background: var(--charcoal); border: 1px solid rgba(255,255,255,.07); cursor: pointer; transition: var(--trans); }
+.swatch-sm:hover { transform: translateY(-3px); }
+.swatch-sm .swatch-preview { height: 60px; }
+.swatch-sm .swatch-info { padding: 10px 12px; }
+.swatch-sm .swatch-name { font-size: 11px; }
+.swatch-sm .swatch-hex { font-size: 11px; }
+
+/* contrast table */
+.contrast-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.contrast-table th { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--silver2); padding: 10px 14px; background: var(--dark2); border-bottom: 1px solid rgba(255,255,255,.06); text-align: left; }
+.contrast-table td { padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,.04); vertical-align: middle; }
+.contrast-table tr:last-child td { border-bottom: none; }
+.contrast-table tr:hover td { background: rgba(255,255,255,.015); }
+.badge-aaa { background: rgba(74,222,128,.15); color: #4ade80; border: 1px solid rgba(74,222,128,.3); padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; font-family: 'Montserrat', sans-serif; }
+.badge-aa { background: rgba(248,167,32,.15); color: #f8a732; border: 1px solid rgba(248,167,32,.3); padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; font-family: 'Montserrat', sans-serif; }
+.badge-fail { background: rgba(239,68,68,.12); color: #ef4444; border: 1px solid rgba(239,68,68,.3); padding: 3px 10px; border-radius: 12px; font-size: 11px; font-weight: 700; font-family: 'Montserrat', sans-serif; }
+
+/* ─── TYPOGRAPHY ─── */
+.type-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.type-table th { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--silver2); padding: 10px 16px; background: var(--dark2); border-bottom: 1px solid rgba(255,255,255,.06); text-align: left; }
+.type-table td { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.04); vertical-align: middle; }
+.type-table tr:last-child td { border-bottom: none; }
+
+/* ─── SPACING ─── */
+.spacing-list { display: flex; flex-direction: column; gap: 10px; }
+.spacing-item { display: flex; align-items: center; gap: 20px; }
+.spacing-bar-wrap { flex: 1; background: rgba(255,255,255,.04); border-radius: 4px; height: 24px; overflow: hidden; }
+.spacing-bar { height: 100%; background: linear-gradient(90deg, rgba(200,169,81,.5), rgba(200,169,81,.2)); border-radius: 4px; }
+.spacing-label { font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700; color: var(--gold); min-width: 90px; }
+.spacing-val { font-size: 12px; color: var(--silver2); min-width: 60px; text-align: right; }
+
+/* ─── RADIUS ─── */
+.radius-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.radius-card { background: var(--charcoal); border: 1px solid rgba(255,255,255,.07); padding: 24px; text-align: center; transition: var(--trans); }
+.radius-preview { height: 60px; width: 60px; background: rgba(200,169,81,.15); border: 2px solid rgba(200,169,81,.4); margin: 0 auto 14px; }
+.radius-token { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+.radius-val { font-size: 12px; color: var(--silver2); }
+
+/* ─── BUTTONS ─── */
+.btn-demo-grid { display: flex; gap: 12px; flex-wrap: wrap; padding: 28px 32px; background: var(--charcoal); border-radius: var(--radius); border: 1px solid rgba(255,255,255,.07); }
+.demo-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px;
+  border-radius: 6px; font-family: 'Montserrat', sans-serif; font-size: 13px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: .5px; cursor: pointer;
+  transition: all .25s ease; text-decoration: none; border: none;
+}
+.demo-btn-gold { background: var(--gold); color: var(--black); box-shadow: 0 4px 16px rgba(200,169,81,.3); }
+.demo-btn-gold:hover { background: var(--gold2); color: var(--black); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,169,81,.45); }
+.demo-btn-outline { background: transparent; border: 2px solid var(--gold); color: var(--gold); }
+.demo-btn-outline:hover { background: var(--gold); color: var(--black); transform: translateY(-2px); }
+.demo-btn-dark { background: var(--dark3); color: var(--white); border: 2px solid var(--dark3); }
+.demo-btn-dark:hover { background: var(--dark2); border-color: var(--silver2); }
+.demo-btn-green { background: var(--green); color: var(--white); box-shadow: 0 4px 16px rgba(37,211,102,.3); }
+.demo-btn-green:hover { filter: brightness(1.1); transform: translateY(-2px); }
+
+/* ─── FORM ─── */
+.form-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 28px; background: var(--charcoal); border-radius: var(--radius); border: 1px solid rgba(255,255,255,.07); }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--silver2); }
+.form-input { padding: 11px 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; color: var(--white); font-size: 14px; font-family: 'Inter', sans-serif; transition: var(--trans); }
+.form-input:focus { outline: none; border-color: var(--gold); background: rgba(200,169,81,.05); box-shadow: 0 0 0 3px rgba(200,169,81,.1); }
+.form-input.focused { border-color: var(--gold); background: rgba(200,169,81,.05); box-shadow: 0 0 0 3px rgba(200,169,81,.1); }
+
+/* ─── BADGES ─── */
+.badge-demo { display: flex; gap: 10px; flex-wrap: wrap; padding: 24px; background: var(--charcoal); border-radius: var(--radius); border: 1px solid rgba(255,255,255,.07); }
+.badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 20px; font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .5px; }
+.badge-gold { background: rgba(200,169,81,.15); border: 1px solid rgba(200,169,81,.3); color: var(--gold); }
+.badge-green2 { background: rgba(37,211,102,.12); border: 1px solid rgba(37,211,102,.3); color: #4ade80; }
+.badge-silver { background: rgba(200,200,200,.08); border: 1px solid rgba(200,200,200,.2); color: var(--silver); }
+.badge-dark { background: var(--dark3); border: 1px solid rgba(255,255,255,.08); color: var(--silver2); }
+
+/* ─── LOGO MISUSE ─── */
+.misuse-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.misuse-card { background: var(--charcoal); border: 1px solid rgba(239,68,68,.2); border-radius: 8px; padding: 20px; text-align: center; }
+.misuse-card .misuse-ex { height: 60px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 900; }
+.misuse-label { font-size: 11px; color: #ef4444; font-weight: 600; font-family: 'Montserrat', sans-serif; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.do-card { border-color: rgba(74,222,128,.2); }
+.do-card .misuse-label { color: #4ade80; }
+
+@media (max-width: 1024px) { .sidebar { display: none; } .main { padding: 40px 28px; } }
+@media (max-width: 700px) { .color-grid { grid-template-columns: 1fr 1fr; } .color-grid-sm { grid-template-columns: 1fr 1fr; } .top-links { display: none; } .form-demo { grid-template-columns: 1fr; } .misuse-grid, .radius-grid { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html" class="top-bar-logo">
+    <img src="../images/logo.webp" alt="Peralta Car Sale">
+    <div class="top-bar-logo-text">PERALTA CAR SALE <span>Brand Suite</span></div>
+  </a>
+  <span class="page-id">02 — Brand Kit</span>
+  <nav class="top-links">
+    <a href="brand-guidelines.html">Guidelines</a>
+    <a href="style-guide.html">Style Guide</a>
+    <a href="social-guide.html">Social Guide</a>
+  </nav>
+</div>
+
+<div id="copyToast" class="copy-toast">✓ Copied to clipboard!</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-section-label">Visual Identity</div>
+    <a href="#colors" class="sb-link active">Color Palette</a>
+    <a href="#contrast" class="sb-link">Accessibility</a>
+    <a href="#typography" class="sb-link">Typography</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section-label">Design Tokens</div>
+    <a href="#spacing" class="sb-link">Spacing Scale</a>
+    <a href="#radii" class="sb-link">Border Radius</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section-label">Components</div>
+    <a href="#logo" class="sb-link">Logo System</a>
+    <a href="#buttons" class="sb-link">Buttons</a>
+    <a href="#forms" class="sb-link">Form Inputs</a>
+    <a href="#badges" class="sb-link">Badges &amp; Tags</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section-label">Other Docs</div>
+    <a href="brand-guidelines.html" class="sb-link">→ Guidelines</a>
+    <a href="style-guide.html" class="sb-link">→ Style Guide</a>
+    <a href="social-guide.html" class="sb-link">→ Social Guide</a>
+  </aside>
+
+  <main class="main">
+    <span class="section-tag">Brand Kit</span>
+    <h1 class="section-title">Visual Identity System</h1>
+    <p class="section-desc">The complete collection of colors, type, logos, and UI components that make Peralta Car Sale look and feel consistent everywhere.</p>
+
+    <!-- COLORS -->
+    <section id="colors">
+      <h2 style="font-size:22px;margin-bottom:6px;">Primary Color Palette</h2>
+      <p style="color:var(--silver2);font-size:13px;margin-bottom:20px;">Click any swatch to copy the hex code to your clipboard.</p>
+      <div class="color-grid">
+        <div class="color-swatch" onclick="copyColor('#C8A951', 'Gold')">
+          <div class="swatch-preview" style="background:#C8A951;">
+            <div class="swatch-copy-hint">Copy</div>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Gold</div>
+            <div class="swatch-hex">#C8A951</div>
+            <div class="swatch-role">Primary Accent · CTAs · Prices</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyColor('#E8C96A', 'Gold 2')">
+          <div class="swatch-preview" style="background:#E8C96A;">
+            <div class="swatch-copy-hint">Copy</div>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Gold Light</div>
+            <div class="swatch-hex">#E8C96A</div>
+            <div class="swatch-role">Hover State · Accents</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyColor('#0D0D0D', 'Black')">
+          <div class="swatch-preview" style="background:#0D0D0D; border: 1px solid rgba(255,255,255,.1);">
+            <div class="swatch-copy-hint">Copy</div>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Black</div>
+            <div class="swatch-hex">#0D0D0D</div>
+            <div class="swatch-role">Page Background</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyColor('#1A1A1A', 'Charcoal')">
+          <div class="swatch-preview" style="background:#1A1A1A;">
+            <div class="swatch-copy-hint">Copy</div>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Charcoal</div>
+            <div class="swatch-hex">#1A1A1A</div>
+            <div class="swatch-role">Card Background · Header</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size:16px;margin:28px 0 12px;">Secondary &amp; Semantic Colors</h3>
+      <div class="color-grid-sm">
+        <div class="swatch-sm" onclick="copyColor('#C8C8C8', 'Silver')">
+          <div class="swatch-preview" style="background:#C8C8C8;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Silver</div>
+            <div class="swatch-hex">#C8C8C8</div>
+          </div>
+        </div>
+        <div class="swatch-sm" onclick="copyColor('#9A9A9A', 'Silver 2')">
+          <div class="swatch-preview" style="background:#9A9A9A;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Silver 2</div>
+            <div class="swatch-hex">#9A9A9A</div>
+          </div>
+        </div>
+        <div class="swatch-sm" onclick="copyColor('#25D366', 'WhatsApp Green')">
+          <div class="swatch-preview" style="background:#25D366;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">WhatsApp Green</div>
+            <div class="swatch-hex">#25D366</div>
+          </div>
+        </div>
+        <div class="swatch-sm" onclick="copyColor('#E03434', 'Alert Red')">
+          <div class="swatch-preview" style="background:#E03434;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Alert Red</div>
+            <div class="swatch-hex">#E03434</div>
+          </div>
+        </div>
+        <div class="swatch-sm" onclick="copyColor('#F5A623', 'Star Gold')">
+          <div class="swatch-preview" style="background:#F5A623;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Star / Review</div>
+            <div class="swatch-hex">#F5A623</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ACCESSIBILITY -->
+    <section id="contrast">
+      <h2 style="font-size:22px;margin-bottom:20px;">Accessibility &amp; Contrast</h2>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <table class="contrast-table">
+          <thead>
+            <tr>
+              <th>Foreground</th>
+              <th>Background</th>
+              <th>Ratio</th>
+              <th>WCAG Level</th>
+              <th>Preview</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="color:var(--white);">White #FFF</td>
+              <td style="color:var(--silver2);">Black #0D0D0D</td>
+              <td style="color:var(--silver);">18.6:1</td>
+              <td><span class="badge-aaa">AAA</span></td>
+              <td><span style="background:#0D0D0D;color:#FFF;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:700;">Sample Text</span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--gold);">Gold #C8A951</td>
+              <td style="color:var(--silver2);">Black #0D0D0D</td>
+              <td style="color:var(--silver);">8.2:1</td>
+              <td><span class="badge-aaa">AAA</span></td>
+              <td><span style="background:#0D0D0D;color:#C8A951;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:700;">Sample Text</span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--silver2);">Black #0D0D0D</td>
+              <td style="color:var(--silver2);">Gold #C8A951</td>
+              <td style="color:var(--silver);">8.2:1</td>
+              <td><span class="badge-aaa">AAA</span></td>
+              <td><span style="background:#C8A951;color:#0D0D0D;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:700;">Sample Text</span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--silver);">Silver #C8C8C8</td>
+              <td style="color:var(--silver2);">Black #0D0D0D</td>
+              <td style="color:var(--silver);">14.1:1</td>
+              <td><span class="badge-aaa">AAA</span></td>
+              <td><span style="background:#0D0D0D;color:#C8C8C8;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:700;">Sample Text</span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--silver2);">Silver 2 #9A9A9A</td>
+              <td style="color:var(--silver2);">Black #0D0D0D</td>
+              <td style="color:var(--silver);">6.9:1</td>
+              <td><span class="badge-aa">AA</span></td>
+              <td><span style="background:#0D0D0D;color:#9A9A9A;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:700;">Sample Text</span></td>
+            </tr>
+            <tr>
+              <td style="color:var(--silver);">White #FFF</td>
+              <td style="color:var(--silver2);">Charcoal #1A1A1A</td>
+              <td style="color:var(--silver);">15.2:1</td>
+              <td><span class="badge-aaa">AAA</span></td>
+              <td><span style="background:#1A1A1A;color:#FFF;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:700;">Sample Text</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TYPOGRAPHY -->
+    <section id="typography">
+      <h2 style="font-size:22px;margin-bottom:20px;">Typography System</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px;">
+        <div class="card">
+          <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Primary Typeface</div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:32px;font-weight:900;color:var(--white);line-height:1.1;margin-bottom:8px;">Montserrat</div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:14px;color:var(--silver2);margin-bottom:12px;">Weights: 400 · 600 · 700 · 900</div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:14px;color:var(--silver);letter-spacing:.5px;">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp; $ % @ ! ?</div>
+          <div style="margin-top:12px;font-size:12px;color:var(--silver2);">Used for: Headings, nav, labels, CTAs, brand name</div>
+        </div>
+        <div class="card">
+          <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;">Body Typeface</div>
+          <div style="font-family:'Inter',sans-serif;font-size:32px;font-weight:600;color:var(--white);line-height:1.1;margin-bottom:8px;">Inter</div>
+          <div style="font-family:'Inter',sans-serif;font-size:14px;color:var(--silver2);margin-bottom:12px;">Weights: 400 · 500 · 600</div>
+          <div style="font-family:'Inter',sans-serif;font-size:14px;color:var(--silver);">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 &amp; $ % @ ! ?</div>
+          <div style="margin-top:12px;font-size:12px;color:var(--silver2);">Used for: Body copy, paragraphs, descriptions, form inputs</div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:0;overflow:hidden;">
+        <table class="type-table">
+          <thead>
+            <tr>
+              <th>Level</th>
+              <th>Font</th>
+              <th>Size</th>
+              <th>Weight</th>
+              <th>Preview</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);">H1</td>
+              <td style="color:var(--silver2);">Montserrat</td>
+              <td style="color:var(--silver2);">clamp(28px, 5vw, 56px)</td>
+              <td style="color:var(--silver2);">900</td>
+              <td><span style="font-family:'Montserrat',sans-serif;font-size:28px;font-weight:900;color:var(--white);">Your Car Is Here.</span></td>
+            </tr>
+            <tr>
+              <td style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);">H2</td>
+              <td style="color:var(--silver2);">Montserrat</td>
+              <td style="color:var(--silver2);">clamp(22px, 3.5vw, 38px)</td>
+              <td style="color:var(--silver2);">700</td>
+              <td><span style="font-family:'Montserrat',sans-serif;font-size:22px;font-weight:700;color:var(--white);">Featured Vehicles</span></td>
+            </tr>
+            <tr>
+              <td style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);">H3</td>
+              <td style="color:var(--silver2);">Montserrat</td>
+              <td style="color:var(--silver2);">clamp(18px, 2.5vw, 24px)</td>
+              <td style="color:var(--silver2);">700</td>
+              <td><span style="font-family:'Montserrat',sans-serif;font-size:18px;font-weight:700;color:var(--white);">2021 GMC Yukon SLT</span></td>
+            </tr>
+            <tr>
+              <td style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);">Section Label</td>
+              <td style="color:var(--silver2);">Montserrat</td>
+              <td style="color:var(--silver2);">11px</td>
+              <td style="color:var(--silver2);">700</td>
+              <td><span style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);">FEATURED INVENTORY</span></td>
+            </tr>
+            <tr>
+              <td style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);">Body</td>
+              <td style="color:var(--silver2);">Inter</td>
+              <td style="color:var(--silver2);">15px</td>
+              <td style="color:var(--silver2);">400</td>
+              <td><span style="font-family:'Inter',sans-serif;font-size:15px;color:var(--silver);">Quality pre-owned vehicles at honest prices.</span></td>
+            </tr>
+            <tr>
+              <td style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);">Small</td>
+              <td style="color:var(--silver2);">Inter</td>
+              <td style="color:var(--silver2);">13px</td>
+              <td style="color:var(--silver2);">400</td>
+              <td><span style="font-family:'Inter',sans-serif;font-size:13px;color:var(--silver2);">Lake Worth, FL 33460 · Mon–Sat 10am–6pm</span></td>
+            </tr>
+            <tr>
+              <td style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);">Price</td>
+              <td style="color:var(--silver2);">Montserrat</td>
+              <td style="color:var(--silver2);">22px–36px</td>
+              <td style="color:var(--silver2);">900</td>
+              <td><span style="font-family:'Montserrat',sans-serif;font-size:26px;font-weight:900;color:var(--gold);">$38,900</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- SPACING -->
+    <section id="spacing">
+      <h2 style="font-size:22px;margin-bottom:20px;">Spacing Scale</h2>
+      <div class="card">
+        <p style="font-size:13px;color:var(--silver2);margin-bottom:20px;">PCS uses an 8pt base spacing system. All spacing values are multiples of 4px.</p>
+        <div class="spacing-list">
+          <div class="spacing-item">
+            <span class="spacing-label">xs</span>
+            <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:5%;"></div></div>
+            <span class="spacing-val">4px</span>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">sm</span>
+            <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:10%;"></div></div>
+            <span class="spacing-val">8px</span>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">md</span>
+            <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:18%;"></div></div>
+            <span class="spacing-val">16px</span>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">lg</span>
+            <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:28%;"></div></div>
+            <span class="spacing-val">24px</span>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">xl</span>
+            <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:38%;"></div></div>
+            <span class="spacing-val">32px</span>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">2xl</span>
+            <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:55%;"></div></div>
+            <span class="spacing-val">48px</span>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">3xl</span>
+            <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:70%;"></div></div>
+            <span class="spacing-val">64px</span>
+          </div>
+          <div class="spacing-item">
+            <span class="spacing-label">section</span>
+            <div class="spacing-bar-wrap"><div class="spacing-bar" style="width:90%;"></div></div>
+            <span class="spacing-val">80px</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BORDER RADIUS -->
+    <section id="radii">
+      <h2 style="font-size:22px;margin-bottom:20px;">Border Radius Tokens</h2>
+      <div class="radius-grid">
+        <div class="radius-card" style="border-radius:8px;border:1px solid rgba(255,255,255,.07);">
+          <div class="radius-preview" style="border-radius:6px;"></div>
+          <div class="radius-token">--radius-btn</div>
+          <div class="radius-val">6px — Buttons, Tags</div>
+        </div>
+        <div class="radius-card" style="border-radius:8px;border:1px solid rgba(255,255,255,.07);">
+          <div class="radius-preview" style="border-radius:10px;"></div>
+          <div class="radius-token">--radius</div>
+          <div class="radius-val">10px — Cards, Forms</div>
+        </div>
+        <div class="radius-card" style="border-radius:8px;border:1px solid rgba(255,255,255,.07);">
+          <div class="radius-preview" style="border-radius:20px;"></div>
+          <div class="radius-token">--radius-pill</div>
+          <div class="radius-val">20px — Badges, Pills</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- LOGO SYSTEM -->
+    <section id="logo">
+      <h2 style="font-size:22px;margin-bottom:20px;">Logo System</h2>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:#4ade80;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px;">✓ Correct Usage</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+          <!-- Dark background version -->
+          <div style="background:var(--black);border-radius:8px;padding:32px 24px;display:flex;align-items:center;gap:16px;border:1px solid rgba(255,255,255,.06);">
+            <img src="../images/logo.webp" alt="Peralta Car Sale Logo" style="width:72px;height:72px;object-fit:contain;border-radius:8px;flex-shrink:0;">
+            <div>
+              <div style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:16px;color:#FFF;line-height:1.1;margin-bottom:4px;">PERALTA CAR SALE</div>
+              <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;color:#C8A951;letter-spacing:2px;">LAKE WORTH, FL</div>
+            </div>
+          </div>
+          <!-- Gold background version (reversed) -->
+          <div style="background:#C8A951;border-radius:8px;padding:32px 24px;display:flex;align-items:center;gap:16px;">
+            <div style="width:72px;height:72px;border-radius:8px;background:var(--black);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <img src="../images/logo.webp" alt="Peralta Car Sale Logo" style="width:60px;height:60px;object-fit:contain;">
+            </div>
+            <div>
+              <div style="font-family:'Montserrat',sans-serif;font-weight:900;font-size:16px;color:#0D0D0D;line-height:1.1;margin-bottom:4px;">PERALTA CAR SALE</div>
+              <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:600;color:#0D0D0D;letter-spacing:2px;opacity:.7;">LAKE WORTH, FL</div>
+            </div>
+          </div>
+        </div>
+        <!-- Primary logo standalone -->
+        <div style="margin-top:16px;padding:24px;background:var(--dark2);border-radius:8px;display:flex;align-items:center;justify-content:center;gap:32px;border:1px solid rgba(200,169,81,.1);">
+          <img src="../images/logo.webp" alt="Peralta Car Sale Primary Logo" style="height:80px;object-fit:contain;">
+          <div style="border-left:1px solid rgba(255,255,255,.1);padding-left:32px;">
+            <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Primary Logo Mark</div>
+            <p style="font-size:13px;color:var(--silver2);line-height:1.7;">Source file: <code style="font-size:11px;background:rgba(255,255,255,.06);padding:2px 8px;border-radius:3px;">images/logo.webp</code><br>Use full logo on all public-facing materials.<br>Background: Black or Charcoal preferred.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Logo rules table -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:20px;">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:24px;margin-bottom:8px;">📏</div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Minimum Sizes</div>
+          <p style="font-size:12px;color:var(--silver2);">Web: 80×80px<br>Mobile: 48×48px<br>Print: 20mm</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:24px;margin-bottom:8px;">⬜</div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Clear Space</div>
+          <p style="font-size:12px;color:var(--silver2);">Maintain clear space equal to the height of the "P" in PERALTA on all sides</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:24px;margin-bottom:8px;">🎨</div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Approved Backgrounds</div>
+          <p style="font-size:12px;color:var(--silver2);">Black #0D0D0D<br>Charcoal #1A1A1A<br>Gold #C8A951 (reversed)</p>
+        </div>
+      </div>
+
+      <!-- Logo dont's -->
+      <h3 style="font-size:16px;margin-bottom:12px;color:var(--silver);">Logo Misuse — Never Do These</h3>
+      <div class="misuse-grid">
+        <div class="misuse-card">
+          <div class="misuse-ex" style="color:#ef6666;filter:hue-rotate(300deg);">PCS</div>
+          <div class="misuse-label">✗ Change logo color</div>
+        </div>
+        <div class="misuse-card">
+          <div class="misuse-ex" style="transform:skewX(-10deg);color:#C8A951;">PCS</div>
+          <div class="misuse-label">✗ Distort or skew</div>
+        </div>
+        <div class="misuse-card">
+          <div class="misuse-ex" style="background:linear-gradient(135deg,#9b59b6,#3498db);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;">PCS</div>
+          <div class="misuse-label">✗ Apply gradients</div>
+        </div>
+        <div class="misuse-card">
+          <div class="misuse-ex" style="background:linear-gradient(135deg,#222,#555);border-radius:4px;padding:0 8px;color:#C8A951;opacity:.5;font-size:10px;">PERALTA CAR SALE</div>
+          <div class="misuse-label">✗ Place on busy backgrounds</div>
+        </div>
+        <div class="misuse-card">
+          <div class="misuse-ex" style="color:#C8A951;font-size:10px;">PERALTA CAR SALE</div>
+          <div class="misuse-label">✗ Use below minimum size</div>
+        </div>
+        <div class="misuse-card">
+          <div class="misuse-ex" style="color:#C8A951;letter-spacing:5px;font-size:9px;">P E R A L T A</div>
+          <div class="misuse-label">✗ Rearrange / reformat wordmark</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BUTTONS -->
+    <section id="buttons">
+      <h2 style="font-size:22px;margin-bottom:20px;">Button System</h2>
+      <div class="btn-demo-grid">
+        <button class="demo-btn demo-btn-gold">🚗 Browse Inventory</button>
+        <button class="demo-btn demo-btn-outline">💳 Get Pre-Approved</button>
+        <button class="demo-btn demo-btn-dark">📍 Contact Us</button>
+        <button class="demo-btn demo-btn-green">💬 WhatsApp</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px;">
+        <div class="card" style="padding:16px;text-align:center;">
+          <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">btn-gold</div>
+          <p style="font-size:12px;color:var(--silver2);">Primary CTA. Used for main actions — Browse, Apply, Book.</p>
+        </div>
+        <div class="card" style="padding:16px;text-align:center;">
+          <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">btn-outline</div>
+          <p style="font-size:12px;color:var(--silver2);">Secondary CTA. Paired with primary. Financing, Trade-In.</p>
+        </div>
+        <div class="card" style="padding:16px;text-align:center;">
+          <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">btn-dark</div>
+          <p style="font-size:12px;color:var(--silver2);">Tertiary. Neutral actions — directions, hours, back links.</p>
+        </div>
+        <div class="card" style="padding:16px;text-align:center;">
+          <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">btn-green</div>
+          <p style="font-size:12px;color:var(--silver2);">WhatsApp only. Never use for other actions.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- FORMS -->
+    <section id="forms">
+      <h2 style="font-size:22px;margin-bottom:20px;">Form Inputs</h2>
+      <div class="form-demo">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input class="form-input" type="tel" placeholder="(561) 000-0000">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input focused" type="email" value="customer@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Budget Range</label>
+          <input class="form-input" type="text" placeholder="$15,000 – $30,000">
+        </div>
+      </div>
+      <div style="margin-top:12px;padding:14px 20px;background:rgba(200,169,81,.06);border-radius:8px;border:1px solid rgba(200,169,81,.15);">
+        <p style="font-size:12px;color:var(--silver2);">💡 <strong style="color:var(--gold);">Focus state:</strong> Border becomes Gold (#C8A951) with a soft gold glow <code style="font-size:11px;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:3px;">box-shadow: 0 0 0 3px rgba(200,169,81,.1)</code>. Background tints to <code style="font-size:11px;background:rgba(255,255,255,.06);padding:2px 6px;border-radius:3px;">rgba(200,169,81,.05)</code>.</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BADGES -->
+    <section id="badges">
+      <h2 style="font-size:22px;margin-bottom:20px;">Badges &amp; Status Tags</h2>
+      <div class="badge-demo">
+        <span class="badge badge-gold">⭐ 5-Star Rated</span>
+        <span class="badge badge-green2">✓ Great Deal</span>
+        <span class="badge badge-green2">✓ Like New</span>
+        <span class="badge badge-silver">💳 Financing OK</span>
+        <span class="badge badge-gold">💬 Bilingual</span>
+        <span class="badge badge-silver">🔧 Full Service</span>
+        <span class="badge badge-dark">By Appt</span>
+        <span class="badge badge-gold">$0 Interest</span>
+      </div>
+      <div style="margin-top:14px;padding:14px 20px;background:rgba(200,169,81,.06);border-radius:8px;border:1px solid rgba(200,169,81,.15);">
+        <p style="font-size:12px;color:var(--silver2);">Badges use <strong style="color:var(--silver);">Montserrat 700</strong>, 11px, uppercase, 0.5px letter-spacing. Border-radius is <strong style="color:var(--silver);">20px (pill)</strong>. Use sparingly — max 2–3 badges per card.</p>
+      </div>
+    </section>
+
+    <div style="height:60px;"></div>
+  </main>
+</div>
+
+<script>
+function copyColor(hex, name) {
+  navigator.clipboard.writeText(hex).then(() => {
+    const toast = document.getElementById('copyToast');
+    toast.textContent = `✓ Copied ${name}: ${hex}`;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  });
+}
+const sections = document.querySelectorAll('section[id]');
+const sbLinks = document.querySelectorAll('.sb-link[href^="#"]');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      sbLinks.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.sb-link[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px' });
+sections.forEach(s => obs.observe(s));
+</script>
+<script src="lang.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Post Builder — Peralta Car Sale Brand Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<style>
+:root{--black:#0D0D0D;--charcoal:#1A1A1A;--dark2:#242424;--dark3:#2E2E2E;--silver:#C8C8C8;--silver2:#9A9A9A;--gold:#C8A951;--gold2:#E8C96A;--white:#FFFFFF;--green:#25D366;--fb:#1877F2;--tt:#fe2c55;--ig:linear-gradient(135deg,#405DE6,#833AB4,#C13584,#FD1D1D,#FCAF45);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--silver);min-height:100vh;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;color:var(--white);line-height:1.2;}
+a{color:var(--gold);text-decoration:none;}
+/* TOP BAR */
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid rgba(200,169,81,.15);background:rgba(13,13,13,.98);position:sticky;top:0;z-index:200;backdrop-filter:blur(12px);}
+.top-bar-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.top-bar-logo img{width:44px;height:44px;border-radius:8px;object-fit:contain;border:1px solid rgba(200,169,81,.2);background:var(--charcoal);}
+.top-bar-logo-text{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:900;color:var(--white);line-height:1.1;}
+.top-bar-logo-text span{display:block;font-size:9px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-top:1px;}
+.page-id{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);opacity:.8;}
+.top-links{display:flex;gap:4px;}
+.top-links a{padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;color:var(--silver2);font-family:'Montserrat',sans-serif;transition:all .25s;}
+.top-links a:hover{color:var(--gold);background:rgba(200,169,81,.08);}
+/* LAYOUT */
+.builder-wrap{display:grid;grid-template-columns:420px 1fr;min-height:calc(100vh - 73px);gap:0;}
+.form-panel{background:var(--charcoal);border-right:1px solid rgba(255,255,255,.06);padding:32px 28px;overflow-y:auto;}
+.preview-panel{background:var(--dark2);padding:32px;display:flex;flex-direction:column;align-items:center;}
+/* PROGRESS */
+.progress-wrap{display:flex;gap:0;margin-bottom:28px;}
+.prog-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;}
+.prog-step::after{content:'';position:absolute;top:14px;left:50%;width:100%;height:2px;background:rgba(255,255,255,.08);z-index:0;}
+.prog-step:last-child::after{display:none;}
+.prog-dot{width:28px;height:28px;border-radius:50%;background:var(--dark2);border:2px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--silver2);z-index:1;transition:all .3s;}
+.prog-dot.active{background:var(--gold);border-color:var(--gold);color:#000;}
+.prog-dot.done{background:rgba(200,169,81,.2);border-color:var(--gold);color:var(--gold);}
+.prog-label{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--silver2);}
+.prog-label.active{color:var(--gold);}
+/* WIZARD STEPS */
+.step{display:none;}
+.step.active{display:block;}
+.step-title{font-family:'Montserrat',sans-serif;font-size:18px;font-weight:900;color:var(--white);margin-bottom:4px;}
+.step-sub{font-size:13px;color:var(--silver2);margin-bottom:20px;line-height:1.6;}
+/* PLATFORM CARDS */
+.plat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.plat-card{background:var(--dark2);border:2px solid rgba(255,255,255,.06);border-radius:10px;padding:14px 12px;cursor:pointer;transition:all .25s;text-align:center;}
+.plat-card:hover{border-color:rgba(200,169,81,.35);transform:translateY(-2px);}
+.plat-card.selected{border-color:var(--gold);background:rgba(200,169,81,.06);}
+.plat-card .pc-icon{font-size:28px;margin-bottom:8px;display:block;}
+.plat-card .pc-name{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--white);}
+.plat-card .pc-sub{font-size:10px;color:var(--silver2);margin-top:3px;}
+/* FORM */
+.form-group{margin-bottom:14px;}
+.form-label{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;display:block;}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--dark2);border:1px solid rgba(255,255,255,.1);border-radius:7px;padding:10px 12px;font-family:'Inter',sans-serif;font-size:13px;color:var(--white);transition:all .25s;outline:none;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:rgba(200,169,81,.5);background:rgba(200,169,81,.04);}
+.form-select option{background:var(--dark2);}
+.form-textarea{resize:vertical;min-height:80px;line-height:1.6;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+/* TYPE SELECTOR */
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.type-card{background:var(--dark2);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:10px 12px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:8px;}
+.type-card:hover{border-color:rgba(200,169,81,.3);}
+.type-card.selected{border-color:var(--gold);background:rgba(200,169,81,.06);}
+.type-card .tc-icon{font-size:18px;}
+.type-card .tc-text{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--white);}
+/* UPLOAD ZONE */
+.upload-zone{border:2px dashed rgba(200,169,81,.3);border-radius:10px;padding:24px;text-align:center;cursor:pointer;transition:all .25s;background:rgba(200,169,81,.02);position:relative;}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--gold);background:rgba(200,169,81,.06);}
+.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.upload-zone .uz-icon{font-size:32px;margin-bottom:8px;}
+.upload-zone .uz-title{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.upload-zone .uz-sub{font-size:11px;color:var(--silver2);}
+.upload-preview{width:100%;border-radius:8px;margin-top:12px;display:none;max-height:180px;object-fit:cover;}
+/* LANG TOGGLE */
+.lang-toggle{display:flex;gap:8px;margin-bottom:16px;}
+.lang-btn{flex:1;padding:8px;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:var(--dark2);color:var(--silver2);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:all .2s;}
+.lang-btn.active{background:var(--gold);color:#000;border-color:var(--gold);}
+/* CAPTION AREA */
+.caption-generated{background:var(--dark2);border:1px solid rgba(200,169,81,.15);border-radius:8px;padding:14px;margin-bottom:14px;font-size:13px;color:var(--silver);line-height:1.8;min-height:140px;white-space:pre-line;}
+/* NAV BUTTONS */
+.btn-row{display:flex;gap:10px;margin-top:20px;}
+.btn{padding:10px 20px;border-radius:8px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;cursor:pointer;border:none;transition:all .25s;display:inline-flex;align-items:center;gap:6px;}
+.btn-gold{background:var(--gold);color:#000;}
+.btn-gold:hover{background:var(--gold2);}
+.btn-outline{background:transparent;border:1px solid rgba(200,169,81,.4);color:var(--gold);}
+.btn-outline:hover{background:rgba(200,169,81,.08);}
+.btn-dark{background:var(--dark2);color:var(--silver);border:1px solid rgba(255,255,255,.1);}
+.btn-dark:hover{background:var(--dark3);}
+.btn-fb{background:var(--fb);color:#fff;}
+.btn-fb:hover{background:#0f65d4;}
+.btn-tt{background:var(--tt);color:#fff;}
+.btn-tt:hover{background:#e01e47;}
+.share-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;}
+/* PREVIEW PANEL */
+.preview-label{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--silver2);margin-bottom:16px;text-align:center;}
+/* IG POST */
+.ig-post{background:var(--charcoal);border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;width:280px;}
+.ig-hdr{display:flex;align-items:center;gap:8px;padding:9px 11px;}
+.ig-av{width:28px;height:28px;border-radius:50%;overflow:hidden;border:2px solid var(--gold);}
+.ig-av img{width:100%;height:100%;object-fit:cover;}
+.ig-nm{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#fff;}
+.ig-lc{font-size:9px;color:var(--silver2);}
+.ig-img-box{width:100%;height:220px;object-fit:cover;display:block;background:var(--dark2);}
+.ig-acts{display:flex;gap:10px;padding:8px 11px 4px;font-size:16px;}
+.ig-sv{margin-left:auto;}
+.ig-lk{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#fff;padding:0 11px 4px;}
+.ig-cap{padding:0 11px 11px;font-size:10px;color:var(--silver);line-height:1.6;}
+.ig-cap strong{color:#fff;}
+.ig-tags{color:var(--gold);font-size:9px;}
+/* STORY/REEL PHONE */
+.phone-mock{width:180px;background:#000;border-radius:28px;border:2px solid #2a2a2a;overflow:hidden;position:relative;box-shadow:0 8px 28px rgba(0,0,0,.6);}
+.ph-ntch{height:18px;background:#000;display:flex;align-items:center;justify-content:center;}
+.ph-ntch::after{content:'';width:42px;height:6px;background:#111;border-radius:6px;}
+.ph-hme{height:20px;background:#000;display:flex;align-items:center;justify-content:center;}
+.ph-hme::after{content:'';width:38px;height:3px;background:#222;border-radius:3px;}
+.story-img-box{width:100%;height:260px;object-fit:cover;display:block;background:linear-gradient(135deg,var(--dark2),var(--dark3));}
+.story-bars{position:absolute;top:0;left:0;right:0;display:flex;gap:2px;padding:4px 6px;z-index:2;}
+.s-bar{flex:1;height:2px;background:rgba(255,255,255,.3);border-radius:1px;}
+.s-bar.on{background:#fff;}
+.story-hdr{position:absolute;top:10px;left:6px;display:flex;align-items:center;gap:5px;z-index:2;}
+.story-av-sm{width:20px;height:20px;border-radius:50%;border:1.5px solid #fff;overflow:hidden;}
+.story-av-sm img{width:100%;height:100%;object-fit:cover;}
+.story-nm{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;color:#fff;}
+.story-ov{position:absolute;bottom:0;left:0;right:0;padding:10px 8px 12px;background:linear-gradient(transparent,rgba(0,0,0,.88));z-index:2;}
+.story-ov p{font-size:9px;color:#fff;line-height:1.4;}
+.story-cta-badge{display:inline-block;background:var(--gold);color:#000;font-family:'Montserrat',sans-serif;font-size:8px;font-weight:700;padding:2px 8px;border-radius:3px;margin-top:4px;}
+/* REEL sidebar */
+.reel-side-abs{position:absolute;right:5px;bottom:60px;display:flex;flex-direction:column;gap:12px;align-items:center;z-index:2;}
+.r-btn{display:flex;flex-direction:column;align-items:center;}
+.r-btn span:first-child{font-size:18px;}
+.r-btn span:last-child{font-size:8px;color:rgba(255,255,255,.8);font-family:'Montserrat',sans-serif;font-weight:700;}
+/* FB */
+.fb-mock{background:#1C1E21;border-radius:10px;border:1px solid rgba(255,255,255,.06);overflow:hidden;width:300px;}
+.fb-hdr{display:flex;align-items:center;gap:9px;padding:11px 13px;}
+.fb-av{width:36px;height:36px;border-radius:50%;overflow:hidden;}
+.fb-av img{width:100%;height:100%;object-fit:cover;}
+.fb-nm{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:#e4e6eb;}
+.fb-mt{font-size:11px;color:#65676b;}
+.fb-bd{padding:0 13px 10px;font-size:12px;color:#e4e6eb;line-height:1.7;}
+.fb-img{width:100%;height:200px;object-fit:cover;display:block;background:var(--dark2);}
+.fb-rx{display:flex;justify-content:space-between;padding:7px 13px;border-top:1px solid rgba(255,255,255,.05);}
+.fb-rx span{font-size:11px;color:#65676b;}
+.fb-ac{display:flex;}
+.fb-ac-b{flex:1;text-align:center;padding:6px;font-size:11px;color:#b0b3b8;font-weight:600;font-family:'Montserrat',sans-serif;}
+/* TT */
+.tt-mock{width:180px;background:#000;border-radius:28px;border:2px solid #111;overflow:hidden;position:relative;box-shadow:0 8px 28px rgba(0,0,0,.6);}
+.tt-vid-img{width:100%;height:260px;object-fit:cover;display:block;background:linear-gradient(135deg,#111,#222);}
+.tt-top-bar{position:absolute;top:10px;left:0;right:0;text-align:center;z-index:2;}
+.tt-top-bar span{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:rgba(255,255,255,.9);}
+.tt-rt-side{position:absolute;right:5px;bottom:64px;display:flex;flex-direction:column;gap:12px;align-items:center;z-index:2;}
+.tt-rt-side .ta{display:flex;flex-direction:column;align-items:center;}
+.tt-rt-side .ta span:first-child{font-size:18px;}
+.tt-rt-side .ta span:last-child{font-size:7px;color:rgba(255,255,255,.8);font-family:'Montserrat',sans-serif;font-weight:700;}
+.tt-av-ring{width:22px;height:22px;border-radius:50%;border:2px solid #fff;overflow:hidden;margin-bottom:2px;}
+.tt-av-ring img{width:100%;height:100%;object-fit:cover;}
+.tt-btm-info{position:absolute;bottom:28px;left:8px;right:36px;z-index:2;}
+.tt-hd{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#fff;}
+.tt-dc{font-size:8.5px;color:rgba(255,255,255,.85);line-height:1.4;margin-top:2px;}
+.tt-aud{font-size:7.5px;color:rgba(255,255,255,.55);margin-top:3px;}
+.tt-prg-bar{height:1.5px;background:rgba(255,255,255,.15);margin-top:5px;}
+.tt-prg-fill{height:100%;width:28%;background:#fe2c55;}
+.tt-nav{position:absolute;bottom:0;left:0;right:0;background:rgba(0,0,0,.92);display:flex;justify-content:space-around;padding:5px 0 8px;z-index:2;}
+.tt-nav-i{display:flex;flex-direction:column;align-items:center;}
+.tt-nav-i span:first-child{font-size:13px;}
+.tt-nav-i span:last-child{font-size:6.5px;color:rgba(255,255,255,.6);font-family:'Montserrat',sans-serif;font-weight:700;}
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gold);color:#000;padding:10px 20px;border-radius:8px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;opacity:0;transition:all .3s;z-index:9999;pointer-events:none;box-shadow:0 4px 20px rgba(200,169,81,.4);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.note-box{background:rgba(200,169,81,.07);border:1px solid rgba(200,169,81,.2);border-radius:8px;padding:12px 14px;font-size:12px;color:var(--silver2);line-height:1.6;margin-bottom:14px;}
+/* CONTENT ASSISTANT SECTIONS */
+.ca-section{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:16px 14px;margin-bottom:14px;}
+.ca-section-title{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+@media(max-width:900px){.builder-wrap{grid-template-columns:1fr;}.preview-panel{display:none;}}
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast">✓ Done!</div>
+
+<div class="top-bar">
+  <a href="index.html" class="top-bar-logo">
+    <img src="../images/logo.webp" alt="Peralta Car Sale">
+    <div class="top-bar-logo-text">PERALTA CAR SALE <span>Brand Suite</span></div>
+  </a>
+  <span class="page-id">05 — Post Builder</span>
+  <nav class="top-links">
+    <a href="brand-guidelines.html">Guidelines</a>
+    <a href="brand-kit.html">Brand Kit</a>
+    <a href="style-guide.html">Style Guide</a>
+    <a href="social-guide.html">Social Guide</a>
+    <a href="post-builder.html" style="color:var(--gold);">⚡ Post Builder</a>
+    <a href="content-assistant.html">🧠 Content Assistant</a>
+  </nav>
+</div>
+
+<div class="builder-wrap">
+
+  <!-- LEFT: WIZARD -->
+  <div class="form-panel">
+    <div style="display:flex;gap:8px;margin-bottom:22px;background:var(--dark2);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:4px;">
+      <button style="flex:1;padding:8px 10px;border-radius:7px;border:none;background:var(--gold);color:#000;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;cursor:pointer;text-align:center;">⚡ Post Builder<br><span style="font-size:9px;font-weight:400;">Visual mockup + caption</span></button>
+      <button onclick="window.location='content-assistant.html'" style="flex:1;padding:8px 10px;border-radius:7px;border:none;background:transparent;color:var(--silver2);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;cursor:pointer;text-align:center;transition:all .2s;">🧠 Content Assistant<br><span style="font-size:9px;font-weight:400;">Scripts · Articles · Emails</span></button>
+    </div>
+
+    <!-- Progress -->
+    <div class="progress-wrap" id="progress">
+      <div class="prog-step">
+        <div class="prog-dot active" id="dot-1">1</div>
+        <div class="prog-label active" id="lbl-1">Platform</div>
+      </div>
+      <div class="prog-step">
+        <div class="prog-dot" id="dot-2">2</div>
+        <div class="prog-label" id="lbl-2">Content</div>
+      </div>
+      <div class="prog-step">
+        <div class="prog-dot" id="dot-3">3</div>
+        <div class="prog-label" id="lbl-3">Export</div>
+      </div>
+    </div>
+
+    <!-- STEP 1: Platform -->
+    <div class="step active" id="step-1">
+      <div class="step-title">Choose Your Platform</div>
+      <div class="step-sub">Select the platform you're creating content for — the preview and caption will match its format.</div>
+      <div class="plat-grid">
+        <div class="plat-card" onclick="selectPlatform('ig-post',this)">
+          <span class="pc-icon">📸</span>
+          <div class="pc-name">IG Feed Post</div>
+          <div class="pc-sub">Square / Portrait</div>
+        </div>
+        <div class="plat-card" onclick="selectPlatform('ig-story',this)">
+          <span class="pc-icon">⬛</span>
+          <div class="pc-name">IG Story</div>
+          <div class="pc-sub">9:16 · 24hrs</div>
+        </div>
+        <div class="plat-card" onclick="selectPlatform('ig-reel',this)">
+          <span class="pc-icon">🎬</span>
+          <div class="pc-name">IG Reel / TikTok</div>
+          <div class="pc-sub">Short-form video</div>
+        </div>
+        <div class="plat-card" onclick="selectPlatform('ig-carousel',this)">
+          <span class="pc-icon">📑</span>
+          <div class="pc-name">IG Carousel</div>
+          <div class="pc-sub">Swipe post</div>
+        </div>
+        <div class="plat-card" onclick="selectPlatform('facebook',this)">
+          <span class="pc-icon">📘</span>
+          <div class="pc-name">Facebook Post</div>
+          <div class="pc-sub">Community / Listing</div>
+        </div>
+        <div class="plat-card" onclick="selectPlatform('tiktok',this)">
+          <span class="pc-icon">🎵</span>
+          <div class="pc-name">TikTok</div>
+          <div class="pc-sub">For You Page</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-gold" onclick="goStep(2)" id="btn-next-1" disabled>Next: Content Details →</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Content Creation Assistant -->
+    <div class="step" id="step-2">
+      <div class="step-title">Content Creation Assistant</div>
+      <div class="step-sub">Fill in the details below — caption generated in brand voice with the right tone for your audience.</div>
+
+      <!-- SECTION: Post Setup -->
+      <div class="ca-section">
+        <div class="ca-section-title">📋 Post Setup</div>
+
+        <div class="form-group">
+          <label class="form-label">Which social media platform for sharing?</label>
+          <select class="form-select" id="f-platform-drop" onchange="syncPlatformDrop()">
+            <option value="">Please select</option>
+            <option value="ig-post">📸 Instagram — Feed Post</option>
+            <option value="ig-story">⬛ Instagram — Story</option>
+            <option value="ig-reel">🎬 Instagram — Reel</option>
+            <option value="ig-carousel">📑 Instagram — Carousel</option>
+            <option value="facebook">📘 Facebook</option>
+            <option value="tiktok">🎵 TikTok</option>
+            <option value="twitter">🐦 X / Twitter</option>
+            <option value="reddit">🟠 Reddit</option>
+            <option value="whatsapp">💬 WhatsApp</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">What is the main purpose of this post?</label>
+          <select class="form-select" id="f-purpose" onchange="updateCaption()">
+            <option value="">Please select</option>
+            <option value="promote">📣 Promote a product or vehicle</option>
+            <option value="knowledge">💡 Share knowledge and information</option>
+            <option value="discussion">💬 Spark interest and discussion</option>
+            <option value="entertain">🎉 Entertain</option>
+            <option value="serious">🎯 Be serious / address a concern</option>
+            <option value="community">🤝 Build community and trust</option>
+            <option value="other">✏️ Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">What tone do you like?</label>
+          <select class="form-select" id="f-tone" onchange="updateCaption()">
+            <option value="">Please select</option>
+            <option value="friendly">😊 Friendly — warm, approachable, personal</option>
+            <option value="professional">💼 Professional — polished and credible</option>
+            <option value="humorous">😄 Humorous — fun, light, relatable</option>
+            <option value="serious">🎯 Serious — direct and no-nonsense</option>
+            <option value="creative">✨ Creative — eye-catching and unique</option>
+            <option value="natural">🌿 Natural — casual and conversational</option>
+            <option value="empowering">💪 Empowering — motivating and uplifting</option>
+            <option value="urgent">🔥 Urgent — act-now energy</option>
+            <option value="storytelling">📖 Storytelling — narrative-driven</option>
+            <option value="educational">🎓 Educational — teach and inform</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SECTION: Content Topic -->
+      <div class="ca-section">
+        <div class="ca-section-title">🚗 Content Topic</div>
+
+        <div class="form-group">
+          <label class="form-label">Content Type</label>
+          <select class="form-select" id="f-content-type" onchange="syncContentType()">
+            <option value="new-arrival">🔥 New Arrival</option>
+            <option value="price-drop">⬇️ Price Drop</option>
+            <option value="financing">💳 Financing Offer</option>
+            <option value="review">⭐ Customer Review / Testimonial</option>
+            <option value="body-shop">🎨 Body Shop / Repair</option>
+            <option value="behind-scenes">📷 Behind the Scenes</option>
+            <option value="educational">🎓 Educational / Tips</option>
+            <option value="custom">✏️ Custom Message</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Vehicle fields -->
+      <div id="vehicle-fields" class="ca-section">
+        <div class="ca-section-title">🔑 Vehicle Details</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Year</label><input class="form-input" id="f-year" placeholder="2021" oninput="updateCaption()"></div>
+          <div class="form-group"><label class="form-label">Make</label><input class="form-input" id="f-make" placeholder="GMC" oninput="updateCaption()"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Model</label><input class="form-input" id="f-model" placeholder="Yukon SLT" oninput="updateCaption()"></div>
+          <div class="form-group"><label class="form-label">Mileage</label><input class="form-input" id="f-miles" placeholder="55,000" oninput="updateCaption()"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Price</label><input class="form-input" id="f-price" placeholder="$38,900" oninput="updateCaption()"></div>
+          <div class="form-group"><label class="form-label">Engine / Trim</label><input class="form-input" id="f-engine" placeholder="5.3L V8" oninput="updateCaption()"></div>
+        </div>
+      </div>
+
+      <!-- Custom message -->
+      <div id="custom-field" style="display:none;" class="ca-section">
+        <div class="ca-section-title">✏️ Custom Message</div>
+        <div class="form-group"><textarea class="form-textarea" id="f-custom" placeholder="Write your custom message here..." style="min-height:90px;" oninput="updateCaption()"></textarea></div>
+      </div>
+
+      <!-- SECTION: Target Audience -->
+      <div class="ca-section">
+        <div class="ca-section-title">🎯 Target Audience</div>
+
+        <div class="form-group">
+          <label class="form-label">Who is this post aimed at?</label>
+          <textarea class="form-textarea" id="f-audience" placeholder="e.g. Bilingual families in Lake Worth, first-time car buyers, credit-challenged buyers looking for no-pressure financing" style="min-height:60px;" oninput="updateCaption()"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Age Range</label>
+            <select class="form-select" id="f-age" onchange="updateCaption()">
+              <option value="all">All ages</option>
+              <option value="18-24">18–24 · Young buyers</option>
+              <option value="25-35">25–35 · Young professionals</option>
+              <option value="35-45">35–45 · Families</option>
+              <option value="45-55">45–55 · Established</option>
+              <option value="55+">55+ · Senior buyers</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Key Demographic</label>
+            <select class="form-select" id="f-demo" onchange="updateCaption()">
+              <option value="">Please select</option>
+              <option value="bilingual">🌎 Bilingual community</option>
+              <option value="spanish">🇲🇽 Spanish speakers</option>
+              <option value="first-time">🎉 First-time buyers</option>
+              <option value="budget">💰 Budget-conscious families</option>
+              <option value="credit">💳 Credit-challenged buyers</option>
+              <option value="suv">🚙 SUV / truck enthusiasts</option>
+              <option value="local">📍 Local community (Lake Worth)</option>
+              <option value="any">👥 All audiences</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION: Style & CTA -->
+      <div class="ca-section">
+        <div class="ca-section-title">🎨 Content Style & Call to Action</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Content Style</label>
+            <select class="form-select" id="f-style" onchange="updateCaption()">
+              <option value="">Please select</option>
+              <option value="short">⚡ Short & punchy (under 80 words)</option>
+              <option value="detailed">📋 Detailed listing (specs-focused)</option>
+              <option value="story">📖 Story-based narrative</option>
+              <option value="bullets">• Bullet points list</option>
+              <option value="question">❓ Question-led engagement</option>
+              <option value="hashtags">🏷️ Caption + hashtags only</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Need Images?</label>
+            <select class="form-select" id="f-needimg" onchange="updateCaption()">
+              <option value="upload">📷 Yes — I'll upload one</option>
+              <option value="vehicle">🚗 Yes — use vehicle photo</option>
+              <option value="no">✍️ No — text only</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Preferred Call to Action</label>
+          <select class="form-select" id="f-cta" onchange="updateCaption()">
+            <option value="dm">📲 DM us for details</option>
+            <option value="call">📞 Call now</option>
+            <option value="whatsapp">💬 WhatsApp us</option>
+            <option value="visit">📍 Visit the lot</option>
+            <option value="quote">💰 Get a free quote</option>
+            <option value="testdrive">🚗 Book a test drive</option>
+            <option value="bio">🔗 Link in bio</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SECTION: Language & Media -->
+      <div class="ca-section">
+        <div class="ca-section-title">🌐 Language & Media</div>
+
+        <div class="form-group">
+          <label class="form-label">Language</label>
+          <div class="lang-toggle">
+            <button class="lang-btn active" onclick="setLang('en',this)">🇺🇸 English</button>
+            <button class="lang-btn" onclick="setLang('es',this)">🇲🇽 Español</button>
+            <button class="lang-btn" onclick="setLang('bi',this)">🌎 Bilingual</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Upload Image / Video Frame</label>
+          <div class="upload-zone" id="upload-zone">
+            <input type="file" id="img-input" accept="image/*" onchange="handleImage(this)">
+            <div class="uz-icon">📷</div>
+            <div class="uz-title">Click or drop image here</div>
+            <div class="uz-sub">JPG, PNG, WEBP · Max 10MB</div>
+            <img id="upload-thumb" class="upload-preview">
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-dark" onclick="goStep(1)">← Back</button>
+        <button class="btn btn-gold" onclick="goStep(3)">Generate Post →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Export -->
+    <div class="step" id="step-3">
+      <div class="step-title">Your Post is Ready! 🎉</div>
+      <div class="step-sub">Edit the caption below if needed, then download or share.</div>
+
+      <div class="form-group">
+        <label class="form-label">Generated Caption (editable)</label>
+        <textarea class="form-textarea" id="caption-output" style="min-height:180px;font-family:monospace;font-size:12px;" oninput="updateCaptionPreview()"></textarea>
+      </div>
+
+      <div class="note-box">
+        💡 <strong>How sharing works:</strong> Click a share button — your caption is auto-copied to clipboard and the platform opens in a new tab. Just paste and post! True API posting requires a server backend.
+      </div>
+
+      <div class="share-grid">
+        <button class="btn btn-gold" onclick="downloadMockup()">⬇️ Download PNG</button>
+        <button class="btn btn-dark" onclick="copyCaption()">📋 Copy Caption</button>
+        <button class="btn btn-fb" onclick="shareToFB()">📘 Open on Facebook</button>
+        <button class="btn btn-tt" onclick="shareToTT()">🎵 Open on TikTok</button>
+      </div>
+
+      <div class="btn-row" style="margin-top:16px;">
+        <button class="btn btn-dark" onclick="goStep(2)">← Edit Content</button>
+        <button class="btn btn-outline" onclick="goStep(1)">🔄 Start Over</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: LIVE PREVIEW -->
+  <div class="preview-panel">
+    <div class="preview-label" id="preview-label">LIVE PREVIEW — Choose a platform to start</div>
+    <div id="preview-mount"></div>
+  </div>
+</div>
+
+<script>
+// STATE
+const state = {
+  platform: '',
+  contentType: 'new-arrival',
+  lang: 'en'
+};
+
+// STEP NAV
+function goStep(n) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-' + n).classList.add('active');
+  [1,2,3].forEach(i => {
+    const dot = document.getElementById('dot-' + i);
+    const lbl = document.getElementById('lbl-' + i);
+    if (i < n) { dot.className='prog-dot done'; lbl.className='prog-label'; }
+    else if (i === n) { dot.className='prog-dot active'; lbl.className='prog-label active'; }
+    else { dot.className='prog-dot'; lbl.className='prog-label'; }
+  });
+  if (n === 3) { updateCaption(); }
+}
+
+// PLATFORM SELECT
+function selectPlatform(p, el) {
+  document.querySelectorAll('.plat-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.platform = p;
+  document.getElementById('btn-next-1').disabled = false;
+  renderPreview();
+  updateLabel();
+}
+
+function updateLabel() {
+  const labels = {'ig-post':'IG FEED POST','ig-story':'IG STORY','ig-reel':'IG REEL','ig-carousel':'IG CAROUSEL','facebook':'FACEBOOK POST','tiktok':'TIKTOK VIDEO'};
+  document.getElementById('preview-label').textContent = 'LIVE PREVIEW — ' + (labels[state.platform] || 'Choose a platform');
+}
+
+// CONTENT TYPE
+function selectType(t, el) {
+  document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.contentType = t;
+  document.getElementById('vehicle-fields').style.display = t === 'custom' ? 'none' : 'block';
+  document.getElementById('custom-field').style.display = t === 'custom' ? 'block' : 'none';
+  updateCaption();
+  renderPreview();
+}
+
+// LANGUAGE
+function setLang(l, el) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  state.lang = l;
+  updateCaption();
+  renderPreview();
+}
+
+// IMAGE UPLOAD
+function handleImage(input) {
+  if (!input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    state.imgSrc = ev.target.result;
+    const thumb = document.getElementById('upload-thumb');
+    thumb.src = ev.target.result;
+    thumb.style.display = 'block';
+    renderPreview();
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+// HELPERS
+const g = id => (document.getElementById(id)||{}).value || '';
+const img = () => state.imgSrc || '';
+
+// SYNC platform dropdown with card selection (step 1 → step 2)
+function syncPlatformDrop() {
+  const val = g('f-platform-drop');
+  if (val) {
+    state.platform = val;
+    // sync card selection if visible
+    document.querySelectorAll('.plat-card').forEach(c => c.classList.remove('selected'));
+    document.getElementById('btn-next-1') && (document.getElementById('btn-next-1').disabled = false);
+    updateLabel();
+    renderPreview();
+  }
+}
+
+function syncContentType() {
+  const val = g('f-content-type');
+  state.contentType = val || 'new-arrival';
+  const isCustom = val === 'custom';
+  document.getElementById('vehicle-fields').style.display = isCustom ? 'none' : 'block';
+  document.getElementById('custom-field').style.display = isCustom ? 'block' : 'none';
+  updateCaption();
+  renderPreview();
+}
+
+// CTA helper
+function getCTA(lang) {
+  const cta = g('f-cta') || 'dm';
+  const ctas = {
+    dm:        {en:'DM us for details 📲', es:'Escríbenos por chat 📲'},
+    call:      {en:'Call us now at (561) 685-6184 ☎️', es:'Llámanos al (561) 685-6184 ☎️'},
+    whatsapp:  {en:'Message us on WhatsApp 💬', es:'Escríbenos por WhatsApp 💬'},
+    visit:     {en:'Come visit us at 421 S H St, Lake Worth 📍', es:'Visítanos en 421 S H St, Lake Worth 📍'},
+    quote:     {en:'Get a free quote today! 💰', es:'¡Obtén tu cotización gratis hoy! 💰'},
+    testdrive: {en:'Book your free test drive 🚗', es:'Agenda tu prueba de manejo gratis 🚗'},
+    bio:       {en:'Link in bio 🔗', es:'Link en el bio 🔗'}
+  };
+  const c = ctas[cta] || ctas['dm'];
+  return lang === 'es' ? c.es : c.en;
+}
+
+// Tone opener
+function getToneOpener(tone, lang) {
+  if (!tone) return '';
+  const openers = {
+    friendly:      {en:'Hey family! 👋', es:'¡Hola familia! 👋'},
+    humorous:      {en:'Okay, we might be a little obsessed with this one 😅', es:'Sí, estamos un poco obsesionados con este 😅'},
+    urgent:        {en:'⚠️ This one WON\'T last. Don\'t wait.', es:'⚠️ Este no va a durar. No esperes.'},
+    empowering:    {en:'You deserve a vehicle that works for you.', es:'Te mereces un vehículo que funcione para ti.'},
+    storytelling:  {en:'Let us tell you about this one...', es:'Déjanos contarte sobre este...'},
+    educational:   {en:'Here\'s what you need to know 👇', es:'Esto es lo que debes saber 👇'},
+    creative:      {en:'✨ We don\'t just sell cars. We create possibilities.', es:'✨ No solo vendemos autos. Creamos posibilidades.'},
+    serious:       {en:'No games. No hidden fees. Just honest deals.', es:'Sin juegos. Sin cargos ocultos. Solo tratos honestos.'},
+    natural:       {en:'Real talk — this one\'s worth checking out.', es:'Siendo honestos — este vale la pena verlo.'},
+    professional:  {en:'We\'re proud to present:', es:'Es un placer presentarles:'}
+  };
+  const o = openers[tone];
+  if (!o) return '';
+  return (lang === 'es' ? o.es : o.en) + '\n\n';
+}
+
+// CAPTION GENERATOR
+function generateCaption() {
+  const y=g('f-year'), mk=g('f-make'), mo=g('f-model'), mi=g('f-miles'), pr=g('f-price'), en=g('f-engine');
+  const vehicle = [y,mk,mo].filter(Boolean).join(' ') || '[Year Make Model]';
+  const price = pr || '$[Price]';
+  const miles = mi || '[Mileage]';
+  const t = state.contentType || g('f-content-type') || 'new-arrival';
+  const l = state.lang;
+  const tone = g('f-tone');
+  const toneOpener = getToneOpener(tone, l);
+  const cta = getCTA(l);
+
+  const tags_en = '#PeraltaCarSale #LakeWorthFL #WestPalmBeach #PalmBeachCounty #UsedCars';
+  const tags_es = '#PeraltaCarSale #AutosUsados #DealerBilingue #LakeWorthFL';
+
+  if (t === 'custom') return g('f-custom') || 'Write your custom message above...';
+
+  const templates = {
+    'new-arrival': {
+      en: `${toneOpener}🔥 ${vehicle} — Now Available!\n\n${miles} miles · ${en ? en + ' · ' : ''}${price}\n\n✅ No-interest financing available\n✅ All credit welcome\n✅ WhatsApp walkthrough available\n\n${cta}\n\n📍 421 S H St, Lake Worth, FL · Mon–Sat 10am–6pm\n\n${tags_en}`,
+      es: `${toneOpener}🔥 ${vehicle} — ¡Ya disponible!\n\n${miles} millas · ${en ? en + ' · ' : ''}${price}\n\n✅ Financiamiento sin interés\n✅ Todos los créditos bienvenidos\n✅ Video del auto por WhatsApp\n\n${getCTA('es')}\n\n📍 421 S H St, Lake Worth, FL · Lun–Sáb 10am–6pm\n\n${tags_es}`,
+      bi: `${toneOpener}🔥 ${vehicle} — Now Available! | ¡Ya disponible!\n\n${miles} mi · ${price}\n\n✅ No-interest financing / Financiamiento sin interés\n✅ All credit welcome / Todos los créditos\n\n${cta}\n\n(561) 685-6184 · 421 S H St, Lake Worth FL\n\n${tags_en} ${tags_es}`
+    },
+    'price-drop': {
+      en: `${toneOpener}⬇️ PRICE DROP on the ${vehicle}!\n\nNOW ${price} · ${miles} miles · ${en || 'Great condition'}\n\n✅ No-interest financing available · ✅ All credit welcome\n\n${cta}\n📍 Lake Worth, FL · (561) 685-6184\n\n${tags_en}`,
+      es: `${toneOpener}⬇️ ¡BAJAMOS EL PRECIO del ${vehicle}!\n\nAhora solo ${price} · ${miles} millas\n\n✅ Financiamiento sin interés · ✅ Todos los créditos\n\n${getCTA('es')}\n📍 421 S H St, Lake Worth, FL\n\n${tags_es}`,
+      bi: `${toneOpener}⬇️ PRICE DROP / BAJA DE PRECIO — ${vehicle}\n\nNOW ${price} | AHORA ${price}\n\n✅ No-interest financing / Financiamiento sin interés\n\n${cta} · Lake Worth, FL\n\n${tags_en}`
+    },
+    'financing': {
+      en: `${toneOpener}💳 Bad credit? No credit? Not a problem.\n\nAt Peralta Car Sale, we work with ALL credit types — zero judgment, zero hidden fees, no pressure.\n\n✅ No-interest financing available\n✅ Drive off same day\n✅ Bilingual team to guide you\n\n${cta}\n📍 Lake Worth, FL · (561) 685-6184\n\n${tags_en} #CarFinancing #BadCreditCars`,
+      es: `${toneOpener}💳 ¿Mal crédito? ¿Sin crédito? No hay problema.\n\nEn Peralta Car Sale trabajamos con TODOS los créditos — sin presiones, sin cargos ocultos.\n\n✅ Financiamiento sin interés disponible\n✅ Maneja el mismo día\n✅ Equipo bilingüe que te guía\n\n${getCTA('es')}\n📍 Lake Worth, FL · (561) 685-6184\n\n${tags_es} #FinanciamientoAutos`,
+      bi: `${toneOpener}💳 All credit welcome! / ¡Todos los créditos bienvenidos!\n\nNo-interest financing / Financiamiento sin interés\nNo pressure, no hidden fees / Sin presiones\n\n${cta}\n📍 Lake Worth, FL\n\n${tags_en}`
+    },
+    'review': {
+      en: `${toneOpener}⭐⭐⭐⭐⭐ Another happy family drove home today!\n\nWe love connecting families with the right vehicle at the right price — zero pressure, full bilingual service.\n\n${cta}\n📍 421 S H St, Lake Worth, FL · (561) 685-6184\n\n${tags_en} #HappyCustomer`,
+      es: `${toneOpener}⭐⭐⭐⭐⭐ ¡Otra familia feliz manejando a casa hoy!\n\nNos encanta ayudar a las familias — sin presiones y con atención en español.\n\n${getCTA('es')}\n📍 421 S H St, Lake Worth, FL · (561) 685-6184\n\n${tags_es} #ClientesFelices`,
+      bi: `${toneOpener}⭐⭐⭐⭐⭐ Happy family! / ¡Familia feliz!\n\nTreated like family / Tratados como familia 🙏\n\n${cta} · Lake Worth, FL\n\n${tags_en}`
+    },
+    'body-shop': {
+      en: `${toneOpener}🎨 Before & after at our paint & body shop!\n\nFrom dents and scratches to showroom quality — expert team, honest prices.\n\nGet your FREE estimate today!\n${cta}\n📍 421 S H St, Lake Worth, FL · (561) 685-6184\n\n${tags_en} #BodyShop #AutoRepair`,
+      es: `${toneOpener}🎨 ¡Antes y después en nuestra taller de pintura!\n\nDe abolladuras a calidad de showroom — equipo experto, precios honestos.\n\n${getCTA('es')}\n📍 421 S H St, Lake Worth, FL · (561) 685-6184\n\n${tags_es} #TallerDePintura`,
+      bi: `${toneOpener}🎨 Before & after / Antes y después!\n\nFree estimate / Estimado gratis 🎨\n\n${cta} · Lake Worth, FL\n\n${tags_en}`
+    },
+    'behind-scenes': {
+      en: `${toneOpener}📷 A day behind the scenes at Peralta Car Sale!\n\nThis is where the magic happens — every vehicle goes through our team before it hits the lot.\n\n${cta}\n📍 Lake Worth, FL · (561) 685-6184\n\n${tags_en} #BehindTheScenes #CarDealerLife`,
+      es: `${toneOpener}📷 ¡Un día detrás de cámaras en Peralta Car Sale!\n\nAquí es donde ocurre la magia — cada vehículo pasa por nuestro equipo antes de salir al lote.\n\n${getCTA('es')}\n📍 Lake Worth, FL · (561) 685-6184\n\n${tags_es}`,
+      bi: `${toneOpener}📷 Behind the scenes / Detrás de cámaras at Peralta Car Sale!\n\n${cta} · Lake Worth, FL\n\n${tags_en}`
+    },
+    'educational': {
+      en: `${toneOpener}🎓 Did you know? Here are 3 things most dealers won't tell you:\n\n1️⃣ Your credit score doesn't have to be perfect to get approved\n2️⃣ No-interest financing can save you thousands\n3️⃣ A bilingual team makes ALL the difference\n\nAt Peralta Car Sale, we believe in full transparency.\n\n${cta}\n📍 Lake Worth, FL · (561) 685-6184\n\n${tags_en} #CarBuyingTips`,
+      es: `${toneOpener}🎓 ¿Sabías que? 3 cosas que muchos dealers no te dicen:\n\n1️⃣ Tu historial no tiene que ser perfecto para aplicar\n2️⃣ El financiamiento sin interés puede ahorrarte miles\n3️⃣ Un equipo bilingüe hace TODA la diferencia\n\nEn Peralta Car Sale creemos en la transparencia total.\n\n${getCTA('es')}\n📍 Lake Worth, FL · (561) 685-6184\n\n${tags_es}`,
+      bi: `${toneOpener}🎓 Car buying tips / Consejos para comprar tu auto at Peralta Car Sale\n\n${cta} · Lake Worth, FL\n\n${tags_en}`
+    }
+  };
+
+  const tpl = templates[t] || templates['new-arrival'];
+  return (tpl[l] || tpl['en']);
+}
+
+function updateCaption() { renderPreview(); }
+function updateCaptionPreview() { renderPreview(); }
+
+// RENDER PREVIEW
+function renderPreview() {
+  const mount = document.getElementById('preview-mount');
+  if (!state.platform) { mount.innerHTML = '<div style="text-align:center;color:var(--silver2);font-family:\'Montserrat\',sans-serif;font-size:13px;margin-top:60px;">👆 Select a platform to see your live preview</div>'; return; }
+
+  const cap = document.getElementById('caption-output') ? document.getElementById('caption-output').value || generateCaption() : generateCaption();
+  const shortCap = cap.length > 180 ? cap.substring(0, 180) + '…' : cap;
+  const imgSrc = img() || '';
+  const imgEl = imgSrc ? `<img src="${imgSrc}" style="width:100%;height:100%;object-fit:cover;display:block;">` : '<div style="width:100%;height:100%;background:linear-gradient(135deg,var(--dark2),var(--dark3));display:flex;align-items:center;justify-content:center;color:rgba(200,169,81,.3);font-size:40px;">📷</div>';
+
+  let html = '';
+  const p = state.platform;
+
+  if (p === 'ig-post' || p === 'ig-carousel') {
+    const slides = p === 'ig-carousel' ? '<div style="position:absolute;top:8px;right:10px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;font-family:\'Montserrat\',sans-serif;">1 / 4</div>' : '';
+    html = `<div class="ig-post" id="preview-frame">
+      <div class="ig-hdr"><div class="ig-av"><img src="../images/logo.webp" alt="PCS"></div><div><div class="ig-nm">peraltacarsales</div><div class="ig-lc">Lake Worth, Florida</div></div></div>
+      <div style="position:relative;height:220px;overflow:hidden;">${imgEl}${slides}</div>
+      <div class="ig-acts"><span>❤️</span><span>💬</span><span>↗️</span><span class="ig-sv">🔖</span></div>
+      <div class="ig-lk">— likes</div>
+      <div class="ig-cap"><strong>peraltacarsales</strong> ${shortCap.replace(/\n/g,'<br>').replace(/#(\w+)/g,'<span class="ig-tags">#$1</span>')}</div>
+    </div>`;
+  } else if (p === 'ig-story') {
+    const storyText = (() => {
+      const t = state.contentType, l = state.lang;
+      const y=g('f-year'),mk=g('f-make'),mo=g('f-model'),pr=g('f-price');
+      const v = [y,mk,mo].filter(Boolean).join(' ') || 'Pre-owned Vehicle';
+      if (l==='es') return `🚗 ${v}<br><strong style="font-size:11px;">${pr||'Price TBD'}</strong><br>¡Financiamiento sin interés!`;
+      return `🚨 ${t==='price-drop'?'PRICE DROP!':'JUST ARRIVED'}<br><strong style="font-size:11px;">${v}</strong><br>${pr||''} · All credit welcome`;
+    })();
+    html = `<div class="phone-mock" id="preview-frame">
+      <div class="ph-ntch"></div>
+      <div style="position:relative;">
+        <div style="height:260px;overflow:hidden;">${imgEl}</div>
+        <div class="story-bars"><div class="s-bar on"></div><div class="s-bar"></div><div class="s-bar"></div><div class="s-bar"></div></div>
+        <div class="story-hdr"><div class="story-av-sm"><img src="../images/logo.webp" alt="PCS"></div><span class="story-nm">peraltacarsales</span></div>
+        <div class="story-ov"><p>${storyText}</p><span class="story-cta-badge">📲 DM for Info</span></div>
+      </div>
+      <div class="ph-hme"></div>
+    </div>`;
+  } else if (p === 'ig-reel') {
+    html = `<div class="phone-mock" id="preview-frame">
+      <div class="ph-ntch"></div>
+      <div style="position:relative;">
+        <div style="height:260px;overflow:hidden;">${imgEl}</div>
+        <div class="reel-side-abs">
+          <div class="r-btn"><span>❤️</span><span>8.4K</span></div>
+          <div class="r-btn"><span>💬</span><span>312</span></div>
+          <div class="r-btn"><span>↗️</span><span>501</span></div>
+        </div>
+        <div style="position:absolute;bottom:24px;left:6px;right:36px;z-index:2;">
+          <div style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:#fff;">@peraltacarsales</div>
+          <div style="font-size:8.5px;color:rgba(255,255,255,.85);line-height:1.4;margin-top:2px;">${shortCap.split('\n')[0]}</div>
+          <div style="height:1.5px;background:rgba(255,255,255,.2);border-radius:1px;margin-top:6px;"><div style="height:100%;width:30%;background:#fff;border-radius:1px;"></div></div>
+        </div>
+      </div>
+      <div class="ph-hme"></div>
+    </div>`;
+  } else if (p === 'facebook') {
+    html = `<div class="fb-mock" id="preview-frame">
+      <div class="fb-hdr"><div class="fb-av"><img src="../images/logo.webp" alt="PCS"></div><div><div class="fb-nm">Peralta Car Sale</div><div class="fb-mt">Lake Worth, FL · Just now · 🌐</div></div></div>
+      <div class="fb-bd">${shortCap.replace(/\n/g,'<br>')}</div>
+      <div style="height:200px;overflow:hidden;">${imgEl}</div>
+      <div class="fb-rx"><span>👍 ❤️ 😮</span><span>0 comments</span></div>
+      <div class="fb-ac"><div class="fb-ac-b">👍 Like</div><div class="fb-ac-b">💬 Comment</div><div class="fb-ac-b">↗ Share</div></div>
+    </div>`;
+  } else if (p === 'tiktok') {
+    html = `<div class="tt-mock" id="preview-frame">
+      <div class="ph-ntch"></div>
+      <div style="position:relative;">
+        <div style="height:260px;overflow:hidden;">${imgEl}</div>
+        <div class="tt-top-bar"><span>For You</span></div>
+        <div class="tt-rt-side">
+          <div class="tt-av-ring"><img src="../images/logo.webp" alt="PCS"></div>
+          <div class="ta"><span>❤️</span><span>8.4K</span></div>
+          <div class="ta"><span>💬</span><span>312</span></div>
+          <div class="ta"><span>↗️</span><span>501</span></div>
+          <div class="ta"><span>🎵</span><span>&nbsp;</span></div>
+        </div>
+        <div class="tt-btm-info">
+          <div class="tt-hd">@peraltacarsales</div>
+          <div class="tt-dc">${shortCap.split('\n')[0]}</div>
+          <div class="tt-aud">🎵 Trending Audio</div>
+          <div class="tt-prg-bar"><div class="tt-prg-fill"></div></div>
+        </div>
+      </div>
+      <div class="tt-nav">
+        <div class="tt-nav-i"><span>🏠</span><span>Home</span></div>
+        <div class="tt-nav-i"><span>🔍</span><span>Find</span></div>
+        <div class="tt-nav-i"><span>➕</span><span>&nbsp;</span></div>
+        <div class="tt-nav-i"><span>💬</span><span>Inbox</span></div>
+        <div class="tt-nav-i"><span>👤</span><span>Me</span></div>
+      </div>
+    </div>`;
+  }
+  mount.innerHTML = html;
+  // If on step 3, also update textarea
+  const ta = document.getElementById('caption-output');
+  if (ta && !ta._userEdited) ta.value = generateCaption();
+}
+
+// STEP 3: update caption box once
+function goStep(n) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  document.getElementById('step-' + n).classList.add('active');
+  [1,2,3].forEach(i => {
+    const dot = document.getElementById('dot-' + i);
+    const lbl = document.getElementById('lbl-' + i);
+    if (i < n) { dot.className='prog-dot done'; lbl.className='prog-label'; }
+    else if (i === n) { dot.className='prog-dot active'; lbl.className='prog-label active'; }
+    else { dot.className='prog-dot'; lbl.className='prog-label'; }
+  });
+  if (n === 3) {
+    const ta = document.getElementById('caption-output');
+    ta.value = generateCaption();
+    ta._userEdited = false;
+    ta.addEventListener('input', () => { ta._userEdited = true; });
+  }
+  renderPreview();
+}
+
+// ACTIONS
+function copyCaption() {
+  const txt = document.getElementById('caption-output').value;
+  navigator.clipboard.writeText(txt).then(() => showToast('✓ Caption copied to clipboard!'));
+}
+
+function shareToFB() {
+  const txt = document.getElementById('caption-output').value;
+  navigator.clipboard.writeText(txt).then(() => {
+    showToast('✓ Caption copied! Paste it on Facebook ↗');
+    setTimeout(() => window.open('https://www.facebook.com/peraltacarsales', '_blank'), 500);
+  });
+}
+
+function shareToTT() {
+  const txt = document.getElementById('caption-output').value;
+  navigator.clipboard.writeText(txt).then(() => {
+    showToast('✓ Caption copied! Paste it on TikTok ↗');
+    setTimeout(() => window.open('https://www.tiktok.com/creator-center', '_blank'), 500);
+  });
+}
+
+async function downloadMockup() {
+  const frame = document.getElementById('preview-frame');
+  if (!frame) { showToast('⚠️ No preview to download yet.'); return; }
+  showToast('⏳ Generating PNG...');
+  try {
+    const canvas = await html2canvas(frame, { backgroundColor: '#1A1A1A', scale: 2, useCORS: true, allowTaint: true });
+    const link = document.createElement('a');
+    link.download = `peralta-${state.platform || 'post'}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('✓ PNG downloaded!');
+  } catch(e) {
+    showToast('⚠️ Download failed — try a different browser');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// Init preview
+renderPreview();
+</script>
+<script src="lang.js"></script>
+</body>
+
+</html>

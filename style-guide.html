@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style Guide — Peralta Car Sale Brand Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:#0D0D0D;--charcoal:#1A1A1A;--dark2:#242424;--dark3:#2E2E2E;
+  --silver:#C8C8C8;--silver2:#9A9A9A;--gold:#C8A951;--gold2:#E8C96A;
+  --white:#FFFFFF;--green:#25D366;--radius:10px;--trans:all .25s ease;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--silver);min-height:100vh;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;color:var(--white);line-height:1.2;}
+a{color:var(--gold);text-decoration:none;transition:var(--trans);}
+a:hover{color:var(--gold2);}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 32px;border-bottom:1px solid rgba(200,169,81,.15);background:rgba(13,13,13,.98);position:sticky;top:0;z-index:200;backdrop-filter:blur(12px);}
+.top-bar-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.top-bar-logo img{width:44px;height:44px;border-radius:8px;object-fit:contain;border:1px solid rgba(200,169,81,.2);background:var(--charcoal);}
+.top-bar-logo-text{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:900;color:var(--white);letter-spacing:.3px;line-height:1.1;}
+.top-bar-logo-text span{display:block;font-size:9px;font-weight:600;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-top:1px;}
+.back-link{display:flex;align-items:center;gap:8px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--silver2);transition:var(--trans);}
+.back-link:hover{color:var(--gold);}
+.page-id{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);opacity:.8;}
+.top-links{display:flex;gap:4px;}
+.top-links a{padding:6px 12px;border-radius:6px;font-size:12px;font-weight:600;color:var(--silver2);font-family:'Montserrat',sans-serif;transition:var(--trans);}
+.top-links a:hover{color:var(--gold);background:rgba(200,169,81,.08);}
+.layout{display:flex;min-height:calc(100vh - 57px);}
+.sidebar{width:260px;flex-shrink:0;border-right:1px solid rgba(255,255,255,.06);padding:32px 0;position:sticky;top:57px;height:calc(100vh - 57px);overflow-y:auto;background:rgba(13,13,13,.6);}
+.sidebar::-webkit-scrollbar{width:4px;}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(200,169,81,.3);border-radius:4px;}
+.sb-section-label{font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--silver2);padding:20px 24px 8px;opacity:.6;}
+.sb-link{display:block;padding:9px 24px;font-size:13px;font-weight:500;color:var(--silver2);transition:var(--trans);border-left:2px solid transparent;}
+.sb-link:hover{color:var(--gold);background:rgba(200,169,81,.04);border-left-color:rgba(200,169,81,.4);}
+.sb-link.active{color:var(--gold);border-left-color:var(--gold);background:rgba(200,169,81,.06);font-weight:600;}
+.sb-divider{height:1px;background:rgba(255,255,255,.05);margin:16px 24px;}
+.main{flex:1;padding:56px 64px;max-width:960px;}
+.section-tag{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);opacity:.8;margin-bottom:12px;display:block;}
+.section-title{font-size:clamp(28px,4vw,40px);font-weight:900;margin-bottom:8px;}
+.section-desc{color:var(--silver2);font-size:15px;line-height:1.7;max-width:600px;margin-bottom:48px;}
+.divider{height:1px;background:rgba(255,255,255,.06);margin:60px 0;}
+.card{background:var(--charcoal);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:28px 32px;}
+
+/* VOICE PILLARS */
+.voice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.voice-card{background:var(--charcoal);border:1px solid rgba(255,255,255,.07);border-radius:var(--radius);padding:24px;transition:var(--trans);position:relative;overflow:hidden;}
+.voice-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);}
+.voice-card:hover{border-color:rgba(200,169,81,.3);transform:translateY(-3px);}
+.voice-emoji{font-size:30px;margin-bottom:12px;display:block;}
+.voice-card h4{font-size:15px;font-weight:700;margin-bottom:8px;color:var(--white);}
+.voice-card p{font-size:13px;color:var(--silver2);line-height:1.7;}
+
+/* TONE MATRIX */
+.tone-table{width:100%;border-collapse:collapse;font-size:13px;}
+.tone-table th{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--silver2);padding:10px 14px;background:var(--dark2);border-bottom:1px solid rgba(255,255,255,.06);text-align:left;}
+.tone-table td{padding:13px 14px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top;line-height:1.6;}
+.tone-table tr:last-child td{border-bottom:none;}
+.tone-table tr:hover td{background:rgba(255,255,255,.015);}
+.channel-name{font-family:'Montserrat',sans-serif;font-weight:700;color:var(--gold);font-size:13px;}
+
+/* DO/DONT */
+.dodont-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.do-card{background:rgba(74,222,128,.06);border:1px solid rgba(74,222,128,.2);border-radius:var(--radius);padding:20px;}
+.dont-card{background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.2);border-radius:var(--radius);padding:20px;}
+.do-card h4{color:#4ade80;font-size:13px;font-weight:700;margin-bottom:12px;font-family:'Montserrat',sans-serif;letter-spacing:.5px;}
+.dont-card h4{color:#ef4444;font-size:13px;font-weight:700;margin-bottom:12px;font-family:'Montserrat',sans-serif;letter-spacing:.5px;}
+.dodont-list{display:flex;flex-direction:column;gap:6px;}
+.dodont-list li{font-size:13px;color:var(--silver);line-height:1.6;}
+
+/* LEXICON TABLE */
+.lexicon-table{width:100%;border-collapse:collapse;font-size:13px;}
+.lexicon-table th{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--silver2);padding:10px 14px;background:var(--dark2);border-bottom:1px solid rgba(255,255,255,.06);text-align:left;}
+.lexicon-table td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.04);}
+.lexicon-table tr:last-child td{border-bottom:none;}
+.lexicon-table tr:hover td{background:rgba(255,255,255,.015);}
+.approved{color:#4ade80;font-weight:600;}
+.disallowed{color:#ef4444;font-weight:600;text-decoration:line-through;}
+.reason{color:var(--silver2);font-size:12px;}
+
+/* COPY BLOCKS */
+.copy-block{background:var(--dark2);border:1px solid rgba(200,169,81,.15);border-radius:8px;padding:20px 24px;position:relative;margin-bottom:12px;}
+.copy-block-label{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:.7;margin-bottom:10px;}
+.copy-block p{font-size:14px;color:var(--silver);line-height:1.8;}
+.copy-block .es-text{color:var(--silver2);font-style:italic;margin-top:8px;font-size:13px;}
+.copy-btn{position:absolute;top:14px;right:14px;padding:5px 12px;border-radius:6px;border:1px solid rgba(200,169,81,.3);background:rgba(200,169,81,.08);color:var(--gold);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;cursor:pointer;transition:var(--trans);letter-spacing:.5px;}
+.copy-btn:hover{background:rgba(200,169,81,.2);border-color:var(--gold);}
+.copy-btn.copied{color:#4ade80;border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.08);}
+
+/* BILINGUAL */
+.bilingual-rule{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05);align-items:flex-start;}
+.bilingual-rule:last-child{border-bottom:none;}
+.b-icon{width:32px;height:32px;border-radius:8px;background:rgba(200,169,81,.1);border:1px solid rgba(200,169,81,.2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px;}
+.b-content h4{font-size:14px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.b-content p{font-size:13px;color:var(--silver2);line-height:1.6;}
+
+.copy-toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gold);color:var(--black);padding:10px 20px;border-radius:8px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;opacity:0;transition:all .3s ease;z-index:9999;pointer-events:none;box-shadow:0 4px 20px rgba(200,169,81,.4);}
+.copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media(max-width:1024px){.sidebar{display:none;}.main{padding:40px 28px;}}
+@media(max-width:700px){.voice-grid{grid-template-columns:1fr 1fr;}.dodont-grid{grid-template-columns:1fr;}.top-links{display:none;}}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <a href="index.html" class="top-bar-logo">
+    <img src="../images/logo.webp" alt="Peralta Car Sale">
+    <div class="top-bar-logo-text">PERALTA CAR SALE <span>Brand Suite</span></div>
+  </a>
+  <span class="page-id">03 — Style Guide</span>
+  <nav class="top-links">
+    <a href="brand-guidelines.html">Guidelines</a>
+    <a href="brand-kit.html">Brand Kit</a>
+    <a href="social-guide.html">Social Guide</a>
+  </nav>
+</div>
+
+<div id="copyToast" class="copy-toast">✓ Copied!</div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-section-label">Voice &amp; Tone</div>
+    <a href="#voice" class="sb-link active">Brand Voice Pillars</a>
+    <a href="#tone" class="sb-link">Tone Matrix</a>
+    <a href="#dodont" class="sb-link">Do's &amp; Don'ts</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section-label">Language</div>
+    <a href="#bilingual" class="sb-link">Bilingual Rules</a>
+    <a href="#lexicon" class="sb-link">Approved Lexicon</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section-label">Copy Templates</div>
+    <a href="#headlines" class="sb-link">Headline Formulas</a>
+    <a href="#templates" class="sb-link">Copy Templates</a>
+    <div class="sb-divider"></div>
+    <div class="sb-section-label">Other Docs</div>
+    <a href="brand-guidelines.html" class="sb-link">→ Guidelines</a>
+    <a href="brand-kit.html" class="sb-link">→ Brand Kit</a>
+    <a href="social-guide.html" class="sb-link">→ Social Guide</a>
+  </aside>
+
+  <main class="main">
+    <span class="section-tag">Style Guide</span>
+    <h1 class="section-title">Voice, Tone &amp; Language</h1>
+    <p class="section-desc">How Peralta Car Sale communicates — the words we use, the tone we strike, and the bilingual standards that make us uniquely welcoming.</p>
+
+    <!-- BRAND VOICE -->
+    <section id="voice">
+      <h2 style="font-size:22px;margin-bottom:20px;">Brand Voice Pillars</h2>
+      <div class="voice-grid">
+        <div class="voice-card">
+          <span class="voice-emoji">🤝</span>
+          <h4>Honest</h4>
+          <p>Straightforward and transparent. We never oversell or use vague language to avoid uncomfortable truths. Price is price. Deal is deal.</p>
+        </div>
+        <div class="voice-card">
+          <span class="voice-emoji">🌍</span>
+          <h4>Welcoming</h4>
+          <p>Warm and inclusive without being overly casual. We speak to everyone — English and Spanish, good credit and bad — with equal respect.</p>
+        </div>
+        <div class="voice-card">
+          <span class="voice-emoji">💪</span>
+          <h4>Empowering</h4>
+          <p>We help customers feel confident in their purchase. We educate, not confuse. We simplify the financing process, making it feel achievable.</p>
+        </div>
+        <div class="voice-card">
+          <span class="voice-emoji">🏘️</span>
+          <h4>Community-Rooted</h4>
+          <p>We reference real places — Lake Worth, West Palm Beach, Palm Beach County. We are neighbors first, salespeople second.</p>
+        </div>
+        <div class="voice-card">
+          <span class="voice-emoji">🎯</span>
+          <h4>Direct</h4>
+          <p>We get to the point. No fluff, no jargon, no dealer-speak. Short sentences, clear benefits. Active voice always.</p>
+        </div>
+        <div class="voice-card">
+          <span class="voice-emoji">🛠️</span>
+          <h4>Expert</h4>
+          <p>We know cars, mechanics, financing, and paint. We speak with authority but never condescendingly. We're the knowledgeable neighbor — not the arrogant salesman.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TONE MATRIX -->
+    <section id="tone">
+      <h2 style="font-size:22px;margin-bottom:20px;">Tone Matrix</h2>
+      <p style="color:var(--silver2);font-size:14px;margin-bottom:20px;">Tone adapts to context while voice stays consistent.</p>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <table class="tone-table">
+          <thead>
+            <tr>
+              <th>Channel / Context</th>
+              <th>Tone Attributes</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="channel-name">🌐 Website Hero</span></td>
+              <td style="color:var(--silver);">Confident · Bold · Brief</td>
+              <td style="color:var(--silver2);">"Your Ideal Car Is Here. Tu Auto Ideal Te Espera."</td>
+            </tr>
+            <tr>
+              <td><span class="channel-name">💬 WhatsApp Chat</span></td>
+              <td style="color:var(--silver);">Friendly · Fast · Personal</td>
+              <td style="color:var(--silver2);">"Hi! Which vehicle caught your eye? I can send you more photos 🚗"</td>
+            </tr>
+            <tr>
+              <td><span class="channel-name">📸 Instagram</span></td>
+              <td style="color:var(--silver);">Visual-first · Energetic · Proud</td>
+              <td style="color:var(--silver2);">"Just landed 🔥 2021 GMC Yukon SLT — ready for the road. Link in bio."</td>
+            </tr>
+            <tr>
+              <td><span class="channel-name">📘 Facebook</span></td>
+              <td style="color:var(--silver);">Community · Informative · Warm</td>
+              <td style="color:var(--silver2);">"Looking for reliable transportation in Lake Worth? We'd love to help. No pressure, all credit welcome."</td>
+            </tr>
+            <tr>
+              <td><span class="channel-name">📋 Financing Page</span></td>
+              <td style="color:var(--silver);">Reassuring · Clear · Empowering</td>
+              <td style="color:var(--silver2);">"Bad credit? No problem. We work with all credit types — zero interest available."</td>
+            </tr>
+            <tr>
+              <td><span class="channel-name">📞 Phone / In-Person</span></td>
+              <td style="color:var(--silver);">Conversational · Patient · Bilingual</td>
+              <td style="color:var(--silver2);">"Take your time — we're in no rush. Want to see it on the highway first?"</td>
+            </tr>
+            <tr>
+              <td><span class="channel-name">⭐ Review Responses</span></td>
+              <td style="color:var(--silver);">Grateful · Personal · Specific</td>
+              <td style="color:var(--silver2);">"Thank you Maria! We're so glad the team made the process easy for your family. Come see us anytime! 🙏"</td>
+            </tr>
+            <tr>
+              <td><span class="channel-name">📄 Legal / Terms</span></td>
+              <td style="color:var(--silver);">Formal · Precise · Compliant</td>
+              <td style="color:var(--silver2);">Standard legal language. No personality injected. Always reviewed by legal before publishing.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- DO'S AND DON'TS -->
+    <section id="dodont">
+      <h2 style="font-size:22px;margin-bottom:20px;">Writing Do's &amp; Don'ts</h2>
+      <div class="dodont-grid">
+        <div class="do-card">
+          <h4>✓ DO Say</h4>
+          <ul class="dodont-list">
+            <li>✓ "Quality pre-owned vehicles"</li>
+            <li>✓ "No-interest financing"</li>
+            <li>✓ "All credit welcome"</li>
+            <li>✓ "Bilingual service — EN &amp; ES"</li>
+            <li>✓ "Transparent pricing"</li>
+            <li>✓ "Trusted neighbors in Lake Worth"</li>
+            <li>✓ "Test drive on the highway"</li>
+            <li>✓ "No pressure, no hidden fees"</li>
+            <li>✓ "Serving all of Palm Beach County"</li>
+          </ul>
+        </div>
+        <div class="dont-card">
+          <h4>✗ DON'T Say</h4>
+          <ul class="dodont-list">
+            <li>✗ "Used cars" (implies inferior quality)</li>
+            <li>✗ "Zero percent APR" (use "no-interest")</li>
+            <li>✗ "Bad credit OK" alone (use "All credit welcome")</li>
+            <li>✗ Exclamation points on every line (dilutes impact)</li>
+            <li>✗ ALL CAPS in body copy (headings only)</li>
+            <li>✗ "Best price guaranteed" (unverifiable claims)</li>
+            <li>✗ Emojis in formal documents</li>
+            <li>✗ Passive voice: "The car can be delivered…" → "We deliver"</li>
+            <li>✗ Industry jargon: "VIN," "window sticker" without explanation</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- BILINGUAL RULES -->
+    <section id="bilingual">
+      <h2 style="font-size:22px;margin-bottom:20px;">Bilingual Messaging Standards</h2>
+      <div class="card">
+        <div class="bilingual-rule">
+          <div class="b-icon">🇺🇸</div>
+          <div class="b-content">
+            <h4>English First, Spanish Equal</h4>
+            <p>Default to English for primary labels. However, Spanish is never an afterthought — every key message that appears in English must have a full, natural Spanish translation. Do not use machine-translated text without human review.</p>
+          </div>
+        </div>
+        <div class="bilingual-rule">
+          <div class="b-icon">🗣️</div>
+          <div class="b-content">
+            <h4>Natural Spanish, Not Literal</h4>
+            <p>Spanish copy should feel natural to a Miami/South Florida Spanish speaker. Avoid overly formal Spanish (e.g., "usted" in casual contexts). Use "tú" in conversational copy unless the context is legal or formal.</p>
+          </div>
+        </div>
+        <div class="bilingual-rule">
+          <div class="b-icon">⚖️</div>
+          <div class="b-content">
+            <h4>Parity of Message, Freedom of Phrasing</h4>
+            <p>Spanish text should convey the same meaning, not be word-for-word literal. Adapt idioms and expressions so they resonate culturally. "Like new" = "como nuevo" ✓, not "como nuevo condición" ✗.</p>
+          </div>
+        </div>
+        <div class="bilingual-rule">
+          <div class="b-icon">🎯</div>
+          <div class="b-content">
+            <h4>Headline Bilingualism</h4>
+            <p>Hero headlines can feature both languages together as a visual and brand statement: <em>"Your Ideal Car Is Here. Tu Auto Ideal Te Espera."</em> This is our signature bilingual hero pattern — use it to open every main section.</p>
+          </div>
+        </div>
+        <div class="bilingual-rule">
+          <div class="b-icon">📵</div>
+          <div class="b-content">
+            <h4>Never Switch Mid-Sentence</h4>
+            <p>Spanglish is never used in official brand copy. Keep each sentence in one language. Toggle/switch UI elements handle language switching — not in-line code-switching.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- LEXICON -->
+    <section id="lexicon">
+      <h2 style="font-size:22px;margin-bottom:20px;">Approved Lexicon</h2>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <table class="lexicon-table">
+          <thead>
+            <tr>
+              <th>✓ Use This</th>
+              <th>✗ Not This</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="approved">Pre-owned vehicle</span></td>
+              <td><span class="disallowed">Used car</span></td>
+              <td class="reason">Implies quality and care; avoids negative "used" connotation</td>
+            </tr>
+            <tr>
+              <td><span class="approved">No-interest financing</span></td>
+              <td><span class="disallowed">Zero % APR</span></td>
+              <td class="reason">More relatable and clear to non-financial audience</td>
+            </tr>
+            <tr>
+              <td><span class="approved">All credit welcome</span></td>
+              <td><span class="disallowed">Bad credit OK</span></td>
+              <td class="reason">"Welcome" is positive and inclusive; "bad credit" stigmatizes</td>
+            </tr>
+            <tr>
+              <td><span class="approved">Bilingual team</span></td>
+              <td><span class="disallowed">We speak Spanish</span></td>
+              <td class="reason">"Bilingual team" implies cultural competency, not just language</td>
+            </tr>
+            <tr>
+              <td><span class="approved">Transparent pricing</span></td>
+              <td><span class="disallowed">No hidden fees</span></td>
+              <td class="reason">Positive framing reinforces honesty vs. negative promise</td>
+            </tr>
+            <tr>
+              <td><span class="approved">Full-service auto repair</span></td>
+              <td><span class="disallowed">Mechanic shop</span></td>
+              <td class="reason">Professional and comprehensive; avoids downmarket feel</td>
+            </tr>
+            <tr>
+              <td><span class="approved">Paint &amp; body shop</span></td>
+              <td><span class="disallowed">Body work</span></td>
+              <td class="reason">More specific and professional-sounding</td>
+            </tr>
+            <tr>
+              <td><span class="approved">Independent dealership</span></td>
+              <td><span class="disallowed">Used car lot</span></td>
+              <td class="reason">"Lot" implies low-end; "independent dealership" signals legitimacy</td>
+            </tr>
+            <tr>
+              <td><span class="approved">Peralta Car Sale / PCS</span></td>
+              <td><span class="disallowed">Peralta's / The Dealer</span></td>
+              <td class="reason">Always use full brand name or approved abbreviation PCS</td>
+            </tr>
+            <tr>
+              <td><span class="approved">Lake Worth, FL</span></td>
+              <td><span class="disallowed">Lake Worth Beach</span></td>
+              <td class="reason">Our address is in the City of Lake Worth (distinct from Lake Worth Beach)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- HEADLINE FORMULAS -->
+    <section id="headlines">
+      <h2 style="font-size:22px;margin-bottom:20px;">Headline Formulas</h2>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+
+        <div class="copy-block">
+          <div class="copy-block-label">Formula 01 — Hero Bilingual</div>
+          <button class="copy-btn" onclick="copyText(this,'YOUR IDEAL CAR IS HERE.\nTu Auto Ideal Te Espera.')">Copy</button>
+          <p>YOUR IDEAL CAR IS HERE.<br><span style="color:var(--gold);">Tu Auto Ideal Te Espera.</span></p>
+        </div>
+
+        <div class="copy-block">
+          <div class="copy-block-label">Formula 02 — Benefit + Qualifier</div>
+          <button class="copy-btn" onclick="copyText(this,'Quality Pre-Owned Vehicles. Honest Prices. All Credit Welcome.')">Copy</button>
+          <p>Quality Pre-Owned Vehicles. Honest Prices. All Credit Welcome.</p>
+          <p class="es-text">Vehículos Seminuevos de Calidad. Precios Honestos. Todos los Créditos Bienvenidos.</p>
+        </div>
+
+        <div class="copy-block">
+          <div class="copy-block-label">Formula 03 — Community Statement</div>
+          <button class="copy-btn" onclick="copyText(this,'Lake Worth\'s Trusted Bilingual Car Dealer — Honest, Personal, Community-Proud.')">Copy</button>
+          <p>Lake Worth's Trusted Bilingual Car Dealer — Honest, Personal, Community-Proud.</p>
+        </div>
+
+        <div class="copy-block">
+          <div class="copy-block-label">Formula 04 — CTA Driven</div>
+          <button class="copy-btn" onclick="copyText(this,'Find Your Next Car at Peralta Car Sale. Browse Inventory or Get Pre-Approved Today.')">Copy</button>
+          <p>Find Your Next Car at Peralta Car Sale. Browse Inventory or Get Pre-Approved Today.</p>
+        </div>
+
+        <div class="copy-block">
+          <div class="copy-block-label">Formula 05 — Service Statement</div>
+          <button class="copy-btn" onclick="copyText(this,'Sales. Financing. Repair. Paint. One Trusted Address in Lake Worth.')">Copy</button>
+          <p>Sales. Financing. Repair. Paint. One Trusted Address in Lake Worth.</p>
+          <p class="es-text">Ventas. Financiamiento. Reparación. Pintura. Una Sola Dirección de Confianza en Lake Worth.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- COPY TEMPLATES -->
+    <section id="templates">
+      <h2 style="font-size:22px;margin-bottom:20px;">Ready-to-Use Copy Templates</h2>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+
+        <div class="copy-block">
+          <div class="copy-block-label">Vehicle Listing Description</div>
+          <button class="copy-btn" onclick="copyText(this,'[YEAR] [MAKE] [MODEL] — [MILEAGE] miles · [ENGINE] · [FUEL]\n\nPriced at $[PRICE]. No-interest financing available. All credit welcome.\n\n✓ Like-new condition\n✓ Free highway test drive\n✓ WhatsApp walkthrough available\n\nCall or text (561) 685-6184 · 421 S H St, Lake Worth, FL 33460')">Copy</button>
+          <p style="font-family:monospace;font-size:13px;color:var(--silver2);line-height:1.9;">
+            [YEAR] [MAKE] [MODEL] — [MILEAGE] miles · [ENGINE] · [FUEL]<br><br>
+            Priced at $[PRICE]. No-interest financing available. All credit welcome.<br><br>
+            ✓ Like-new condition<br>
+            ✓ Free highway test drive<br>
+            ✓ WhatsApp walkthrough available<br><br>
+            Call or text (561) 685-6184 · 421 S H St, Lake Worth, FL 33460
+          </p>
+        </div>
+
+        <div class="copy-block">
+          <div class="copy-block-label">WhatsApp First Response</div>
+          <button class="copy-btn" onclick="copyText(this,'Hi [Name]! Thanks for reaching out to Peralta Car Sale. I\'d love to help you find the right vehicle. Which one caught your eye? I can send more photos, a video walkthrough, or answer any questions. We\'re right here in Lake Worth — quick drive from West Palm Beach. 🚗')">Copy</button>
+          <p style="font-size:14px;line-height:1.8;color:var(--silver);">
+            Hi [Name]! Thanks for reaching out to Peralta Car Sale. I'd love to help you find the right vehicle. Which one caught your eye? I can send more photos, a video walkthrough, or answer any questions. We're right here in Lake Worth — quick drive from West Palm Beach. 🚗
+          </p>
+        </div>
+
+        <div class="copy-block">
+          <div class="copy-block-label">Review Response Template</div>
+          <button class="copy-btn" onclick="copyText(this,'Thank you so much, [Name]! It means the world to us that you trusted Peralta Car Sale for your [purchase/service]. Our team works hard to make sure every customer feels welcomed and respected — and hearing that is the best reward. We\'re always here if you need anything. Thank you for being part of our Lake Worth community! 🙏')">Copy</button>
+          <p style="font-size:14px;line-height:1.8;color:var(--silver);">
+            Thank you so much, [Name]! It means the world to us that you trusted Peralta Car Sale for your [purchase/service]. Our team works hard to make sure every customer feels welcomed and respected — and hearing that is the best reward. We're always here if you need anything. Thank you for being part of our Lake Worth community! 🙏
+          </p>
+        </div>
+
+        <div class="copy-block">
+          <div class="copy-block-label">Spanish WhatsApp Response</div>
+          <button class="copy-btn" onclick="copyText(this,'¡Hola [Nombre]! Gracias por contactar a Peralta Car Sale. Estoy aquí para ayudarte a encontrar el auto perfecto. ¿Cuál te llamó la atención? Puedo enviarte más fotos, un video del auto o responder cualquier pregunta. Estamos en Lake Worth — muy cerca de West Palm Beach. 🚗')">Copy</button>
+          <p style="font-size:14px;line-height:1.8;color:var(--silver);">
+            ¡Hola [Nombre]! Gracias por contactar a Peralta Car Sale. Estoy aquí para ayudarte a encontrar el auto perfecto. ¿Cuál te llamó la atención? Puedo enviarte más fotos, un video del auto o responder cualquier pregunta. Estamos en Lake Worth — muy cerca de West Palm Beach. 🚗
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <div style="height:60px;"></div>
+  </main>
+</div>
+
+<script>
+function copyText(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    const toast = document.getElementById('copyToast');
+    toast.textContent = '✓ Copied to clipboard!';
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+    btn.textContent = '✓ Copied';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+const sections = document.querySelectorAll('section[id]');
+const sbLinks = document.querySelectorAll('.sb-link[href^="#"]');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      sbLinks.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.sb-link[href="#${e.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px' });
+sections.forEach(s => obs.observe(s));
+</script>
+<script src="lang.js"></script>
+</body>
+
+</html>
