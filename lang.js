@@ -885,7 +885,9 @@
         const orig = origCache.get(node);
         if (orig !== undefined) node.textContent = orig;
       });
+      // Clear both caches so the next ES cycle recaches from fresh English DOM
       patchedNodes = [];
+      origCache.clear();
       return;
     }
 
