@@ -28,19 +28,34 @@
     display: flex; align-items: center; justify-content: space-between;
     padding: 16px 32px; border-bottom: 1px solid rgba(200,169,81,.15);
     background: rgba(13,13,13,.98); position: sticky; top: 0; z-index: 200;
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px); gap: 16px;
   }
-  .brand-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
   .brand-logo img { width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(200,169,81,.2); }
   .brand-name { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 900; color: var(--white); line-height: 1.1; }
   .brand-name span { display: block; font-size: 10px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; }
   
+  .page-id { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; color: var(--silver2); letter-spacing: 2px; text-transform: uppercase; white-space: nowrap; }
+
+  .top-links { display: flex; gap: 4px; flex-wrap: wrap; }
+  .top-links a { padding: 6px 11px; border-radius: 6px; font-size: 12px; font-weight: 600; color: var(--silver2); font-family: 'Montserrat', sans-serif; text-decoration: none; transition: var(--trans); white-space: nowrap; }
+  .top-links a:hover, .top-links a.active { color: var(--gold); background: rgba(200,169,81,.08); }
+
   .lang-toggle { 
     background: transparent; border: 1px solid var(--gold); color: var(--gold); 
-    padding: 6px 16px; border-radius: 6px; font-family: 'Montserrat', sans-serif; 
-    font-weight: 600; font-size: 13px; cursor: pointer; transition: var(--trans);
+    padding: 6px 14px; border-radius: 6px; font-family: 'Montserrat', sans-serif; 
+    font-weight: 600; font-size: 13px; cursor: pointer; transition: var(--trans); flex-shrink: 0;
   }
   .lang-toggle:hover { background: rgba(200,169,81,.1); }
+
+  .hamburger { display: none; background: none; border: 1px solid rgba(200,169,81,.4); color: var(--gold); font-size: 20px; padding: 6px 12px; border-radius: 8px; cursor: pointer; line-height: 1; transition: var(--trans); }
+  .hamburger:hover { background: rgba(200,169,81,.08); }
+  .mobile-nav { display: none; flex-direction: column; background: rgba(13,13,13,.98); border-bottom: 1px solid rgba(200,169,81,.15); padding: 8px 16px 16px; position: sticky; top: 77px; z-index: 99; backdrop-filter: blur(12px); }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a { padding: 11px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--silver2); font-family: 'Montserrat', sans-serif; text-decoration: none; transition: var(--trans); border-bottom: 1px solid rgba(255,255,255,.04); }
+  .mobile-nav a:last-child { border-bottom: none; }
+  .mobile-nav a:hover, .mobile-nav a.active { color: var(--gold); background: rgba(200,169,81,.06); }
+  .mobile-nav .mob-site-link { margin-top: 8px; background: var(--gold); color: #000 !important; font-weight: 700; text-align: center; border-bottom: none; border-radius: 8px; }
 
   .hero { text-align: center; padding: 80px 20px 40px; }
   .hero h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(32px, 5vw, 48px); font-weight: 900; color: var(--white); margin-bottom: 16px; text-transform: uppercase; }
@@ -84,7 +99,13 @@
   
   hr { border: 0; height: 1px; background: rgba(255,255,255,.05); margin: 60px 0; }
   
+  @media (max-width: 900px) {
+    .top-links { display: none; }
+    .page-id { display: none; }
+    .hamburger { display: block; }
+  }
   @media (max-width: 768px) {
+    .top-bar { padding: 14px 20px; }
     .card { padding: 32px 24px; }
     .grid-2 { grid-template-columns: 1fr; }
   }
@@ -92,13 +113,34 @@
 </head>
 <body>
 
-<header class="top-bar">
-  <div class="brand-logo">
+<div class="top-bar">
+  <a href="index.html" class="brand-logo">
     <img src="images/logo.webp" alt="Peralta Car Sale">
-    <div class="brand-name">PERALTA CAR SALES <span data-en="User Guide" data-es="Guía de Usuario">User Guide</span></div>
-  </div>
+    <div class="brand-name">PERALTA CAR SALE <span>Brand Suite</span></div>
+  </a>
+  <span class="page-id">User Guide</span>
+  <nav class="top-links">
+    <a href="index.html" data-en="Home" data-es="Inicio">Home</a>
+    <a href="brand-guidelines.html" data-en="Guidelines" data-es="Directrices">Guidelines</a>
+    <a href="brand-kit.html" data-en="Brand Kit" data-es="Kit de Marca">Brand Kit</a>
+    <a href="style-guide.html" data-en="Style Guide" data-es="Guía de Estilo">Style Guide</a>
+    <a href="social-guide.html" data-en="Social Guide" data-es="Guía Social">Social Guide</a>
+    <a href="post-builder.html" data-en="Post Builder" data-es="Creador de Posts">Post Builder</a>
+    <a href="content-assistant.html" data-en="Content" data-es="Asistente">Content</a>
+  </nav>
   <button class="lang-toggle" id="langToggle">Español</button>
-</header>
+  <button class="hamburger" id="mobileMenuBtn" aria-label="Open navigation">☰</button>
+</div>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html" data-en="Home" data-es="Inicio">Home</a>
+  <a href="brand-guidelines.html" data-en="Guidelines" data-es="Directrices">Guidelines</a>
+  <a href="brand-kit.html" data-en="Brand Kit" data-es="Kit de Marca">Brand Kit</a>
+  <a href="style-guide.html" data-en="Style Guide" data-es="Guía de Estilo">Style Guide</a>
+  <a href="social-guide.html" data-en="Social Guide" data-es="Guía Social">Social Guide</a>
+  <a href="post-builder.html" data-en="Post Builder" data-es="Creador de Posts">Post Builder</a>
+  <a href="content-assistant.html" data-en="Content Assistant" data-es="Asistente de Contenido">Content Assistant</a>
+  <a href="https://dean349.github.io/peraltacarsale-website/" class="mob-site-link">↗ Visit Site</a>
+</nav>
 
 <section class="hero">
   <h1 data-en="Brand Suite <br><span>User Guide</span>" data-es="Guía de la <br><span>Brand Suite</span>">Brand Suite <br><span>User Guide</span></h1>
@@ -207,20 +249,28 @@
 </div>
 
 <script>
+  // Language toggle
   const langBtn = document.getElementById('langToggle');
   let currentLang = 'en';
-
   langBtn.addEventListener('click', () => {
     currentLang = currentLang === 'en' ? 'es' : 'en';
     langBtn.textContent = currentLang === 'en' ? 'Español' : 'English';
-    
     document.querySelectorAll('[data-en], [data-es]').forEach(el => {
       const translation = el.getAttribute('data-' + currentLang);
-      if(translation) {
-        el.innerHTML = translation;
-      }
+      if (translation) el.innerHTML = translation;
     });
   });
+
+  // Mobile hamburger menu
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const mobileNav = document.getElementById('mobileNav');
+  if (mobileBtn && mobileNav) {
+    mobileBtn.addEventListener('click', () => {
+      const open = mobileNav.classList.toggle('open');
+      mobileBtn.textContent = open ? '✕' : '☰';
+      mobileBtn.setAttribute('aria-expanded', open);
+    });
+  }
 </script>
 
 </body>
