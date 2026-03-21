@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Suite User Guide — Peralta Car Sale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0D0D0D; 
+    --charcoal: #1A1A1A; 
+    --silver: #C8C8C8; 
+    --silver2: #9A9A9A; 
+    --gold: #C8A951; 
+    --white: #FFFFFF; 
+    --radius: 12px;
+    --trans: all .25s ease;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { 
+    font-family: 'Inter', sans-serif; 
+    background: var(--black); 
+    color: var(--silver); 
+    line-height: 1.6;
+  }
+  .top-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 32px; border-bottom: 1px solid rgba(200,169,81,.15);
+    background: rgba(13,13,13,.98); position: sticky; top: 0; z-index: 200;
+    backdrop-filter: blur(12px);
+  }
+  .brand-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-logo img { width: 44px; height: 44px; border-radius: 8px; border: 1px solid rgba(200,169,81,.2); }
+  .brand-name { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 900; color: var(--white); line-height: 1.1; }
+  .brand-name span { display: block; font-size: 10px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; }
+  
+  .lang-toggle { 
+    background: transparent; border: 1px solid var(--gold); color: var(--gold); 
+    padding: 6px 16px; border-radius: 6px; font-family: 'Montserrat', sans-serif; 
+    font-weight: 600; font-size: 13px; cursor: pointer; transition: var(--trans);
+  }
+  .lang-toggle:hover { background: rgba(200,169,81,.1); }
+
+  .hero { text-align: center; padding: 80px 20px 40px; }
+  .hero h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(32px, 5vw, 48px); font-weight: 900; color: var(--white); margin-bottom: 16px; text-transform: uppercase; }
+  .hero h1 span { color: var(--gold); display: block; font-size: 60%; letter-spacing: 4px; margin-top: 8px; }
+  .hero p { max-width: 700px; margin: 0 auto; color: var(--silver2); font-size: 17px; line-height: 1.8; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px 80px; }
+  
+  .illustration {
+    width: 100%; border-radius: 16px; object-fit: cover; margin-bottom: 32px;
+    border: 1px solid rgba(255,255,255,.05); box-shadow: 0 20px 40px rgba(0,0,0,.5);
+  }
+
+  .card { 
+    background: var(--charcoal); 
+    border: 1px solid rgba(255,255,255,.07); 
+    border-radius: var(--radius); 
+    padding: 40px 48px; 
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+    background: var(--gold);
+  }
+  
+  .tag { display: inline-block; background: rgba(200,169,81,.1); color: var(--gold); font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 4px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+
+  h3 { font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 900; color: var(--white); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+  .card p { margin-bottom: 20px; font-size: 16px; color: var(--silver); line-height: 1.7; }
+  
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .sub-box { background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.04); padding: 24px; border-radius: 8px; }
+  .sub-box h4 { font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
+  .sub-box p { font-size: 14px; margin-bottom: 0; color: var(--silver2); }
+
+  .card ul { padding-left: 20px; margin-top: 16px; }
+  .card li { margin-bottom: 14px; font-size: 15px; color: var(--silver2); }
+  .card li strong { color: var(--white); }
+  
+  hr { border: 0; height: 1px; background: rgba(255,255,255,.05); margin: 60px 0; }
+  
+  @media (max-width: 768px) {
+    .card { padding: 32px 24px; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="brand-logo">
+    <img src="images/logo.webp" alt="Peralta Car Sale">
+    <div class="brand-name">PERALTA CAR SALES <span data-en="User Guide" data-es="Guía de Usuario">User Guide</span></div>
+  </div>
+  <button class="lang-toggle" id="langToggle">Español</button>
+</header>
+
+<section class="hero">
+  <h1 data-en="Brand Suite <br><span>User Guide</span>" data-es="Guía de la <br><span>Brand Suite</span>">Brand Suite <br><span>User Guide</span></h1>
+  <p data-en="This comprehensive document is the ultimate instruction manual for your dealership's brand. It teaches you and your exact team how to maintain a world-class, consistent, and highly professional image across every platform. <strong>Important Note:</strong> The entire Brand Suite system, including this guide, is fully bilingual. Just click the language button at the top to toggle between English and Spanish seamlessly." data-es="Este documento es el manual de instrucciones definitivo de su marca. Le enseña a su equipo cómo mantener una imagen de primer nivel, consistente y profesional. <strong>Nota Importante:</strong> Toda la Brand Suite, incluida esta guía, es bilingüe. Haga clic en el botón superior para alternar entre inglés y español al instante.">This comprehensive document is the ultimate instruction manual for your dealership's brand. It teaches you and your exact team how to maintain a world-class, consistent, and highly professional image across every platform. <strong>Important Note:</strong> The entire Brand Suite system, including this guide, is fully bilingual. Just click the language button at the top to toggle between English and Spanish seamlessly.</p>
+</section>
+
+<div class="container">
+  
+  <img src="images/guide-team.png" alt="Dealership Team Illustration" class="illustration">
+
+  <!-- Overview -->
+  <div class="card">
+    <span class="tag" data-en="Overview" data-es="Resumen General">Overview</span>
+    <h3 data-en="Unifying Your Dealership's Image" data-es="Unificando la Imagen de su Concesionario">Unifying Your Dealership's Image</h3>
+    <p data-en="As a family-owned, pre-owned car dealership, trust is your most valuable asset. If your social media, website, and in-person experience all look and sound totally different, customers lose trust. The Brand Suite fixes this by giving everyone in your company the exact same rulebook." data-es="Como un concesionario familiar de autos usados, la confianza es su activo más valioso. Si sus redes, sitio web y trato personal no concuerdan, los clientes pierden confianza. Esta guía le da a todos en su empresa el mismo libro de reglas.">As a family-owned, pre-owned car dealership, trust is your most valuable asset. If your social media, website, and in-person experience all look and sound totally different, customers lose trust. The Brand Suite fixes this by giving everyone in your company the exact same rulebook.</p>
+    <p data-en="Built directly into the core of this system is native <strong>English and Spanish</strong> support. Whether your salespeople are writing emails in English or WhatsApp messages in Spanish, the Brand Suite ensures the tone and quality are identically professional." data-es="Construido directamente en este sistema está el soporte nativo de <strong>Inglés y Español</strong>. Ya sea que sus vendedores escriban en inglés o en español por WhatsApp, la guía asegura que el tono será siempre idéntico y profesional.">Built directly into the core of this system is native <strong>English and Spanish</strong> support. Whether your salespeople are writing emails in English or WhatsApp messages in Spanish, the Brand Suite ensures the tone and quality are identically professional.</p>
+  </div>
+
+  <img src="images/guide-infographic.png" alt="Brand Suite Sections Infographic" class="illustration">
+
+  <!-- Section 1: Brand Guidelines -->
+  <div class="card">
+    <span class="tag" data-en="Section 01" data-es="Sección 01">Section 01</span>
+    <h3 data-en="Brand Guidelines: The Core Identity" data-es="Brand Guidelines: La Identidad Central">Brand Guidelines: The Core Identity</h3>
+    <p data-en="This section is the philosophical backbone of Peralta Car Sales. It defines <em>who</em> you are, <em>what</em> you do, and <em>why</em> you do it better than the competition." data-es="Esta sección es la columna vertebral filosófica de Peralta Car Sales. Define <em>quiénes</em> son, <em>qué</em> hacen y <em>por qué</em> lo hacen mejor que la competencia.">This section is the philosophical backbone of Peralta Car Sales. It defines <em>who</em> you are, <em>what</em> you do, and <em>why</em> you do it better than the competition.</p>
+    
+    <div class="grid-2">
+      <div class="sub-box">
+        <h4 data-en="Mission & Vision" data-es="Misión y Visión">Mission & Vision</h4>
+        <p data-en="Read this to new hires. It crystallizes the focus on serving the community, treating customers like family, and providing honest pricing without gimmicks." data-es="Léale esto a los nuevos empleados. Cristaliza el enfoque de servir a la comunidad y tratar a los clientes como familia sin trucos en los precios.">Read this to new hires. It crystallizes the focus on serving the community, treating customers like family, and providing honest pricing without gimmicks.</p>
+      </div>
+      <div class="sub-box">
+        <h4 data-en="Competitive Matrix" data-es="Matriz Competitiva">Competitive Matrix</h4>
+        <p data-en="An incredibly powerful sales tool. It literally charts out why PCS is better than other local dealers (0% interest, bilingual support, zero hidden fees)." data-es="Una herramienta de ventas increíble. Muestra por qué PCS es superior a otros dealers locales (cero intereses, bilingüe, sin cargos ocultos).">An incredibly powerful sales tool. It literally charts out why PCS is better than other local dealers (0% interest, bilingual support, zero hidden fees).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Brand Kit -->
+  <div class="card">
+    <span class="tag" data-en="Section 02" data-es="Sección 02">Section 02</span>
+    <h3 data-en="Brand Kit: Visually Perfect" data-es="Brand Kit: Perfección Visual">Brand Kit: Visually Perfect</h3>
+    <p data-en="If you ever hire a graphic designer, uniform maker, or sign printer, simply send them a link to the Brand Kit. It contains all the exact visual rules so they don't guess." data-es="Si alguna vez contrata a un diseñador, hacedor de uniformes o letreros, envíeles el enlace al Brand Kit. Contiene las reglas visuales exactas.">If you ever hire a graphic designer, uniform maker, or sign printer, simply send them a link to the Brand Kit. It contains all the exact visual rules so they don't guess.</p>
+    
+    <ul>
+      <li data-en="<strong>Color Palette:</strong> Never guess what 'gold' or 'dark gray' is again. Click any color swatch to instantly copy its exact HEX code (e.g., #C8A951 for Gold)." data-es="<strong>Paleta de colores:</strong> Nunca más adivine qué 'dorado' usar. Haga clic para copiar al instante su código hexadecimal (ej. #C8A951 para el Oro)."><strong>Color Palette:</strong> Never guess what 'gold' or 'dark gray' is again. Click any color swatch to instantly copy its exact HEX code (e.g., #C8A951 for Gold).</li>
+      <li data-en="<strong>Typography System:</strong> You only use two fonts: Montserrat and Inter. Using these consistently creates a high-end, trustworthy feeling." data-es="<strong>Tipografía:</strong> Solo use dos fuentes: Montserrat e Inter. Esto crea un sentimiento de alta calidad y mucha confianza."><strong>Typography System:</strong> You only use two fonts: Montserrat and Inter. Using these consistently creates a high-end, trustworthy feeling.</li>
+      <li data-en="<strong>Logo Misuse Rules:</strong> Displays exactly what NOT to do—like stretching the logo or adding tacky shadows—to ensure the brand looks expensive." data-es="<strong>Reglas del Logotipo:</strong> Muestra exactamente qué NO hacer (como estirarlo o agregar sombras de mal gusto) para mantener una buena imagen."><strong>Logo Misuse Rules:</strong> Displays exactly what NOT to do—like stretching the logo or adding tacky shadows—to ensure the brand looks expensive.</li>
+    </ul>
+  </div>
+
+  <!-- Section 3: Style Guide -->
+  <div class="card">
+    <span class="tag" data-en="Section 03" data-es="Sección 03">Section 03</span>
+    <h3 data-en="Style & Verbal Guide" data-es="Guía de Estilo y Palabras">Style & Verbal Guide</h3>
+    <p data-en="The most critical section for your sales floor. It dictates exactly how Peralta Car Sales speaks to customers, ensuring absolute professionalism in both English and Spanish." data-es="La sección más crítica para ventas. Dicta exactamente cómo hablarle al cliente, asegurando profesionalismo absoluto en inglés y español.">The most critical section for your sales floor. It dictates exactly how Peralta Car Sales speaks to customers, ensuring absolute professionalism in both English and Spanish.</p>
+    
+    <div class="grid-2">
+      <div class="sub-box">
+        <h4 data-en="Voice & Tone" data-es="Tono y Voz">Voice & Tone</h4>
+        <p data-en="Details the Do's and Don'ts of marketing copy. Always say 'Pre-Owned' instead of 'Used'. Always say 'Honest Pricing' instead of 'CHEAP DEALS!!'." data-es="Detalla qué hacer y no hacer. Siempre use 'Seminuevos' en vez de 'Usados'. Siempre diga 'Precios Honestos' en lugar de 'GANGA DE AUTOS!!'.">Details the Do's and Don'ts of marketing copy. Always say 'Pre-Owned' instead of 'Used'. Always say 'Honest Pricing' instead of 'CHEAP DEALS!!'.</p>
+      </div>
+      <div class="sub-box">
+        <h4 data-en="Bilingual Standards" data-es="Estándares Bilingües">Bilingual Standards</h4>
+        <p data-en="A strict rulebook against cheap Google Translations. Ensuring your Spanish is grammatically perfect builds immense trust with the local Hispanic community." data-es="Reglas estrictas contra las traducciones baratas de Google. Un español perfecto genera inmensa confianza con la comunidad hispana.">A strict rulebook against cheap Google Translations. Ensuring your Spanish is grammatically perfect builds immense trust with the local Hispanic community.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Social Media Guide -->
+  <div class="card">
+    <span class="tag" data-en="Section 04" data-es="Sección 04">Section 04</span>
+    <h3 data-en="The Social Strategy Guide" data-es="Guía de Redes Sociales">The Social Strategy Guide</h3>
+    <p data-en="Social media is where most folks discover your cars. This deep-dive guide breaks down how to attack each platform uniquely, maximizing engagement and leads." data-es="Las redes sociales son donde la mayoría descubre sus autos. Esta guía detalla cómo atacar cada plataforma de forma única para maximizar ventas.">Social media is where most folks discover your cars. This deep-dive guide breaks down how to attack each platform uniquely, maximizing engagement and leads.</p>
+
+    <ul>
+      <li data-en="<strong>Instagram (The Showroom):</strong> Focus on high-quality visuals, Reel walkarounds of the cars, and polished Stories marking 'Just Arrived' models." data-es="<strong>Instagram (El Showroom):</strong> Concéntrese en buenas fotos, videos caminando por los autos e Historias pulidas de modelos 'Recién Llegados'."><strong>Instagram (The Showroom):</strong> Focus on high-quality visuals, Reel walkarounds of the cars, and polished Stories marking 'Just Arrived' models.</li>
+      <li data-en="<strong>Facebook (The Community):</strong> Post longer stories, customer reviews, and engage deeply in local Lake Worth community car groups." data-es="<strong>Facebook (La Comunidad):</strong> Publique historias largas, opiniones de clientes y participe en grupos de vehículos locales de Lake Worth."><strong>Facebook (The Community):</strong> Post longer stories, customer reviews, and engage deeply in local Lake Worth community car groups.</li>
+      <li data-en="<strong>WhatsApp (The Closer):</strong> Strictly used for direct 1-on-1 communication, sending finance approvals quickly, and sharing quick walkaround videos directly to leads." data-es="<strong>WhatsApp (El Cerrador):</strong> Úselo estrictamente para ventas directas 1 a 1, aprobaciones de pago y enviar videos rápidos a clientes potenciales."><strong>WhatsApp (The Closer):</strong> Strictly used for direct 1-on-1 communication, sending finance approvals quickly, and sharing quick walkaround videos directly to leads.</li>
+    </ul>
+  </div>
+
+  <!-- Interactive Tools: Post Builder & Content Assistant -->
+  <div class="card" style="border-color: var(--gold); box-shadow: 0 10px 30px rgba(200,169,81,.1);">
+    <span class="tag" data-en="Interactive Tools" data-es="Herramientas Interactivas" style="background:var(--gold);color:#000;">Interactive Tools</span>
+    <h3 data-en="Post Builder & Content Assistant" data-es="Creador de Posts y Asistente">Post Builder & Content Assistant</h3>
+    <p data-en="To guarantee your team actually uses the guidelines, we built powerful interactive software directly into the Brand Suite. These tools do the heavy lifting for you." data-es="Para garantizar que su equipo realmente use la guía, pusimos un software interactivo potente dentro de la Brand Suite. Hará el trabajo pesado por usted.">To guarantee your team actually uses the guidelines, we built powerful interactive software directly into the Brand Suite. These tools do the heavy lifting for you.</p>
+
+    <div class="grid-2">
+      <div class="sub-box">
+        <h4 data-en="⚡ The Post Builder" data-es="⚡ El Creador de Posts">⚡ The Post Builder</h4>
+        <p data-en="Stop staring at a blank screen. Select a platform (Instagram, Facebook, TikTok), type in the car details (Year, Make, Model, Price), and pick an audience tone. The Builder instantly generates a highly-converting caption in English, Spanish, or Bilingual, while generating a live visual mockup of how the post will look on a phone." data-es="Deje de mirar la pantalla en blanco. Elija una plataforma, escriba los detalles del auto y elija un público. El creador generará un texto de altísima calidad en Inglés, Español o Bilingüe, mostrando cómo se verá visualmente en un teléfono celular.">Stop staring at a blank screen. Select a platform (Instagram, Facebook, TikTok), type in the car details (Year, Make, Model, Price), and pick an audience tone. The Builder instantly generates a highly-converting caption in English, Spanish, or Bilingual, while generating a live visual mockup of how the post will look on a phone.</p>
+      </div>
+      <div class="sub-box">
+        <h4 data-en="🧠 The Content Assistant" data-es="🧠 Asistente de Contenido">🧠 The Content Assistant</h4>
+        <p data-en="Need something longer? The Content Assistant provides perfectly-written scripts, follow-up email sequences, and long-form website articles. It ensures that when your sales team follows up with a lead, they use language that aligns heavily with the Peralta Car Sales brand identity of honesty and community." data-es="¿Necesita algo más largo? El Asistente de Contenido proporciona guiones telefónicos perfectos, correos de seguimiento y artículos. Garantiza que cuando su equipo de ventas haga seguimiento, usen un lenguaje alineado con la honestidad de la marca.">Need something longer? The Content Assistant provides perfectly-written scripts, follow-up email sequences, and long-form website articles. It ensures that when your sales team follows up with a lead, they use language that aligns heavily with the Peralta Car Sales brand identity of honesty and community.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 data-en="How to Enforce This" data-es="Cómo Hacer Cumplir Esto">How to Enforce This</h3>
+    <p data-en="A brand only has value if it's consistent. Make it a strict policy: <strong>Before anyone on your team posts an offer, sends an important email, or prints a flyer, they must verify it against the Brand Suite.</strong> Have them utilize the Post Builder to generate their captions automatically." data-es="Una marca solo tiene valor si es consistente. Haga esta regla estricta: <strong>Antes de publicar una oferta o imprimir un volante, deben usar la Brand Suite.</strong> Asegúrese de que utilicen el Creador de Posts para generar el contenido de forma segura.">A brand only has value if it's consistent. Make it a strict policy: <strong>Before anyone on your team posts an offer, sends an important email, or prints a flyer, they must verify it against the Brand Suite.</strong> Have them utilize the Post Builder to generate their captions automatically.</p>
+  </div>
+
+</div>
+
+<script>
+  const langBtn = document.getElementById('langToggle');
+  let currentLang = 'en';
+
+  langBtn.addEventListener('click', () => {
+    currentLang = currentLang === 'en' ? 'es' : 'en';
+    langBtn.textContent = currentLang === 'en' ? 'Español' : 'English';
+    
+    document.querySelectorAll('[data-en], [data-es]').forEach(el => {
+      const translation = el.getAttribute('data-' + currentLang);
+      if(translation) {
+        el.innerHTML = translation;
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
