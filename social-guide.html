@@ -215,8 +215,47 @@ a:hover{color:var(--gold2);}
 .cal-pl.fb{background:rgba(24,119,242,.12);color:#4899f7;border:1px solid rgba(24,119,242,.2);}
 .cal-pl.tt{background:rgba(254,44,85,.1);color:#fe2c55;border:1px solid rgba(254,44,85,.2);}
 .cal-pl.wa{background:rgba(37,211,102,.1);color:#25d366;border:1px solid rgba(37,211,102,.2);}
+/* ─── TABLE SCROLL ─── */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius);}
+/* ─── HAMBURGER ─── */
+.hamburger{display:none;background:none;border:1px solid rgba(200,169,81,.4);color:var(--gold);font-size:20px;padding:6px 12px;border-radius:8px;cursor:pointer;line-height:1;transition:var(--trans);}
+.hamburger:hover{background:rgba(200,169,81,.08);}
+.mobile-nav{display:none;flex-direction:column;background:rgba(13,13,13,.98);border-bottom:1px solid rgba(200,169,81,.15);padding:8px 16px 16px;position:sticky;top:57px;z-index:99;backdrop-filter:blur(12px);}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{padding:11px 14px;border-radius:8px;font-size:14px;font-weight:600;color:var(--silver2);font-family:'Montserrat',sans-serif;text-decoration:none;transition:var(--trans);border-bottom:1px solid rgba(255,255,255,.04);}
+.mobile-nav a:last-child{border-bottom:none;}
+.mobile-nav a:hover{color:var(--gold);background:rgba(200,169,81,.06);}
+.mobile-nav .mob-site-link{margin-top:8px;background:var(--gold);color:var(--black)!important;font-weight:700;text-align:center;border-bottom:none;}
+.mobile-nav .mob-site-link:hover{background:var(--gold2)!important;}
+/* ─── MOCKUP ROWS (horizontal scroll on mobile) ─── */
+.mrow-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:12px;}
+.mrow{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-bottom:22px;}
 @media(max-width:1024px){.sidebar{display:none;}.main{padding:40px 28px;}}
-@media(max-width:700px){.platform-grid,.sg-grid{grid-template-columns:1fr;}.top-links{display:none;}.mrow{flex-direction:column;}}
+@media(max-width:768px){
+  .top-bar{padding:12px 20px;}
+  .top-links{display:none;}
+  .hamburger{display:block;}
+  .main{padding:32px 20px;}
+  .platform-grid{grid-template-columns:1fr;}
+  .sg-grid{grid-template-columns:1fr;}
+  .mrow{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px;margin-right:-16px;padding-right:16px;}
+  .pillar-label{min-width:120px;}
+  .divider{margin:40px 0;}
+}
+@media(max-width:480px){
+  .top-bar{padding:12px 16px;}
+  .main{padding:20px 16px;}
+  .platform-grid{grid-template-columns:1fr;}
+  .sg-grid{grid-template-columns:1fr;}
+  .card{padding:18px;}
+  .pillar-label{min-width:100px;font-size:11px;}
+  .pillar-pct{min-width:30px;}
+  .hashtag-grid{gap:6px;}
+  .hashtag{font-size:12px;padding:4px 10px;}
+  .hook-card{padding:16px 18px;}
+  .copy-btn{position:static;display:block;margin-top:10px;width:100%;text-align:center;}
+  .divider{margin:32px 0;}
+}
 </style>
 </head>
 <body>
@@ -234,7 +273,18 @@ a:hover{color:var(--gold2);}
     <a href="post-builder.html" style="color:var(--gold);">⚡ Post Builder</a>
     <a href="content-assistant.html">🧠 Content Assistant</a>
   </nav>
+  <button class="hamburger" id="mobileMenuBtn" aria-label="Open navigation">☰</button>
 </div>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="brand-guidelines.html">Guidelines</a>
+  <a href="brand-kit.html">Brand Kit</a>
+  <a href="style-guide.html">Style Guide</a>
+  <a href="social-guide.html">Social Guide</a>
+  <a href="post-builder.html">⚡ Post Builder</a>
+  <a href="content-assistant.html">🧠 Content Assistant</a>
+  <a href="https://dean349.github.io/peraltacarsale-website/" class="mob-site-link">↗ Visit Site</a>
+</nav>
 
 <div id="copyToast" class="copy-toast">✓ Copied!</div>
 
@@ -1204,6 +1254,18 @@ const obs = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-25% 0px -65% 0px' });
 sections.forEach(s => obs.observe(s));
+
+// Mobile nav toggle
+(function(){
+  var btn = document.getElementById('mobileMenuBtn');
+  var nav = document.getElementById('mobileNav');
+  if(btn && nav){
+    btn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      btn.textContent = open ? '✕' : '☰';
+    });
+  }
+})();
 </script>
 <script src="lang.js"></script>
 </body>

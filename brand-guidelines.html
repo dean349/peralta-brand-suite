@@ -149,9 +149,42 @@ a:hover { color: var(--gold2); }
 .enemy-text strong { display: block; color: var(--white); font-size: 15px; margin-bottom: 4px; }
 .enemy-text p { font-size: 13px; color: var(--silver2); line-height: 1.6; }
 
+/* ─── TABLE SCROLL ─── */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); }
+
+/* ─── HAMBURGER ─── */
+.hamburger { display: none; background: none; border: 1px solid rgba(200,169,81,.4); color: var(--gold); font-size: 20px; padding: 6px 12px; border-radius: 8px; cursor: pointer; line-height: 1; transition: var(--trans); }
+.hamburger:hover { background: rgba(200,169,81,.08); }
+.mobile-nav { display: none; flex-direction: column; background: rgba(13,13,13,.98); border-bottom: 1px solid rgba(200,169,81,.15); padding: 8px 16px 16px; position: sticky; top: 57px; z-index: 99; backdrop-filter: blur(12px); }
+.mobile-nav.open { display: flex; }
+.mobile-nav a { padding: 11px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--silver2); font-family: 'Montserrat', sans-serif; text-decoration: none; transition: var(--trans); border-bottom: 1px solid rgba(255,255,255,.04); }
+.mobile-nav a:last-child { border-bottom: none; }
+.mobile-nav a:hover { color: var(--gold); background: rgba(200,169,81,.06); }
+.mobile-nav .mob-site-link { margin-top: 8px; background: var(--gold); color: var(--black) !important; font-weight: 700; text-align: center; border-bottom: none; }
+.mobile-nav .mob-site-link:hover { background: var(--gold2) !important; }
+
 /* ─── RESPONSIVE ─── */
 @media (max-width: 1024px) { .sidebar { display: none; } .main { padding: 40px 28px; } }
-@media (max-width: 600px) { .mv-grid, .values-grid, .persona-grid { grid-template-columns: 1fr; } .top-links { display: none; } }
+@media (max-width: 768px) {
+  .top-bar { padding: 12px 20px; }
+  .top-links { display: none; }
+  .hamburger { display: block; }
+  .main { padding: 32px 20px; }
+  .mv-grid, .values-grid, .persona-grid { grid-template-columns: 1fr; }
+  .section-desc { margin-bottom: 28px; }
+  .divider { margin: 40px 0; }
+}
+@media (max-width: 480px) {
+  .top-bar { padding: 12px 16px; }
+  .main { padding: 24px 16px; }
+  .section-title { font-size: 26px; }
+  .mv-grid, .values-grid, .persona-grid { grid-template-columns: 1fr; }
+  .card { padding: 20px; }
+  .mv-card { padding: 20px; }
+  .divider { margin: 32px 0; }
+  .enemy-item { gap: 12px; }
+  .comp-table th, .comp-table td { padding: 10px 10px; font-size: 12px; }
+}
 </style>
 </head>
 <body>
@@ -168,7 +201,16 @@ a:hover { color: var(--gold2); }
     <a href="style-guide.html">Style Guide</a>
     <a href="social-guide.html">Social Guide</a>
   </nav>
+  <button class="hamburger" id="mobileMenuBtn" aria-label="Open navigation">☰</button>
 </div>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="brand-guidelines.html">Guidelines</a>
+  <a href="brand-kit.html">Brand Kit</a>
+  <a href="style-guide.html">Style Guide</a>
+  <a href="social-guide.html">Social Guide</a>
+  <a href="https://dean349.github.io/peraltacarsale-website/" class="mob-site-link">↗ Visit Site</a>
+</nav>
 
 <div class="layout">
 
@@ -328,7 +370,7 @@ a:hover { color: var(--gold2); }
     <section id="competitive">
       <h2 style="font-size:22px; margin-bottom:20px;">Competitive Matrix</h2>
       <div class="card" style="padding:0;overflow:hidden;">
-        <table class="comp-table">
+        <div class="table-scroll"><table class="comp-table">
           <thead>
             <tr>
               <th>Feature / Capability</th>
@@ -399,7 +441,7 @@ a:hover { color: var(--gold2); }
               <td><span class="partial">◐ Varies</span></td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </section>
 
@@ -468,6 +510,18 @@ const observer  = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-30% 0px -60% 0px' });
 sections.forEach(s => observer.observe(s));
+
+// Mobile nav toggle
+(function(){
+  var btn = document.getElementById('mobileMenuBtn');
+  var nav = document.getElementById('mobileNav');
+  if(btn && nav){
+    btn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      btn.textContent = open ? '✕' : '☰';
+    });
+  }
+})();
 </script>
 <script src="lang.js"></script>
 </body>

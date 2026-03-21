@@ -100,8 +100,40 @@ a:hover{color:var(--gold2);}
 .copy-toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--gold);color:var(--black);padding:10px 20px;border-radius:8px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;opacity:0;transition:all .3s ease;z-index:9999;pointer-events:none;box-shadow:0 4px 20px rgba(200,169,81,.4);}
 .copy-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
+/* ─── TABLE SCROLL ─── */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); }
+
+/* ─── HAMBURGER ─── */
+.hamburger{display:none;background:none;border:1px solid rgba(200,169,81,.4);color:var(--gold);font-size:20px;padding:6px 12px;border-radius:8px;cursor:pointer;line-height:1;transition:var(--trans);}
+.hamburger:hover{background:rgba(200,169,81,.08);}
+.mobile-nav{display:none;flex-direction:column;background:rgba(13,13,13,.98);border-bottom:1px solid rgba(200,169,81,.15);padding:8px 16px 16px;position:sticky;top:57px;z-index:99;backdrop-filter:blur(12px);}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{padding:11px 14px;border-radius:8px;font-size:14px;font-weight:600;color:var(--silver2);font-family:'Montserrat',sans-serif;text-decoration:none;transition:var(--trans);border-bottom:1px solid rgba(255,255,255,.04);}
+.mobile-nav a:last-child{border-bottom:none;}
+.mobile-nav a:hover{color:var(--gold);background:rgba(200,169,81,.06);}
+.mobile-nav .mob-site-link{margin-top:8px;background:var(--gold);color:var(--black)!important;font-weight:700;text-align:center;border-bottom:none;}
+.mobile-nav .mob-site-link:hover{background:var(--gold2)!important;}
+
 @media(max-width:1024px){.sidebar{display:none;}.main{padding:40px 28px;}}
-@media(max-width:700px){.voice-grid{grid-template-columns:1fr 1fr;}.dodont-grid{grid-template-columns:1fr;}.top-links{display:none;}}
+@media(max-width:768px){
+  .top-bar{padding:12px 20px;}
+  .top-links{display:none;}
+  .hamburger{display:block;}
+  .main{padding:32px 20px;}
+  .voice-grid{grid-template-columns:1fr 1fr;}
+  .dodont-grid{grid-template-columns:1fr;}
+  .divider{margin:40px 0;}
+}
+@media(max-width:480px){
+  .top-bar{padding:12px 16px;}
+  .main{padding:24px 16px;}
+  .voice-grid{grid-template-columns:1fr;}
+  .dodont-grid{grid-template-columns:1fr;}
+  .card{padding:20px;}
+  .copy-block{padding:16px 20px;}
+  .copy-btn{position:static;display:block;margin-top:10px;width:100%;text-align:center;}
+  .divider{margin:32px 0;}
+}
 </style>
 </head>
 <body>
@@ -117,7 +149,16 @@ a:hover{color:var(--gold2);}
     <a href="brand-kit.html">Brand Kit</a>
     <a href="social-guide.html">Social Guide</a>
   </nav>
+  <button class="hamburger" id="mobileMenuBtn" aria-label="Open navigation">☰</button>
 </div>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="brand-guidelines.html">Guidelines</a>
+  <a href="brand-kit.html">Brand Kit</a>
+  <a href="style-guide.html">Style Guide</a>
+  <a href="social-guide.html">Social Guide</a>
+  <a href="https://dean349.github.io/peraltacarsale-website/" class="mob-site-link">↗ Visit Site</a>
+</nav>
 
 <div id="copyToast" class="copy-toast">✓ Copied!</div>
 
@@ -191,7 +232,7 @@ a:hover{color:var(--gold2);}
       <h2 style="font-size:22px;margin-bottom:20px;">Tone Matrix</h2>
       <p style="color:var(--silver2);font-size:14px;margin-bottom:20px;">Tone adapts to context while voice stays consistent.</p>
       <div class="card" style="padding:0;overflow:hidden;">
-        <table class="tone-table">
+      <div class="table-scroll"><table class="tone-table">
           <thead>
             <tr>
               <th>Channel / Context</th>
@@ -241,13 +282,9 @@ a:hover{color:var(--gold2);}
               <td style="color:var(--silver2);">Standard legal language. No personality injected. Always reviewed by legal before publishing.</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </section>
-
-    <div class="divider"></div>
-
-    <!-- DO'S AND DON'TS -->
     <section id="dodont">
       <h2 style="font-size:22px;margin-bottom:20px;">Writing Do's &amp; Don'ts</h2>
       <div class="dodont-grid">
@@ -332,7 +369,7 @@ a:hover{color:var(--gold2);}
     <section id="lexicon">
       <h2 style="font-size:22px;margin-bottom:20px;">Approved Lexicon</h2>
       <div class="card" style="padding:0;overflow:hidden;">
-        <table class="lexicon-table">
+      <div class="table-scroll"><table class="lexicon-table">
           <thead>
             <tr>
               <th>✓ Use This</th>
@@ -392,7 +429,7 @@ a:hover{color:var(--gold2);}
               <td class="reason">Our address is in the City of Lake Worth (distinct from Lake Worth Beach)</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
     </section>
 
@@ -512,6 +549,18 @@ const obs = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-25% 0px -65% 0px' });
 sections.forEach(s => obs.observe(s));
+
+// Mobile nav toggle
+(function(){
+  var btn = document.getElementById('mobileMenuBtn');
+  var nav = document.getElementById('mobileNav');
+  if(btn && nav){
+    btn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      btn.textContent = open ? '✕' : '☰';
+    });
+  }
+})();
 </script>
 <script src="lang.js"></script>
 </body>

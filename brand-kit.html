@@ -162,8 +162,44 @@ a:hover { color: var(--gold2); }
 .do-card { border-color: rgba(74,222,128,.2); }
 .do-card .misuse-label { color: #4ade80; }
 
+/* ─── TABLE SCROLL ─── */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); }
+
+/* ─── HAMBURGER ─── */
+.hamburger { display: none; background: none; border: 1px solid rgba(200,169,81,.4); color: var(--gold); font-size: 20px; padding: 6px 12px; border-radius: 8px; cursor: pointer; line-height: 1; transition: var(--trans); }
+.hamburger:hover { background: rgba(200,169,81,.08); }
+.mobile-nav { display: none; flex-direction: column; background: rgba(13,13,13,.98); border-bottom: 1px solid rgba(200,169,81,.15); padding: 8px 16px 16px; position: sticky; top: 57px; z-index: 99; backdrop-filter: blur(12px); }
+.mobile-nav.open { display: flex; }
+.mobile-nav a { padding: 11px 14px; border-radius: 8px; font-size: 14px; font-weight: 600; color: var(--silver2); font-family: 'Montserrat', sans-serif; text-decoration: none; transition: var(--trans); border-bottom: 1px solid rgba(255,255,255,.04); }
+.mobile-nav a:last-child { border-bottom: none; }
+.mobile-nav a:hover { color: var(--gold); background: rgba(200,169,81,.06); }
+.mobile-nav .mob-site-link { margin-top: 8px; background: var(--gold); color: var(--black) !important; font-weight: 700; text-align: center; border-bottom: none; }
+.mobile-nav .mob-site-link:hover { background: var(--gold2) !important; }
+
 @media (max-width: 1024px) { .sidebar { display: none; } .main { padding: 40px 28px; } }
-@media (max-width: 700px) { .color-grid { grid-template-columns: 1fr 1fr; } .color-grid-sm { grid-template-columns: 1fr 1fr; } .top-links { display: none; } .form-demo { grid-template-columns: 1fr; } .misuse-grid, .radius-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 768px) {
+  .top-bar { padding: 12px 20px; }
+  .top-links { display: none; }
+  .hamburger { display: block; }
+  .main { padding: 32px 20px; }
+  .color-grid { grid-template-columns: 1fr 1fr; }
+  .color-grid-sm { grid-template-columns: 1fr 1fr; }
+  .form-demo { grid-template-columns: 1fr; }
+  .misuse-grid, .radius-grid { grid-template-columns: 1fr 1fr; }
+  .divider { margin: 40px 0; }
+}
+@media (max-width: 480px) {
+  .top-bar { padding: 12px 16px; }
+  .main { padding: 24px 16px; }
+  .color-grid { grid-template-columns: 1fr 1fr; }
+  .color-grid-sm { grid-template-columns: 1fr 1fr; }
+  .misuse-grid, .radius-grid { grid-template-columns: 1fr 1fr; }
+  .card { padding: 20px; }
+  .btn-demo-grid { flex-direction: column; }
+  .demo-btn { width: 100%; justify-content: center; }
+  .divider { margin: 32px 0; }
+  .spacing-label { min-width: 60px; }
+}
 </style>
 </head>
 <body>
@@ -179,7 +215,16 @@ a:hover { color: var(--gold2); }
     <a href="style-guide.html">Style Guide</a>
     <a href="social-guide.html">Social Guide</a>
   </nav>
+  <button class="hamburger" id="mobileMenuBtn" aria-label="Open navigation">☰</button>
 </div>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="brand-guidelines.html">Guidelines</a>
+  <a href="brand-kit.html">Brand Kit</a>
+  <a href="style-guide.html">Style Guide</a>
+  <a href="social-guide.html">Social Guide</a>
+  <a href="https://dean349.github.io/peraltacarsale-website/" class="mob-site-link">↗ Visit Site</a>
+</nav>
 
 <div id="copyToast" class="copy-toast">✓ Copied to clipboard!</div>
 
@@ -304,7 +349,7 @@ a:hover { color: var(--gold2); }
     <section id="contrast">
       <h2 style="font-size:22px;margin-bottom:20px;">Accessibility &amp; Contrast</h2>
       <div class="card" style="padding:0;overflow:hidden;">
-        <table class="contrast-table">
+      <div class="table-scroll"><table class="contrast-table">
           <thead>
             <tr>
               <th>Foreground</th>
@@ -385,7 +430,7 @@ a:hover { color: var(--gold2); }
       </div>
 
       <div class="card" style="padding:0;overflow:hidden;">
-        <table class="type-table">
+      <div class="table-scroll"><table class="type-table">
           <thead>
             <tr>
               <th>Level</th>
@@ -717,6 +762,18 @@ const obs = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-25% 0px -65% 0px' });
 sections.forEach(s => obs.observe(s));
+
+// Mobile nav toggle
+(function(){
+  var btn = document.getElementById('mobileMenuBtn');
+  var nav = document.getElementById('mobileNav');
+  if(btn && nav){
+    btn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      btn.textContent = open ? '✕' : '☰';
+    });
+  }
+})();
 </script>
 <script src="lang.js"></script>
 </body>

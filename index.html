@@ -292,13 +292,79 @@ body {
 }
 .brand-footer a { color: var(--gold); text-decoration: none; }
 
+/* ─── HAMBURGER ─── */
+.hamburger {
+  display: none;
+  background: none;
+  border: 1px solid rgba(200,169,81,.4);
+  color: var(--gold);
+  font-size: 20px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  line-height: 1;
+  transition: var(--trans);
+}
+.hamburger:hover { background: rgba(200,169,81,.08); }
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background: rgba(13,13,13,.98);
+  border-bottom: 1px solid rgba(200,169,81,.15);
+  padding: 8px 16px 16px;
+  position: sticky;
+  top: 57px;
+  z-index: 99;
+  backdrop-filter: blur(12px);
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav a {
+  padding: 11px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--silver2);
+  font-family: 'Montserrat', sans-serif;
+  text-decoration: none;
+  transition: var(--trans);
+  border-bottom: 1px solid rgba(255,255,255,.04);
+}
+.mobile-nav a:last-child { border-bottom: none; }
+.mobile-nav a:hover, .mobile-nav a.active { color: var(--gold); background: rgba(200,169,81,.06); }
+.mobile-nav .mob-site-link {
+  margin-top: 8px;
+  background: var(--gold);
+  color: var(--black) !important;
+  font-weight: 700;
+  text-align: center;
+  border-bottom: none;
+}
+.mobile-nav .mob-site-link:hover { background: var(--gold2) !important; }
+
 /* ─── RESPONSIVE ─── */
 @media (max-width: 768px) {
   .top-bar { padding: 16px 20px; }
   .top-nav { display: none; }
+  .hamburger { display: block; }
   .hero { padding: 64px 20px 48px; }
-  .card-grid { grid-template-columns: 1fr; padding: 0 20px 60px; margin-top: 40px; }
+  .hero-sub { font-size: 15px; }
+  .card-grid { grid-template-columns: 1fr; padding: 0 20px 60px; margin-top: 40px; gap: 16px; }
   .brand-footer { padding: 24px 20px; }
+  .suite-card { padding: 28px 24px; }
+}
+@media (max-width: 480px) {
+  .top-bar { padding: 12px 16px; }
+  .brand-name { font-size: 13px; }
+  .logo-mark { width: 44px; height: 44px; }
+  .hero { padding: 48px 16px 36px; }
+  .hero-eyebrow { font-size: 10px; }
+  .hero-sub { font-size: 14px; }
+  .hero-version { font-size: 11px; }
+  .card-grid { padding: 0 16px 48px; margin-top: 28px; gap: 12px; }
+  .suite-card { padding: 24px 20px; }
+  .card-title { font-size: 19px; }
+  .card-icon { font-size: 36px; }
+  .brand-footer { padding: 20px 16px; font-size: 12px; }
 }
 </style>
 </head>
@@ -315,9 +381,18 @@ body {
     <a href="brand-guidelines.html">Guidelines</a>
     <a href="brand-kit.html">Brand Kit</a>
     <a href="style-guide.html">Style Guide</a>
-    <a href="../index.html" class="site-link">↗ Visit Site</a>
+    <a href="https://dean349.github.io/peraltacarsale-website/" class="site-link">↗ Visit Site</a>
   </nav>
+  <button class="hamburger" id="mobileMenuBtn" aria-label="Open navigation menu">☰</button>
 </header>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html" class="active">Home</a>
+  <a href="brand-guidelines.html">Guidelines</a>
+  <a href="brand-kit.html">Brand Kit</a>
+  <a href="style-guide.html">Style Guide</a>
+  <a href="social-guide.html">Social Guide</a>
+  <a href="https://dean349.github.io/peraltacarsale-website/" class="mob-site-link">↗ Visit Site</a>
+</nav>
 
 <!-- HERO -->
 <section class="hero">
@@ -392,10 +467,23 @@ body {
 
 <!-- FOOTER -->
 <footer class="brand-footer">
-  <p>© 2026 Peralta Car Sale · 421 S H St, Lake Worth, FL 33460 · <a href="tel:+15616856184">(561) 685-6184</a> · <a href="../index.html">peraltacarsale.com</a></p>
+  <p>© 2026 Peralta Car Sale · 421 S H St, Lake Worth, FL 33460 · <a href="tel:+15616856184">(561) 685-6184</a> · <a href="https://dean349.github.io/peraltacarsale-website/">peraltacarsale.com</a></p>
 </footer>
 
 <script src="lang.js"></script>
+<script>
+(function(){
+  var btn = document.getElementById('mobileMenuBtn');
+  var nav = document.getElementById('mobileNav');
+  if(btn && nav){
+    btn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      btn.textContent = open ? '✕' : '☰';
+      btn.setAttribute('aria-expanded', open);
+    });
+  }
+})();
+</script>
 </body>
 
 </html>
